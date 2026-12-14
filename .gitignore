@@ -1,0 +1,23 @@
+# Deploy output
+_worker.js
+out/
+dist/
+*.zip
+
+# Secrets and local config
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

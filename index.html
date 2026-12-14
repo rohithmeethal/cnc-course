@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC router course for the HTMCNC MK2</title>
+<meta name="claude:search" content="An interactive beginner-to-advanced course on how a 4x4 ft DIY CNC router works, built around the HTMCNC 3DP MK2 design. Twenty-eight lessons with a rotatable 3D machine model, animated ball screws, stepper motors and homing, a G-code simulator, feed and speed calculators and quizzes. Sidebar of lessons on the left, lesson content with diagrams on the right, light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="#welcome"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt">0 of 0</span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/gloss.js"></script>
+<script src="js/kit3d.js"></script>
+<script src="js/model3d.js"></script>
+<script src="js/w-mech.js"></script>
+<script src="js/w-elec.js"></script>
+<script src="js/w-soft.js"></script>
+<script src="js/w-adv.js"></script>
+<script src="js/w-3d.js"></script>
+<script src="js/w-ref.js"></script>
+<script src="js/l-basics.js"></script>
+<script src="js/l-mech.js"></script>
+<script src="js/l-elec.js"></script>
+<script src="js/l-cut.js"></script>
+<script src="js/l-build.js"></script>
+<script src="js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>
