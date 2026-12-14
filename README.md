@@ -73,3 +73,7 @@ Deploys to cnc.rohu.in are done by the maintainer. No credentials are kept in th
 ## Safety
 
 A CNC router can injure you and start fires. This course is educational material written by a hobbyist, not professional engineering or electrical advice. Check anything safety-critical, especially mains wiring, against the manuals for your own parts.
+
+## Licence
+
+Released under the [MIT License](LICENSE). By contributing, you agree that your contribution is released under the same licence.
