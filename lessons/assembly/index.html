@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Assembly and squaring | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/assembly/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/assembly.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Assembly and squaring">
+<meta property="og:description" content="A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/assembly/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/assembly/#lesson","name":"Assembly and squaring","description":"A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.","url":"https://cnc.rohu.in/lessons/assembly/","learningResourceType":"Lesson","position":23,"timeRequired":"PT14M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/assembly.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Assembly and squaring","item":"https://cnc.rohu.in/lessons/assembly/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/" class="on" aria-current="page"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 23 of 32</span><span class="chip core">Core</span><span>14 min</span></div><h1>Assembly and squaring</h1><p class="lede">A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.</p>
+<p>The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.</p>
+<div data-w="m3d-build"><p class="cap">Interactive: Assembly sequence. Step through the build. New parts in each step are highlighted. It appears when the page has loaded.</p></div>
+<h2>Three principles</h2>
+<h3>1. Build from the reference outward</h3>
+<p>Each stage becomes the reference for the next. A square base makes parallel Y rails possible. Parallel Y rails make a square gantry possible. Fix an error at the stage where it starts, because it cannot be fixed later.</p>
+<h3>2. Snug first, tight last</h3>
+<p>Assemble each stage with bolts just tight enough to hold. Align. Then tighten fully, in a pattern, checking that nothing moved. Tightening as you go locks in whatever misalignment was there at that moment.</p>
+<h3>3. Let the machine align itself</h3>
+<p>You cannot measure two rails parallel to 0.05 mm over 1.4 m with a tape. But a carriage riding on both will show you instantly, by binding. So fix one rail, leave the other loose, and let the carriage pull it into line.</p>
+<h2>Squaring the base</h2>
+<ol>
+<li>Assemble the two Y beams and four cross members on the flattest surface you have. A twisted base gives a twisted machine: if the floor is uneven, shim under the frame until all four corners sit without rocking.</li>
+<li>Measure the two diagonals of the rectangle, corner to corner, hooking the tape on the same feature each time.</li>
+<li>If they differ, tap the long diagonal's corners inward. Repeat until they match within 1 mm.</li>
+<li>Tighten every bracket. Measure again.</li>
+</ol>
+<h2>Aligning the rails</h2>
+<ol>
+<li><b>Master rail.</b> Bolt one Y rail down fully, pressed against a straight reference: a machined edge of the slot, or a straightedge clamped alongside. Work from the middle outward.</li>
+<li><b>Slave rail.</b> Fit the second rail with its bolts loose.</li>
+<li><b>Fit the gantry</b> across both.</li>
+<li><b>Slide and tighten.</b> Move the gantry to one end and tighten the slave rail bolts nearest to it. Move it a little, tighten the next bolts, and so on to the other end. The gantry holds the rail at the right spacing at each point.</li>
+<li><b>Test.</b> The gantry should glide end to end with one finger and feel the same everywhere. Any tight spot means the rails converge there.</li>
+</ol>
+<p>The same method does the two X rails on the gantry and the two Z rails.</p>
+<h2>Aligning the ball screws</h2>
+<p>A screw that is not parallel to its rails bends on every turn. It feels tight at one end of travel, wears the nut, and steals motor torque.</p>
+<ol>
+<li>Leave the ball nut bolts and the bearing housing bolts slightly loose.</li>
+<li>Move the axis right up to the fixed bearing end. The nut and bearing are now close together, so the screw centres itself. Tighten the fixed housing and the nut bolts.</li>
+<li>Move the axis to the far end. Tighten the floating housing there.</li>
+<li>Turn the screw by hand over the whole travel with the motor uncoupled. It should feel the same everywhere.</li>
+</ol>
+<div class="note warn"><b>Never unscrew a ball nut from its screw</b><p>The balls will fall out, just as with a rail block. If the nut has to come off, slide it onto a tube or dowel of the same diameter held against the screw end.</p></div>
+<h2>Squaring the gantry to the Y axis</h2>
+<p>With the drivers off, push the gantry against two stops set at identical positions on the Y beams, then measure diagonals of a large rectangle marked by the machine, as described in <a href="../../lessons/squaring/">the squaring lesson</a>. Adjust until they match.</p>
+<h2>Tramming the spindle</h2>
+<p>Tram means the spindle axis is exactly at right angles to the table, both left-right and front-back. If it leans, a flat-bottomed bit cuts a slightly dished pocket floor and a surfacing bit leaves ridges.</p>
+<div data-w="tram3d"><p class="cap">Interactive: Tramming bench. A bent rod in the collet, swung by hand, shows which way the spindle leans. It appears when the page has loaded.</p></div>
+<p>Set a lean with the first two sliders, then swing the arm and watch the gap open and close. The readout tells you which way the spindle leans and where to shim. Then press "Make it true" to see what you are aiming for.</p>
+<p>A simple tram tool is a 200 mm rod bent into a Z shape. Shim the spindle mount with strips of aluminium foil or drinks can until the tip just kisses the table at front, back, left and right.</p>
+<div class="note"><b>Before this lesson</b><p>The lesson on <a href="../../lessons/toolkit/">tools, bolts and printed parts</a> covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.</p></div>
+<h2>Final pass</h2>
+<p>Go over every fastener on the machine one more time. Then again after the first few hours of cutting. Printed parts and T-nuts settle, and a bolt that was tight on day one is often loose on day three.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Square the base by matching diagonals before anything else goes on.</li>
+<li>One master rail, one slave rail, let the carriage set the spacing.</li>
+<li>Tighten ball screw mounts with the nut next to them.</li>
+<li>Tram the spindle, then re-tighten everything after a few hours of use.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. How do you get two long rails parallel without precision instruments?</p><ul><li>Measure the gap with a tape at each end</li><li>Fix one rail, then tighten the other step by step while the carriage sits at each point</li><li>Tighten both fully and force the carriage on</li></ul><p class="why">Answer: Fix one rail, then tighten the other step by step while the carriage sits at each point. The carriage holds the correct spacing wherever it sits, so tightening beside it copies the master rail's line.</p></div><div class="q"><p>2. When should the bolts of a ball screw bearing housing be tightened?</p><ul><li>With the nut at the far end of travel</li><li>With the ball nut right next to that housing</li><li>Before the screw is fitted</li></ul><p class="why">Answer: With the ball nut right next to that housing. With the nut close, the screw is held on centre by the nut itself, so the housing settles in the right place.</p></div><div class="q"><p>3. What does tramming correct?</p><ul><li>Backlash in the Z screw</li><li>A spindle that is not at a right angle to the table</li><li>An unsquare gantry</li></ul><p class="why">Answer: A spindle that is not at a right angle to the table. Tram is the squareness of the spindle axis to the table surface.</p></div></section><div class="lnav"><a href="../../lessons/toolkit/">Back: Tools, bolts and printed parts</a><a class="next" href="../../lessons/setup/">Next: First power-up and calibration</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

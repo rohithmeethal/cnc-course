@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>First power-up and calibration | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The moment of truth, done in an order that finds mistakes while they are still harmless.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/setup/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/setup.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="First power-up and calibration">
+<meta property="og:description" content="The moment of truth, done in an order that finds mistakes while they are still harmless.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/setup/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/setup/#lesson","name":"First power-up and calibration","description":"The moment of truth, done in an order that finds mistakes while they are still harmless.","url":"https://cnc.rohu.in/lessons/setup/","learningResourceType":"Lesson","position":24,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/setup.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"First power-up and calibration","item":"https://cnc.rohu.in/lessons/setup/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/" class="on" aria-current="page"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 24 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>First power-up and calibration</h1><p class="lede">The moment of truth, done in an order that finds mistakes while they are still harmless.</p>
+<h2>Before any power</h2>
+<ul>
+<li>Look over every terminal. No stray wire strands, no bare copper showing.</li>
+<li>Check with a multimeter that there is no connection between the supply's V+ and GND, and none between either and the frame.</li>
+<li>Set the driver switches for current and microstepping.</li>
+<li>Remove the bit from the spindle. Move every axis to the middle of its travel by turning the screws by hand, so there is room to go either way.</li>
+</ul>
+<h2>Power-up in stages</h2>
+<div data-w="checklist" data-set="power" data-title="First power-up checklist"><p class="cap">Interactive: First power-up checklist. It appears when the page has loaded.</p><ul><li>All mains wiring covered. Frame and supply case earthed</li><li>Motors connected to drivers before power goes on</li><li>Multimeter shows the expected DC voltage at each driver</li><li>Driver current and microstep switches set</li><li>Controller connects and reports its status</li><li>Each axis jogs 10 mm in the right direction. If reversed, flip the direction setting, not the wires</li><li>Both Y motors move the same way and the same distance</li><li>Each limit switch changes state on screen when pressed by hand</li><li>E-stop stops motion</li><li>Homing completes on all axes</li><li>Soft limits stop a jog at the end of travel</li></ul></div>
+<h2>The settings that describe your machine</h2>
+<p>The controller needs to be told what it is driving. In GRBL-family firmware these are numbered settings that start with a dollar sign. FluidNC keeps the same information in a text file, and LinuxCNC and Mach have their own configuration screens, but the quantities are the same everywhere.</p>
+<div data-w="grblcalc"><p class="cap">Interactive: Settings calculator for your machine. GRBL-style settings worked out from the screw, the motor and your driver switches. It appears when the page has loaded.</p></div>
+<div class="note why"><b>Where steps per mm comes from</b><p>It is not a magic number. It is three facts multiplied: 200 steps per motor turn, times your microstep setting, divided by the 5 mm the screw moves per turn. At 1/8 microstepping: 200 × 8 ÷ 5 = 320. If you ever change the driver switches, this setting must change with them.</p></div>
+<h2>If an axis moves or homes the wrong way</h2>
+<p>Two different settings are involved, and beginners often change the wrong one.</p>
+<div class="tbl"><table><thead><tr><th>What you see</th><th>Setting to change (GRBL family)</th></tr></thead><tbody>
+<tr><td>Pressing X+ moves the carriage to the left</td><td>Direction invert, <code>$3</code>. It flips which way the motor turns for that axis.</td></tr>
+<tr><td>Jogging is right, but homing sets off away from the switch</td><td>Homing direction invert, <code>$23</code>. It flips which end the axis looks for its switch.</td></tr>
+<tr><td>One Y motor turns the opposite way to the other</td><td>Direction invert for that one motor. On grblHAL the second Y motor has its own bit in the "ganged direction invert" setting. Fix this before the gantry moves more than a few millimetres, because the two screws are fighting.</td></tr>
+</tbody></table></div><p>FluidNC keeps the same choices in its configuration file under each axis and motor. Whatever the controller, never swap motor wires to fix direction.</p>
+<div class="note"><b>Back up the settings</b><p>When the machine moves correctly, type <code>$$</code> in the sender, copy the whole list into a text file and keep it with a photo of the driver switches. Do it again after calibration.</p></div>
+<h2>Tuning speed and acceleration</h2>
+<ol>
+<li>Start low: 2000 mm/min and 150 mm/s².</li>
+<li>Jog an axis back and forth over its full travel. Raise the top speed in steps of 500 until the motor stalls: a sudden buzz and the axis stops.</li>
+<li>Set the limit at about two thirds of the stall speed.</li>
+<li>Do the same for acceleration, using short rapid back-and-forth moves.</li>
+<li>Repeat for each axis. Y, with two motors and the whole gantry, will be the slowest. Z should be set conservatively because it lifts weight.</li>
+</ol>
+<h2>Calibration</h2>
+<p>With ball screws, the calculated steps per mm will already be very close. Check it over the longest distance you can measure well, because a longer distance makes the measurement more sensitive.</p>
+<ol>
+<li>Fit a V-bit. Lower it to just mark the spoilboard or a strip of tape.</li>
+<li>Make a mark, jog exactly 1000 mm along the axis, make another mark.</li>
+<li>Measure between the marks with the best steel rule or tape you have.</li>
+<li>Enter the numbers below.</li>
+</ol>
+<div data-w="calib"><p class="cap">Interactive: Steps-per-mm correction. Command a long move, measure what really happened, get the corrected setting. It appears when the page has loaded.</p></div>
+<p>Then cut a test square, for example 100 × 100 mm in MDF, and measure it with calipers. If it is too small or too big by the same amount on both axes, the bit diameter entered in CAM is wrong, not the steps.</p>
+<h2>Checking squareness and backlash</h2>
+<ul>
+<li><b>Squareness:</b> mark a 1000 × 1000 mm square and compare its diagonals.</li>
+<li><b>Backlash:</b> the dial indicator test from <a href="../../lessons/precision/">the precision lesson</a>, on each axis.</li>
+<li><b>Circle test:</b> cut a 100 mm circle and measure it across at several angles. A true circle confirms both axes agree and backlash is small.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>Power up in stages and test one thing at a time.</li>
+<li>Steps per mm = 200 × microsteps ÷ 5.</li>
+<li>Find the stall point for speed and acceleration, then back off by a third.</li>
+<li>Calibrate over a long distance. Check square with diagonals and round with a circle.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Drivers are set to 1/16 microstepping on a 5 mm screw. Steps per mm should be:</p><ul><li>320</li><li>640</li><li>3200</li></ul><p class="why">Answer: 640. 200 × 16 ÷ 5 = 640.</p></div><div class="q"><p>2. An axis stalls at 4500 mm/min during testing. A sensible maximum rate setting is:</p><ul><li>4500</li><li>4400</li><li>about 3000</li></ul><p class="why">Answer: about 3000. Leave roughly a third in reserve so that cutting loads and a warm motor do not cause lost steps.</p></div><div class="q"><p>3. A 100 mm test square measures 99.6 mm on both X and Y. The most likely cause is:</p><ul><li>Steps per mm wrong on both axes by the same amount</li><li>The real bit is larger than the diameter entered in CAM</li><li>The gantry is racked</li></ul><p class="why">Answer: The real bit is larger than the diameter entered in CAM. A fixed error of the same size on both axes points to the tool diameter or toolpath side. A steps error would scale with distance.</p></div></section><div class="lnav"><a href="../../lessons/assembly/">Back: Assembly and squaring</a><a class="next" href="../../lessons/first-job/">Next: Your first job, start to finish</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>G-code, line by line | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="G-code looks cryptic for about ten minutes. It is a short list of words, and you will read it fluently by the end of this page.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/gcode/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/gcode.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="G-code, line by line">
+<meta property="og:description" content="G-code looks cryptic for about ten minutes. It is a short list of words, and you will read it fluently by the end of this page.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/gcode/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/gcode/#lesson","name":"G-code, line by line","description":"G-code looks cryptic for about ten minutes. It is a short list of words, and you will read it fluently by the end of this page.","url":"https://cnc.rohu.in/lessons/gcode/","learningResourceType":"Lesson","position":16,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/gcode.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"G-code, line by line","item":"https://cnc.rohu.in/lessons/gcode/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/" class="on" aria-current="page"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Electronics and software · Lesson 16 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>G-code, line by line</h1><p class="lede">G-code looks cryptic for about ten minutes. It is a short list of words, and you will read it fluently by the end of this page.</p>
+<h2>The grammar</h2>
+<p>A program is plain text. Each line is one instruction made of <b>words</b>. A word is a letter followed by a number. The machine reads a line, does it, and moves to the next.</p>
+<p style="font-family:var(--f-mono);font-size:17px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px">G1 X160 Y30 Z-3 F1500</p>
+<p>Read it as: "<code>G1</code> move in a straight line, cutting, to <code>X160 Y30 Z-3</code>, at a feed of <code>F1500</code> mm per minute."</p>
+<h2>The words you will meet</h2>
+<div class="tbl"><table>
+<thead><tr><th>Word</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>G0</code></td><td>Rapid move. Go there as fast as possible. Only used in the air.</td></tr>
+<tr><td><code>G1</code></td><td>Straight cutting move at the set feed rate.</td></tr>
+<tr><td><code>G2</code> / <code>G3</code></td><td>Arc, clockwise / counter-clockwise. <code>I</code> and <code>J</code> give the arc's centre, measured from the start point.</td></tr>
+<tr><td><code>X Y Z</code></td><td>The target position in mm.</td></tr>
+<tr><td><code>F</code></td><td>Feed rate in mm per minute. Stays in force until changed.</td></tr>
+<tr><td><code>S</code></td><td>Spindle speed in rpm. Only acts if the controller can control the spindle.</td></tr>
+<tr><td><code>M3</code> / <code>M5</code></td><td>Spindle on (clockwise) / spindle off.</td></tr>
+<tr><td><code>G21</code> / <code>G20</code></td><td>Units are millimetres / inches. Always use G21.</td></tr>
+<tr><td><code>G90</code> / <code>G91</code></td><td>Positions are absolute (from work zero) / relative (from where you are).</td></tr>
+<tr><td><code>G54</code></td><td>Use the first stored work zero.</td></tr>
+<tr><td><code>T2 M6</code></td><td>Change to tool 2. On a machine without a tool changer, this pauses for you.</td></tr>
+<tr><td><code>M30</code></td><td>End of program.</td></tr>
+<tr><td><code>; text</code> or <code>(text)</code></td><td>A comment for humans. The machine ignores it.</td></tr>
+</tbody></table></div>
+<div class="note why"><b>Modal: commands that stick</b><p>Most G-code words stay in force until replaced. After one <code>G1</code>, every following line with coordinates is also a G1 move, so <code>X40</code> alone on a line means "cut straight to X40". The same goes for <code>F</code>. That is why real programs look so bare.</p></div>
+<h2>Run it</h2>
+<p>Press Play, or step one line at a time and read the plain-language explanation. Then open "Edit the program", change a number and run it again. Try making the square 10 mm bigger, or cutting the circle deeper.</p>
+<div data-w="gcode"><p class="cap">Interactive: G-code simulator. Run a real program line by line on a 200 × 150 mm board with a 6 mm bit. It appears when the page has loaded.</p></div>
+<h2>The shape of every program</h2>
+<ol>
+<li><b>Setup lines</b>: units, absolute mode, work zero. <code>G21 G90 G54</code></li>
+<li><b>Spindle on</b>, and lift to a safe height. <code>M3 S12000</code>, <code>G0 Z5</code></li>
+<li><b>Rapid</b> to above the first cut. <code>G0 X.. Y..</code></li>
+<li><b>Plunge</b> slowly into the material. <code>G1 Z-3 F300</code></li>
+<li><b>Cut</b> with a string of G1, G2 and G3 moves.</li>
+<li><b>Retract</b>, move to the next cut, and repeat.</li>
+<li><b>Finish</b>: lift, spindle off, end. <code>G0 Z5</code>, <code>M5</code>, <code>M30</code></li>
+</ol>
+<h2>A few more words you will see</h2>
+<div class="tbl"><table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>G4 P2</code></td><td>Dwell: wait 2 seconds. Used after M3 so the spindle reaches speed.</td></tr>
+<tr><td><code>G53</code></td><td>For this one line, read the position in machine coordinates and not work coordinates.</td></tr>
+<tr><td><code>G10 L20 P1 X0 Y0 Z0</code></td><td>Set the first work zero (G54) so that the present position becomes zero. This is what the zero buttons send.</td></tr>
+<tr><td><code>G38.2 Z-20 F100</code></td><td>Probe: move down slowly, up to 20 mm, and stop the moment the touch plate or tool setter makes contact.</td></tr>
+<tr><td><code>G43.1 Z..</code>, <code>G49</code></td><td>Apply a tool length offset, and cancel it.</td></tr>
+<tr><td><code>M0</code></td><td>Pause the program until you press resume.</td></tr>
+<tr><td><code>M8</code>, <code>M9</code></td><td>Coolant or dust extraction relay on, and off.</td></tr>
+<tr><td><code>M2</code></td><td>End of program. Some posts use it in place of M30.</td></tr>
+</tbody></table></div><p>Commands that start with a dollar sign, such as <code>$H</code> to home, are not G-code. They are instructions to the controller itself, and they are listed in <a href="../../lessons/daily-use/">running the machine day to day</a>.</p>
+<h2>Why learn it if CAM writes it?</h2>
+<ul>
+<li>You can read the first twenty lines of any file and spot a wrong unit, a missing spindle start or a silly feed rate before it reaches the machine.</li>
+<li>You can type single commands into the sender to move the machine exactly: <code>G0 X0 Y0</code> to return to work zero, <code>G53 G0 Z-5</code> to lift Z to 5 mm below the top of its travel, in machine coordinates.</li>
+<li>When something goes wrong at line 4,812, you can see what the machine was trying to do.</li>
+</ul>
+<div class="note warn"><b>The two classic disasters</b><p>A <code>G0</code> rapid with the bit still down in the material: the machine drags the buried bit sideways at full rapid speed and snaps it. And cutting with the spindle off. The simulator flags both. Real controllers do not.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>One line, one instruction. Letter plus number.</li>
+<li>G0 is fast and in the air. G1, G2 and G3 cut at feed rate F.</li>
+<li>Commands are modal: they stay active until changed.</li>
+<li>Skim the top of every file before you run it.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. What does G0 X100 Y50 do?</p><ul><li>Cuts a straight line to X100 Y50</li><li>Moves rapidly to X100 Y50 without cutting</li><li>Sets work zero at X100 Y50</li></ul><p class="why">Answer: Moves rapidly to X100 Y50 without cutting. G0 is a rapid positioning move, used only with the bit clear of the material.</p></div><div class="q"><p>2. After the line G1 X50 F1200, the next line is just Y80. What happens?</p><ul><li>An error: no command given</li><li>A straight cutting move to Y80 at 1200 mm/min</li><li>A rapid move to Y80</li></ul><p class="why">Answer: A straight cutting move to Y80 at 1200 mm/min. G1 and F are modal. They remain active until another motion command or feed replaces them.</p></div><div class="q"><p>3. In G2 X140 Y75 I40 J0, what are I and J?</p><ul><li>The arc's radius and angle</li><li>The position of the arc's centre, measured from the start point</li><li>The spindle speed and feed</li></ul><p class="why">Answer: The position of the arc's centre, measured from the start point. I is the X distance and J the Y distance from the starting point to the centre of the arc.</p></div></section><div class="lnav"><a href="../../lessons/workflow/">Back: From drawing to toolpath: CAD and CAM</a><a class="next" href="../../lessons/bits/">Next: Bits and what each is for</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

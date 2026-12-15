@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Ball screws | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="A ball screw turns the motor's rotation into straight-line travel: exactly 5 mm for every turn.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/ballscrews/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/ballscrews.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Ball screws">
+<meta property="og:description" content="A ball screw turns the motor's rotation into straight-line travel: exactly 5 mm for every turn.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/ballscrews/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/ballscrews/#lesson","name":"Ball screws","description":"A ball screw turns the motor's rotation into straight-line travel: exactly 5 mm for every turn.","url":"https://cnc.rohu.in/lessons/ballscrews/","learningResourceType":"Lesson","position":7,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/ballscrews.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Ball screws","item":"https://cnc.rohu.in/lessons/ballscrews/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/" class="on" aria-current="page"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 7 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Ball screws</h1><p class="lede">A ball screw turns the motor's rotation into straight-line travel: exactly 5 mm for every turn.</p>
+<h2>A nut that cannot spin must travel</h2>
+<p>Hold a nut so it cannot rotate, turn the bolt, and the nut moves along the bolt. That is all a screw drive is. The axis is fixed to the nut. The motor turns the screw. The rails stop the nut from spinning, so it travels.</p>
+<div data-w="screw3d"><p class="cap">Interactive: Ball screw bench. Turn the motor and watch the nut travel. SFU1605: 16 mm diameter, 5 mm per turn. It appears when the page has loaded.</p></div>
+<h2>Why balls</h2>
+<p>In an ordinary nut the threads slide against each other. That wastes most of the motor's effort as friction, wears the nut, and needs a gap to work at all. In a ball screw, steel balls roll in a spiral groove between the screw and the nut, then return through a tube to roll again, just like the balls in a rail block.</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Ball screw</th><th>Plain lead screw</th></tr></thead>
+<tbody>
+<tr><td>Motor effort that becomes push</td><td>about 90%</td><td>30 to 50%</td></tr>
+<tr><td>Play when reversing</td><td>a few hundredths of a mm</td><td>0.1 mm and growing with wear</td></tr>
+<tr><td>Holds position with power off</td><td>No. It can be back-driven</td><td>Yes</td></tr>
+</tbody></table></div>
+<p>The last row has a practical consequence: with the power off, the weight of the spindle can turn the Z screw and the Z axis may slowly sink. Park it on a block of wood.</p>
+<h2>Reading the name: SFU1605</h2>
+<ul>
+<li><b>SFU</b>: a single flanged nut. The round flange with bolt holes is how the nut is fixed to the axis.</li>
+<li><b>16</b>: the screw is 16 mm in diameter.</li>
+<li><b>05</b>: the lead is 5 mm. One turn moves the nut 5 mm.</li>
+</ul>
+<div class="note why"><b>What the lead decides</b><p>A small lead means fine resolution and lots of pushing force but low top speed. A large lead is the reverse. 5 mm is a middle choice: your 200-step motor gives 0.025 mm per full step, far finer than wood needs, with plenty of force.</p></div>
+<h2>How the ends are held</h2>
+<p>The screw has to be held so that it can spin freely but cannot move along its own length. If it could shift even 0.05 mm lengthwise, the whole axis would shift with it.</p>
+<figure><svg viewBox="0 0 720 190" role="img" aria-label="A ball screw held by a fixed bearing pair at the motor end and a floating bearing at the far end" style="color:var(--ink)">
+<rect x="20" y="62" width="70" height="66" rx="5" fill="var(--ink)"/><text x="55" y="150" text-anchor="middle" font-size="12">Motor</text>
+<rect x="96" y="80" width="30" height="30" fill="var(--warn)"/><text x="111" y="126" text-anchor="middle" font-size="12">Coupler</text>
+<rect x="90" y="89" width="570" height="12" fill="var(--steel)" stroke="var(--ink)"/>
+<rect x="140" y="56" width="64" height="78" rx="4" fill="var(--part)"/><rect x="150" y="70" width="18" height="50" fill="var(--panel2)" stroke="var(--ink)"/><rect x="174" y="70" width="18" height="50" fill="var(--panel2)" stroke="var(--ink)"/>
+<rect x="208" y="82" width="14" height="26" fill="var(--accent)"/>
+<text x="172" y="46" text-anchor="middle" font-size="13" font-weight="600">Fixed end</text><text x="172" y="150" text-anchor="middle" font-size="12">2 × 7001 angular contact</text><text x="172" y="166" text-anchor="middle" font-size="12">clamped by the FM12 lock nut</text>
+<rect x="390" y="72" width="70" height="46" rx="4" fill="var(--accent)"/><text x="425" y="100" text-anchor="middle" font-size="12" style="fill:var(--accent-ink)">Ball nut</text>
+<rect x="610" y="62" width="44" height="66" rx="4" fill="var(--part)"/><rect x="623" y="74" width="18" height="42" fill="var(--panel2)" stroke="var(--ink)"/>
+<text x="632" y="46" text-anchor="middle" font-size="13" font-weight="600">Floating end</text><text x="632" y="150" text-anchor="middle" font-size="12">1 × 6000 bearing</text><text x="632" y="166" text-anchor="middle" font-size="12">free to slide lengthwise</text>
+<line x1="250" y1="30" x2="330" y2="30" stroke="var(--x)" stroke-width="2.5"/><polygon points="250,30 260,25 260,35" fill="var(--x)"/><polygon points="330,30 320,25 320,35" fill="var(--x)"/><text x="290" y="22" text-anchor="middle" font-size="12">push and pull taken here</text>
+</svg><figcaption>One end is fixed, the other floats. The fixed end takes all the push and pull along the screw, which is called thrust. The floating end only stops the far end from waving about.</figcaption></figure>
+<ul>
+<li><b>Fixed end, at the motor.</b> A pair of 7001 angular contact bearings, mounted facing each other and squeezed together by the FM12 lock nut. Angular contact bearings are made to take force along the shaft. Squeezing the pair removes all end play.</li>
+<li><b>Floating end.</b> A single 6000 deep-groove bearing that supports the screw sideways but lets it slide lengthwise.</li>
+</ul>
+<div class="note why"><b>Why not fix both ends?</b><p>Aluminium and steel expand by different amounts when they warm up. Over 1.4 m and a 10 °C change, the frame grows about 0.15 mm more than the screw. If both ends were clamped, that difference would stretch the screw or crush the bearings. Letting one end float gives the difference somewhere to go.</p></div>
+<h2>Whip: the speed limit of long screws</h2>
+<p>A long thin shaft spun fast enough starts to bow outward and skip like a rope. For a 16 mm screw about 1.3 m between supports, that critical speed is roughly 1000 to 1200 rpm, which is 5 to 6 m/min of travel. In practice your stepper motors run out of torque before that, so the limit rarely bites, but it is the reason very large routers use rack and pinion instead.</p>
+<h2>The coupler</h2>
+<p>The motor shaft is 8 mm and the machined end of the screw is 10 mm, so the D20 × L30 coupler has a different bore at each end. It clamps both shafts and tolerates a small misalignment. Tighten the clamp screws properly. A slipping coupler is one of the most common causes of a machine that slowly loses position.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>One turn = 5 mm. With 200 steps per turn, one full step = 0.025 mm.</li>
+<li>Balls roll instead of slide: efficient and nearly free of play.</li>
+<li>Fixed end takes the thrust, floating end allows for heat expansion.</li>
+<li>Ball screws can be back-driven, so Z may sink with the power off.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. The motor makes 12 full turns. How far does the axis travel on an SFU1605 screw?</p><ul><li>12 mm</li><li>60 mm</li><li>192 mm</li></ul><p class="why">Answer: 60 mm. The lead is 5 mm per turn: 12 × 5 = 60 mm.</p></div><div class="q"><p>2. What does the FM12 lock nut do?</p><ul><li>Stops the ball nut from falling off</li><li>Squeezes the pair of angular contact bearings together so the screw has no end play</li><li>Locks the motor shaft</li></ul><p class="why">Answer: Squeezes the pair of angular contact bearings together so the screw has no end play. It preloads the fixed-end bearing pair. If it works loose, the whole screw can shift lengthwise and the axis shows backlash.</p></div><div class="q"><p>3. Why is one end of the screw left free to slide in its bearing?</p><ul><li>To make assembly quicker</li><li>So the frame and screw can expand by different amounts with temperature</li><li>So the screw can be removed without tools</li></ul><p class="why">Answer: So the frame and screw can expand by different amounts with temperature. Aluminium grows more than steel when warm. A floating end stops that difference from loading the bearings.</p></div></section><div class="lnav"><a href="../../lessons/rails/">Back: Linear rails and blocks</a><a class="next" href="../../lessons/steppers/">Next: Stepper motors</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Maintenance and care | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/maintenance/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/maintenance.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Maintenance and care">
+<meta property="og:description" content="Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/maintenance/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/maintenance/#lesson","name":"Maintenance and care","description":"Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.","url":"https://cnc.rohu.in/lessons/maintenance/","learningResourceType":"Lesson","position":29,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/maintenance.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Maintenance and care","item":"https://cnc.rohu.in/lessons/maintenance/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/" class="on" aria-current="page"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 29 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Maintenance and care</h1><p class="lede">Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.</p>
+<p>Nothing on this machine wears out quickly if it is kept clean, oiled and tight. Almost every machine that "lost its accuracy" has a loose bolt, a dry rail or a swollen spoilboard. This lesson is the routine that prevents all three.</p>
+<div data-w="maint"><p class="cap">Interactive: Maintenance map. Pick an interval. The parts it concerns light up on the machine, and the jobs are listed below it. It appears when the page has loaded.</p><h3>Session</h3><ul><li><b>Vacuum chips and dust off the rails, the screws and the table.</b> Dust holds moisture against bare steel and works into the blocks and nuts as grit.</li><li><b>Blow or brush out the collet and its nut.</b> One grain of dust under the collet makes the bit wobble.</li><li><b>Look at the cutting edges of the bit.</b> A chipped or shiny, rounded edge burns the wood and loads the machine.</li><li><b>Listen while the axes jog end to end.</b> A new click, grind or squeak is the earliest warning you get.</li></ul><h3>Weekly</h3><ul><li><b>Wipe the rails and screws with a lightly oiled rag.</b> A thin film of oil stops rust. In monsoon months do this even if the machine was not used.</li><li><b>Run each cable chain through its full travel and watch the cables.</b> A cable that rubs or kinks will break inside its insulation and give faults that come and go.</li><li><b>Press each limit switch by hand and watch the sender.</b> A switch that has stopped working shows itself here and not as a crash.</li><li><b>Press the E-stop and check that everything stops.</b> You need to know it works before the day you need it.</li></ul><h3>Monthly</h3><ul><li><b>Grease the 12 rail blocks and the 4 ball nuts.</b> One or two small pumps each, then run the axis end to end and wipe off what comes out.</li><li><b>Check every coupler clamp screw.</b> Draw a pen line across shaft and coupler. If the line breaks later, it slipped.</li><li><b>Push and pull each screw endways by hand.</b> Any click or movement means the lock nut at the fixed end has loosened.</li><li><b>Go round every bolt with a hex key, printed parts first.</b> Plastic creeps under a bolt, so these joints loosen fastest.</li><li><b>Look for cracks in printed parts, mostly around bolt holes.</b> A cracked mount behaves like backlash. Print a spare before it fails.</li><li><b>Measure backlash on each axis and write it down.</b> A number that grows from month to month tells you something is wearing or loosening.</li></ul><h3>Season</h3><ul><li><b>Re-surface the spoilboard.</b> MDF swells and shrinks with humidity, so its top stops being flat.</li><li><b>Check gantry squareness with the two diagonals.</b> Switches and brackets shift a little over months.</li><li><b>Re-check spindle tram.</b> A hard crash or a re-tightened mount can tilt it.</li><li><b>Check the base frame bolts and the diagonals of the base.</b> The frame carries everything else.</li><li><b>Open the electronics box with the power off: blow out dust, check terminals and fans.</b> Screw terminals work loose with heat cycles, and a loose terminal gets hot.</li><li><b>Trim router: check the brushes. Water-cooled spindle: change the coolant.</b> Both wear out quietly.</li></ul></div>
+<h2>The schedule on one page</h2>
+<div class="tbl"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody>
+<tr><td>Every session</td><td>Vacuum chips off the rails, screws and table. Clean the collet and nut. Look at the bit's edges. Listen as the axes move.</td></tr>
+<tr><td>Weekly, or every 20 hours of cutting</td><td>Wipe rails and screws with a lightly oiled rag. Check that the cable chains move freely. Test the E-stop and the limit switches.</td></tr>
+<tr><td>Monthly</td><td>Grease the rail blocks and ball nuts. Check couplers, lock nuts, nut brackets and all bolts, printed parts first. Look for cracks. Measure backlash and log it.</td></tr>
+<tr><td>Every season, and at the start and end of the monsoon</td><td>Re-surface the spoilboard. Re-check gantry squareness and spindle tram. Check the base frame. Clean the electronics box. Check router brushes or spindle coolant.</td></tr>
+</tbody></table></div>
+<h2>Lubrication</h2>
+<p>Two things need lubricant: the twelve rail blocks and the four ball nuts. Both are full of rolling steel balls, and both have a grease nipple, a small one-way valve that a grease gun pushes onto.</p>
+<div class="tbl"><table><thead><tr><th>What</th><th>Use</th><th>How much</th></tr></thead><tbody>
+<tr><td>Rail blocks (grease nipple on the end cap)</td><td>Light lithium grease, NLGI grade 1 or 2</td><td>One or two small pumps. Stop when a little fresh grease shows at the wiper seals.</td></tr>
+<tr><td>Ball nuts (nipple or oil hole on the flange)</td><td>The same grease</td><td>One or two small pumps, then run the axis end to end.</td></tr>
+<tr><td>Rails and screws (the bare steel)</td><td>Light machine oil or slideway oil on a rag</td><td>A thin film. If you can see it drip, it is too much.</td></tr>
+<tr><td>Screw end bearings</td><td>Nothing. They are sealed for life</td><td>Replace them if they become rough or noisy.</td></tr>
+</tbody></table></div><ol class="steps">
+<li>Wipe the nipple clean so the gun does not push grit into the block.</li>
+<li>Push the grease gun squarely onto the nipple and give one small pump.</li>
+<li>Slide the block, or run the axis, over its whole travel to spread the grease.</li>
+<li>Wipe away what comes out at the seals. Grease left on the outside collects dust and turns into grinding paste.</li>
+</ol><div class="note"><b>If your blocks have no nipple fitted</b><p>Some kits ship the nipples in a separate bag, and on a few blocks the printed parts cover the hole. Fit the nipples before assembly where you can reach them. Where you cannot, use a grease gun with a needle tip at the gap between the wiper seal and the rail.</p></div><div class="note warn"><b>Not WD-40</b><p>WD-40 is a thin solvent. It washes grease out of the blocks and evaporates, leaving them dry. Use it to clean off rust or old sticky oil if you must, then put proper oil and grease back.</p></div>
+<h2>Checks that catch faults early</h2>
+<div class="tbl"><table><thead><tr><th>Check</th><th>How</th><th>Good result</th></tr></thead><tbody>
+<tr><td>Coupler slip</td><td>Draw a pen line across the motor shaft and coupler, and another across the coupler and screw</td><td>The lines still meet after a week of work</td></tr>
+<tr><td>Screw end play</td><td>With the drivers off, grip the screw near the fixed end and push and pull it along its length</td><td>No click, no movement you can feel</td></tr>
+<tr><td>Axis smoothness</td><td>With the drivers off, turn each screw by hand over the full travel</td><td>The same light, even drag everywhere</td></tr>
+<tr><td>Backlash</td><td>The dial indicator test in <a href="../../lessons/precision/">the precision lesson</a></td><td>A few hundredths of a millimetre, and not growing</td></tr>
+<tr><td>Squareness</td><td>Mark a large square and compare its diagonals</td><td>Within about 1 mm over a 1 m square</td></tr>
+<tr><td>Tram</td><td>Swing a bent rod in the collet, as in <a href="../../lessons/assembly/">the assembly lesson</a></td><td>The tip touches all the way round</td></tr>
+<tr><td>Motor and driver temperature</td><td>A hand on each motor after an hour of cutting</td><td>Hot but touchable for a few seconds. Too hot to touch means the current is set too high</td></tr>
+</tbody></table></div>
+<h2>The cutting motor</h2>
+<ul>
+<li><b>Trim router:</b> its carbon brushes wear down. Check them about every 100 hours of running and replace the pair when they are near the wear mark, or about 5 mm long. Blow dust out of its air vents every session, because it breathes the dust it makes.</li>
+<li><b>Air-cooled spindle:</b> keep the fan cover and fins clear of dust.</li>
+<li><b>Water-cooled spindle:</b> check the coolant level and that it is really flowing before every session. Change the coolant every few months and whenever it turns cloudy.</li>
+<li><b>Any spindle after a long rest:</b> run it for a few minutes at low speed and then at medium speed before cutting. This spreads the bearing grease.</li>
+<li><b>Collets are wear parts.</b> Replace one when bits start to slip, when the finish gets worse with no other cause, or if it has ever been tightened with no bit in it.</li>
+</ul>
+<h2>The spoilboard and the electronics</h2>
+<ul>
+<li>Re-surface the spoilboard when cut depth starts to vary across the table, or when it is too scarred to hold thin work flat. Each skim takes about 0.5 mm. Replace the board when the screw heads are getting close to the surface.</li>
+<li>Once a season, with the mains unplugged and after a five-minute wait, open the electronics box. Blow out the dust. Check every screw terminal with a screwdriver, because they loosen with heating and cooling. Check that the fans turn and their filters are clean.</li>
+<li>Look along each cable chain for cables with worn or cracked insulation. Replace a damaged cable at once. A motor wire that breaks while its driver is powered can destroy the driver.</li>
+</ul><div class="note"><b>Coastal Kerala and rust</b><p>Salt air and monsoon humidity rust bare steel quickly, and the rails and ball screws are bare bearing steel. If the machine will stand for more than a few days, wipe them with oil and put a cover over it. Wood dust left on a rail holds moisture against it, so cleaning is also rust prevention. A few bags of silica gel in the electronics box help too. Light surface rust comes off with oil and a nylon scouring pad. Never use sandpaper on a rail.</p></div>
+<h2>Spares worth keeping</h2>
+<div class="tbl"><table><thead><tr><th>Spare</th><th>Why</th></tr></thead><tbody>
+<tr><td>Bits you use most, two of each</td><td>A broken bit on a Sunday evening should not end the job.</td></tr>
+<tr><td>A collet for each shank size</td><td>Cheap, and it wears.</td></tr>
+<tr><td>One limit switch, one coupler</td><td>Small parts that stop the whole machine when they fail.</td></tr>
+<tr><td>One stepper driver</td><td>The most likely electronic part to fail, and all four are the same.</td></tr>
+<tr><td>Fuses, T-nuts, M4 and M5 bolts</td><td>Dropped ones are never found again.</td></tr>
+<tr><td>Printed spares of the small mounts</td><td>Print them while the printer is set up.</td></tr>
+<tr><td>Router brushes, if you use a trim router</td><td>They always wear out in the middle of a job.</td></tr>
+</tbody></table></div>
+<h2>The log</h2>
+<p>Keep one page per month: the date, hours run, what you greased, tightened or replaced, and your measured backlash and diagonals. A fault that grows slowly, such as backlash creeping from 0.03 to 0.08 mm, is invisible day to day and obvious in a log.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Clean every session, oil weekly, grease and tighten monthly, re-surface each season.</li>
+<li>A little grease, often. Wipe off the extra.</li>
+<li>Pen marks on couplers and bolt heads show movement at a glance.</li>
+<li>Log backlash and squareness. Trends tell you more than single readings.</li>
+<li>In humid weather, oil the bare steel even when the machine is not used.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Which is the best routine lubricant for rail blocks and ball nuts?</p><ul><li>WD-40</li><li>A small amount of light lithium grease</li><li>Cooking oil</li></ul><p class="why">Answer: A small amount of light lithium grease. WD-40 dissolves grease. Bearings need a proper grease or slideway oil in small quantities.</p></div><div class="q"><p>2. You draw a pen line across a coupler and its shaft. A week later the two halves of the line no longer meet. This means:</p><ul><li>The pen was faulty</li><li>The coupler has slipped on the shaft and its clamp screw needs tightening</li><li>The motor is too strong</li></ul><p class="why">Answer: The coupler has slipped on the shaft and its clamp screw needs tightening. A broken line is direct proof of slip, which shows up in the work as lost position.</p></div><div class="q"><p>3. Why write backlash measurements in a log?</p><ul><li>It is a legal requirement</li><li>A slow increase over months shows that something is wearing or loosening before it spoils a job</li><li>To calculate the feed rate</li></ul><p class="why">Answer: A slow increase over months shows that something is wearing or loosening before it spoils a job. One reading says little. A rising trend tells you to go looking for the cause.</p></div></section><div class="lnav"><a href="../../lessons/troubleshooting/">Back: Fault finding</a><a class="next" href="../../lessons/tool-changing/">Next: Tool changing, from touch plate to ATC</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

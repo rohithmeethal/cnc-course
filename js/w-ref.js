@@ -86,33 +86,36 @@ W('tram3d', function (host) {
 });
 
 /* ---------- maintenance map ---------- */
+/* Kept on CNC so tools/build-pages.js can also write it into the static pages. */
+CNC.MAINT = {
+  session: ['Session', ['rail', 'screw', 'spoil', 'spindle', 'bit'], [
+    ['Vacuum chips and dust off the rails, the screws and the table', 'Dust holds moisture against bare steel and works into the blocks and nuts as grit.'],
+    ['Blow or brush out the collet and its nut', 'One grain of dust under the collet makes the bit wobble.'],
+    ['Look at the cutting edges of the bit', 'A chipped or shiny, rounded edge burns the wood and loads the machine.'],
+    ['Listen while the axes jog end to end', 'A new click, grind or squeak is the earliest warning you get.']]],
+  week: ['Weekly', ['rail', 'screw', 'chain', 'limit'], [
+    ['Wipe the rails and screws with a lightly oiled rag', 'A thin film of oil stops rust. In monsoon months do this even if the machine was not used.'],
+    ['Run each cable chain through its full travel and watch the cables', 'A cable that rubs or kinks will break inside its insulation and give faults that come and go.'],
+    ['Press each limit switch by hand and watch the sender', 'A switch that has stopped working shows itself here and not as a crash.'],
+    ['Press the E-stop and check that everything stops', 'You need to know it works before the day you need it.']]],
+  month: ['Monthly', ['block', 'coupler', 'bearing', 'plate', 'zaxis', 'motor'], [
+    ['Grease the 12 rail blocks and the 4 ball nuts', 'One or two small pumps each, then run the axis end to end and wipe off what comes out.'],
+    ['Check every coupler clamp screw', 'Draw a pen line across shaft and coupler. If the line breaks later, it slipped.'],
+    ['Push and pull each screw endways by hand', 'Any click or movement means the lock nut at the fixed end has loosened.'],
+    ['Go round every bolt with a hex key, printed parts first', 'Plastic creeps under a bolt, so these joints loosen fastest.'],
+    ['Look for cracks in printed parts, mostly around bolt holes', 'A cracked mount behaves like backlash. Print a spare before it fails.'],
+    ['Measure backlash on each axis and write it down', 'A number that grows from month to month tells you something is wearing or loosening.']]],
+  season: ['Season', ['spoil', 'gantry', 'spindle', 'cross'], [
+    ['Re-surface the spoilboard', 'MDF swells and shrinks with humidity, so its top stops being flat.'],
+    ['Check gantry squareness with the two diagonals', 'Switches and brackets shift a little over months.'],
+    ['Re-check spindle tram', 'A hard crash or a re-tightened mount can tilt it.'],
+    ['Check the base frame bolts and the diagonals of the base', 'The frame carries everything else.'],
+    ['Open the electronics box with the power off: blow out dust, check terminals and fans', 'Screw terminals work loose with heat cycles, and a loose terminal gets hot.'],
+    ['Trim router: check the brushes. Water-cooled spindle: change the coolant', 'Both wear out quietly.']]]
+};
+
 W('maint', function (host) {
-  var SETS = {
-    session: ['Session', ['rail', 'screw', 'spoil', 'spindle', 'bit'], [
-      ['Vacuum chips and dust off the rails, the screws and the table', 'Dust holds moisture against bare steel and works into the blocks and nuts as grit.'],
-      ['Blow or brush out the collet and its nut', 'One grain of dust under the collet makes the bit wobble.'],
-      ['Look at the cutting edges of the bit', 'A chipped or shiny, rounded edge burns the wood and loads the machine.'],
-      ['Listen while the axes jog end to end', 'A new click, grind or squeak is the earliest warning you get.']]],
-    week: ['Weekly', ['rail', 'screw', 'chain', 'limit'], [
-      ['Wipe the rails and screws with a lightly oiled rag', 'A thin film of oil stops rust. In monsoon months do this even if the machine was not used.'],
-      ['Run each cable chain through its full travel and watch the cables', 'A cable that rubs or kinks will break inside its insulation and give faults that come and go.'],
-      ['Press each limit switch by hand and watch the sender', 'A switch that has stopped working shows itself here and not as a crash.'],
-      ['Press the E-stop and check that everything stops', 'You need to know it works before the day you need it.']]],
-    month: ['Monthly', ['block', 'coupler', 'bearing', 'plate', 'zaxis', 'motor'], [
-      ['Grease the 12 rail blocks and the 4 ball nuts', 'One or two small pumps each, then run the axis end to end and wipe off what comes out.'],
-      ['Check every coupler clamp screw', 'Draw a pen line across shaft and coupler. If the line breaks later, it slipped.'],
-      ['Push and pull each screw endways by hand', 'Any click or movement means the lock nut at the fixed end has loosened.'],
-      ['Go round every bolt with a hex key, printed parts first', 'Plastic creeps under a bolt, so these joints loosen fastest.'],
-      ['Look for cracks in printed parts, mostly around bolt holes', 'A cracked mount behaves like backlash. Print a spare before it fails.'],
-      ['Measure backlash on each axis and write it down', 'A number that grows from month to month tells you something is wearing or loosening.']]],
-    season: ['Season', ['spoil', 'gantry', 'spindle', 'cross'], [
-      ['Re-surface the spoilboard', 'MDF swells and shrinks with humidity, so its top stops being flat.'],
-      ['Check gantry squareness with the two diagonals', 'Switches and brackets shift a little over months.'],
-      ['Re-check spindle tram', 'A hard crash or a re-tightened mount can tilt it.'],
-      ['Check the base frame bolts and the diagonals of the base', 'The frame carries everything else.'],
-      ['Open the electronics box with the power off: blow out dust, check terminals and fans', 'Screw terminals work loose with heat cycles, and a loose terminal gets hot.'],
-      ['Trim router: check the brushes. Water-cooled spindle: change the coolant', 'Both wear out quietly.']]]
-  };
+  var SETS = CNC.MAINT;
   var body = frame(host, 'Maintenance map', 'Pick an interval. The parts it concerns light up on the machine, and the jobs are listed below it');
   var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
   var m = null, cur = 'session', pan = row.lastChild;

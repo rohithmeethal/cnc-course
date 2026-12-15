@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Tool changing, from touch plate to ATC | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Real jobs use more than one bit. There is a ladder of ways to change tools, from a spanner and a touch plate up to a spindle that swaps its own.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/tool-changing/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/tool-changing.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Tool changing, from touch plate to ATC">
+<meta property="og:description" content="Real jobs use more than one bit. There is a ladder of ways to change tools, from a spanner and a touch plate up to a spindle that swaps its own.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/tool-changing/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/tool-changing/#lesson","name":"Tool changing, from touch plate to ATC","description":"Real jobs use more than one bit. There is a ladder of ways to change tools, from a spanner and a touch plate up to a spindle that swaps its own.","url":"https://cnc.rohu.in/lessons/tool-changing/","learningResourceType":"Lesson","position":30,"timeRequired":"PT14M","educationalLevel":"Advanced","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/tool-changing.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Tool changing, from touch plate to ATC","item":"https://cnc.rohu.in/lessons/tool-changing/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/" class="on" aria-current="page"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Advanced · Lesson 30 of 32</span><span class="chip adv">Advanced</span><span>14 min</span></div><h1>Tool changing, from touch plate to ATC</h1><p class="lede">Real jobs use more than one bit. There is a ladder of ways to change tools, from a spanner and a touch plate up to a spindle that swaps its own.</p>
+<h2>The real problem is length, not swapping</h2>
+<p>Undoing a collet nut takes thirty seconds. The hard part is that the new bit sticks out a different amount from the old one. The controller's idea of where the tip is, the Z zero you set so carefully, is now wrong by the difference. Every level of tool changing is a different answer to one question: how does the machine learn the new tool's length?</p>
+<div data-w="tlo3d"><p class="cap">Interactive: Tool length offset. Every bit sticks out a different amount. Measure it, or the machine cuts at the wrong depth. It appears when the page has loaded.</p></div>
+<p>Change tools with the measurement on, then untick the box and change again to see what the same program does when the controller is working from the old length.</p>
+<h2>Level 1: manual change, re-zero on the work</h2>
+<p>The job is split into one G-code file per tool, or the program pauses at each <code>M6</code>. You swap the bit and set Z zero again on the stock with paper or a touch plate, then continue.</p>
+<ul>
+<li><b>Needs:</b> nothing extra. A touch plate (a few hundred rupees) makes it quick.</li>
+<li><b>Catch:</b> the surface you zeroed on must still exist. If the first tool machined it away, you need to plan a reference spot that stays untouched.</li>
+</ul>
+<h2>Level 2: manual change with a fixed tool setter</h2>
+<p>A tool setter is a small, accurate switch bolted to a fixed place at the edge of the table. After each manual change the machine goes to it, touches off the new bit and works out the length difference by itself. You set Z zero on the work once, with the first tool, and never again in that job.</p>
+<ul>
+<li><b>Needs:</b> a tool setter (roughly ₹1,500 to ₹6,000), a homed machine, and a controller with tool-change support. grblHAL, FluidNC, LinuxCNC and Mach can all do this.</li>
+<li><b>Why it is the sweet spot for your machine:</b> it gives you nearly all the convenience of a tool changer for almost no money or weight. A bit change takes under a minute and cannot introduce a depth error.</li>
+</ul>
+<h2>Level 3: quick-change with a standard spindle</h2>
+<p>Systems such as RapidChange ATC use a row of sockets that grip the ER collet nut. The spindle lowers into a socket and turns slowly in reverse to unscrew the nut and leave the tool behind, then moves to another socket and turns forward to screw a different tool on. A tool setter then measures it.</p>
+<ul>
+<li><b>Needs:</b> a VFD spindle that the controller can run slowly in both directions (a trim router cannot do this), a spare collet and nut for every tool, and controller support. Plug-ins or macros exist for grblHAL and several other controllers.</li>
+<li><b>Catch:</b> everything depends on the spindle arriving exactly over each socket, so it wants reliable homing and a rigid machine.</li>
+</ul>
+<h2>Level 4: an ATC spindle</h2>
+<p>An automatic tool change spindle has a tapered socket in its nose and a spring-loaded gripper inside. Each bit lives permanently in its own tool holder (ISO20, ISO30 or BT30 taper). Compressed air releases the gripper. Springs clamp it. Because every bit stays in its holder, its length is measured once and stored in a tool table.</p>
+<div data-w="atc3d"><p class="cap">Interactive: Automatic tool change, step by step. An ATC spindle swaps its own tool holder at a rack on the edge of the table. It appears when the page has loaded.</p></div>
+<div class="tbl"><table>
+<thead><tr><th>You need</th><th>Why</th><th>Rough cost</th></tr></thead>
+<tbody>
+<tr><td>ATC spindle and VFD, 2.2 to 3 kW</td><td>The pneumatic drawbar is built in</td><td>₹1.2 to ₹2.5 lakh</td></tr>
+<tr><td>Tool holders and pull studs</td><td>One per tool</td><td>₹1,500 to ₹3,500 each</td></tr>
+<tr><td>Tool rack or carousel</td><td>Parks the holders</td><td>₹10,000 upward, or home-made</td></tr>
+<tr><td>Air compressor with dryer and filter, 6 to 7 bar</td><td>Releases the drawbar and blows the taper clean. Wet air ruins spindles, which matters in a humid climate</td><td>₹15,000 to ₹40,000</td></tr>
+<tr><td>Solenoid valves and sensors</td><td>The controller must know: drawbar open? tool present?</td><td>₹5,000 to ₹10,000</td></tr>
+<tr><td>A controller with tool tables and change logic</td><td>LinuxCNC, grblHAL, Mach4 and industrial controls</td><td>varies</td></tr>
+</tbody></table></div>
+<p class="cap">Rough orientation only. Imported spindle prices move with exchange rates and duty.</p>
+<div class="note warn"><b>On your machine</b><p>An ATC spindle weighs 8 to 12 kg and is designed for a heavy steel or cast gantry. Your Z axis is 3D printed on 15 mm rails and carries a 2 to 3 kg router or spindle comfortably. Hanging 10 kg on it would wreck stiffness and risk the Z motor dropping the load. Treat a true ATC as something for a later, heavier machine, or after rebuilding the Z axis and gantry plates in aluminium. Level 2 is the right target for this build.</p></div>
+<h2>Multi-spindle heads</h2>
+<p>Many production routers skip tool changing by carrying two to four separate spindles side by side on the Z axis, each with a different bit. Pneumatic cylinders push down whichever one is needed. The controller applies a stored X, Y and Z offset for each head.</p>
+<ul>
+<li><b>Good:</b> a change takes one or two seconds, and the mechanism is simple and robust. Common on door and furniture machines that always use the same three or four tools.</li>
+<li><b>Less good:</b> each extra spindle adds weight and takes away X travel, and you are limited to as many tools as you have spindles.</li>
+</ul>
+<h2>Twin and multi-gantry machines</h2>
+<p>Some large machines have two gantries on the same pair of Y rails, each with its own head. They can work on two sheets at once, or one can drill while the other routes. Each gantry needs its own drives and the controller must stop them colliding. This is factory equipment: the cost and control complexity only pay back in high-volume production. It is useful to know the term because you will see it in catalogues.</p>
+<h2>Which level, when</h2>
+<div class="tbl"><table>
+<thead><tr><th>Your situation</th><th>Go for</th></tr></thead>
+<tbody>
+<tr><td>Learning, one or two tools per job</td><td>Level 1 with a touch plate</td></tr>
+<tr><td>Regular jobs with three or four tools</td><td>Level 2: fixed tool setter</td></tr>
+<tr><td>Small production, VFD spindle, well-tuned machine</td><td>Level 3: quick-change magazine</td></tr>
+<tr><td>Daily production on a heavy machine</td><td>Level 4: ATC, or a multi-spindle head</td></tr>
+</tbody></table></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Changing tools is easy. Knowing the new tool's length is the real problem.</li>
+<li>A fixed tool setter solves it cheaply and suits this machine well.</li>
+<li>True ATC needs a heavy spindle, compressed air, tool holders and a capable controller.</li>
+<li>Multi-spindle and twin-gantry machines are production answers to the same problem.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. After swapping to a longer bit without re-measuring, a move to Z0 will:</p><ul><li>Stop above the work</li><li>Drive the bit into the work by the difference in length</li><li>Be unaffected</li></ul><p class="why">Answer: Drive the bit into the work by the difference in length. The controller still positions the spindle for the old, shorter bit, so the longer one goes too deep.</p></div><div class="q"><p>2. What does a fixed tool setter give you?</p><ul><li>Automatic bit swapping</li><li>Automatic measurement of each new tool's length, so Z zero stays valid</li><li>Higher spindle speed</li></ul><p class="why">Answer: Automatic measurement of each new tool's length, so Z zero stays valid. You still swap by hand, but the machine measures the new length and corrects for it.</p></div><div class="q"><p>3. Why is a true ATC spindle a poor fit for this machine as built?</p><ul><li>It is too slow</li><li>It weighs 8 to 12 kg, far more than the printed Z axis is designed to carry</li><li>It cannot cut wood</li></ul><p class="why">Answer: It weighs 8 to 12 kg, far more than the printed Z axis is designed to carry. The mass alone would overwhelm the Z axis stiffness, before counting the compressor and tool rack.</p></div></section><div class="lnav"><a href="../../lessons/maintenance/">Back: Maintenance and care</a><a class="next" href="../../lessons/going-further/">Next: Upgrades and going further</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Safety | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/safety/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/safety.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Safety">
+<meta property="og:description" content="A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/safety/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/safety/#lesson","name":"Safety","description":"A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.","url":"https://cnc.rohu.in/lessons/safety/","learningResourceType":"Lesson","position":27,"timeRequired":"PT8M","educationalLevel":"Beginner","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/safety.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Safety","item":"https://cnc.rohu.in/lessons/safety/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/" class="on" aria-current="page"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 27 of 32</span><span class="chip basic">Basics</span><span>8 min</span></div><h1>Safety</h1><p class="lede">A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.</p>
+<h2>What can hurt you</h2>
+<div class="cards">
+<div class="card"><h3>The bit</h3><p>Carbide is brittle. A bit that breaks sends a fragment out at high speed. A part that comes loose can be thrown the same way.</p></div>
+<div class="card"><h3>The moving machine</h3><p>The gantry pushes with tens of kilograms of force and does not know your hand is there. Pinch points exist at every end of travel.</p></div>
+<div class="card"><h3>Dust</h3><p>Fine wood and MDF dust damages lungs over years, and MDF dust contains resin. It is also a fire and explosion hazard in quantity.</p></div>
+<div class="card"><h3>Noise</h3><p>A trim router in a cut exceeds 95 dB. Hearing loss is gradual, painless and permanent.</p></div>
+<div class="card"><h3>Fire</h3><p>A dull bit rubbing in one spot can light wood dust. A stalled gantry with the spindle running is the classic cause.</p></div>
+<div class="card"><h3>Electricity</h3><p>230 V at the power supply and VFD. A VFD's capacitors stay charged for minutes after unplugging.</p></div>
+</div>
+<h2>Rules worth making automatic</h2>
+<ol>
+<li><b>Safety glasses on before the spindle starts.</b> Every time, including "just a quick test".</li>
+<li><b>Ear protection</b> whenever the spindle runs.</li>
+<li><b>Dust mask</b> (FFP2 / N95 or better) when cutting MDF or sanding, and a dust shoe with extraction on the machine.</li>
+<li><b>No gloves, no loose sleeves, no dangling cords or jewellery, long hair tied back.</b> Anything a spinning bit can grab, it will wind in with your hand attached.</li>
+<li><b>Hands out of the work area while anything is moving.</b> Never hold work by hand. Never brush chips away near a running bit.</li>
+<li><b>Never leave a running machine alone.</b> Not for a phone call. Most workshop fires start with "I was only gone for a minute".</li>
+<li><b>Spindle fully stopped</b> and, for a router, unplugged before changing a bit.</li>
+<li><b>Know where the E-stop is</b> without looking, and test it weekly.</li>
+<li><b>Keep a fire extinguisher</b> (ABC powder or CO₂) by the door, not behind the machine.</li>
+<li><b>Keep children and visitors behind a line</b> while it runs.</li>
+</ol>
+<h2>Dust extraction</h2>
+<p>Dust is the hazard that does its harm slowly, so it is the one people ignore. It is also bad for the machine: it dries out grease, holds moisture on the rails and hides your cut line.</p>
+<ul>
+<li><b>Catch it at the bit.</b> A dust shoe is a brush skirt around the bit with a hose port. It can be printed. It removes most of the dust before it reaches the air.</li>
+<li><b>A shop vacuum is the usual start.</b> It has strong suction through a 32 to 38 mm hose. Add a cyclone separator on a bucket in front of it, so chips drop into the bucket and the filter does not clog in ten minutes.</li>
+<li><b>Fine dust passes through cheap filters</b> and is blown back into the room. Use a fine or HEPA-class filter, or put the vacuum outside the window.</li>
+<li><b>Hang the hose from above</b> so it follows the gantry without dragging on it or catching on clamps.</li>
+<li><b>Earth the hose if you feel static shocks.</b> A bare wire run along a plastic hose and tied to the machine earth is enough.</li>
+<li><b>Still wear the mask</b> when cutting MDF. No extraction catches everything.</li>
+</ul>
+<h2>Electrical safety at home</h2>
+<ul>
+<li>Feed the machine through an RCCB rated 30 mA. It trips on leakage to earth and is what saves you if a live wire touches the frame.</li>
+<li>Proper earth on a three-pin plug. Check that the socket's earth really is connected: in older houses it sometimes is not.</li>
+<li>Wait five minutes after unplugging before opening a VFD or power supply.</li>
+<li>Keep liquids, including spindle coolant, away from the electronics box.</li>
+</ul>
+<h2>Materials to avoid</h2>
+<ul>
+<li><b>PVC sheet in a hot cut</b> releases hydrochloric acid fumes that corrode your rails and your lungs. PVC foam board cut cool with a sharp single flute is common in sign work, but ventilate well.</li>
+<li><b>Carbon fibre and fibreglass</b> make dust that is seriously harmful and conductive. Not without proper extraction and wet cutting.</li>
+<li><b>Unknown painted or treated timber.</b> Old paint may contain lead. Treated wood can contain arsenic or chromium compounds.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>Eyes, ears, lungs: protect all three.</li>
+<li>Nothing loose near the spindle. Hands out while it moves.</li>
+<li>Never leave it running unattended.</li>
+<li>RCCB, earth, and an extinguisher within reach.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Why should you not wear gloves at a CNC router?</p><ul><li>They make your hands sweat</li><li>A spinning bit can catch the glove and pull your hand in</li><li>They damage the bit</li></ul><p class="why">Answer: A spinning bit can catch the glove and pull your hand in. Rotating tools grab fabric. Bare skin gets a cut. A caught glove takes the hand with it.</p></div><div class="q"><p>2. The machine is 40 minutes into a 2-hour carve and you want tea. You should:</p><ul><li>Go, it has been fine so far</li><li>Pause the job, stop the spindle, and resume when you are back</li><li>Speed up the feed so it finishes sooner</li></ul><p class="why">Answer: Pause the job, stop the spindle, and resume when you are back. Fires and crashes happen when nobody is watching. Feed hold costs nothing.</p></div><div class="q"><p>3. What does an RCCB protect against?</p><ul><li>Voltage dips</li><li>Electric shock from current leaking to earth, for example through you</li><li>Overheating motors</li></ul><p class="why">Answer: Electric shock from current leaking to earth, for example through you. It compares live and neutral current and trips within milliseconds if some is escaping to earth.</p></div></section><div class="lnav"><a href="../../lessons/daily-use/">Back: Running the machine day to day</a><a class="next" href="../../lessons/troubleshooting/">Next: Fault finding</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

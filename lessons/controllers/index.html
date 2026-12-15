@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Controller, drivers and power supply | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Three boxes turn a text file into motion. None of them is in your kit, so this lesson explains what each does and how to choose.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/controllers/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/controllers.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Controller, drivers and power supply">
+<meta property="og:description" content="Three boxes turn a text file into motion. None of them is in your kit, so this lesson explains what each does and how to choose.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/controllers/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/controllers/#lesson","name":"Controller, drivers and power supply","description":"Three boxes turn a text file into motion. None of them is in your kit, so this lesson explains what each does and how to choose.","url":"https://cnc.rohu.in/lessons/controllers/","learningResourceType":"Lesson","position":12,"timeRequired":"PT14M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/controllers.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Controller, drivers and power supply","item":"https://cnc.rohu.in/lessons/controllers/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/" class="on" aria-current="page"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Electronics and software · Lesson 12 of 32</span><span class="chip core">Core</span><span>14 min</span></div><h1>Controller, drivers and power supply</h1><p class="lede">Three boxes turn a text file into motion. None of them is in your kit, so this lesson explains what each does and how to choose.</p>
+<h2>Who does what</h2>
+<div class="tbl"><table>
+<thead><tr><th>Box</th><th>Job</th><th>Think of it as</th></tr></thead>
+<tbody>
+<tr><td><b>Controller</b></td><td>Reads G-code, plans speed and acceleration, and outputs step and direction pulses for every motor. Also watches the limit switches and E-stop.</td><td>The brain</td></tr>
+<tr><td><b>Stepper drivers</b> (4)</td><td>Each takes the tiny pulses for one motor and switches the heavy coil current to match.</td><td>The muscles' nerves</td></tr>
+<tr><td><b>Power supply</b></td><td>Turns 230 V mains into steady low-voltage direct current (DC), 36 V or 48 V, that the drivers feed to the motors.</td><td>The heart</td></tr>
+</tbody></table></div>
+<h2>The language between controller and driver</h2>
+<p>Each driver listens to two signals. <b>STEP</b>: every pulse means "move one step". <b>DIR</b>: high or low means "this way" or "that way". Speed is simply how fast the pulses come. A third signal, ENABLE, switches the motor current on or off.</p>
+<div data-w="stepdir"><p class="cap">Interactive: STEP and DIR on an oscilloscope. Two wires per motor carry everything: one pulse = one step, one level = which way. It appears when the page has loaded.</p></div>
+<p>Push the feed rate up at 1/16 or 1/32 microstepping and watch the pulse rate climb past what an 8-bit board such as the Arduino Uno can produce: about 30 kHz, which is 30,000 pulses a second. This is a real limit you will meet when choosing settings.</p>
+<h2>Controller options</h2>
+<div class="tbl"><table>
+<thead><tr><th>Option</th><th>Runs on</th><th>Good</th><th>Less good</th><th>Rough cost</th></tr></thead>
+<tbody>
+<tr><td><b>GRBL</b> (classic)</td><td>Arduino Uno with a breakout shield</td><td>Cheapest, huge community, simple</td><td>3 axes only, 30 kHz pulse limit, cannot square two Y motors itself, no longer developed</td><td>₹1,000 to ₹2,000</td></tr>
+<tr><td><b>grblHAL</b></td><td>32-bit boards (Teensy 4.1 based, STM32, and others)</td><td>Dual-motor axes with auto-squaring, fast pulses, Ethernet on some boards, tool-change and probing support, active development</td><td>You must pick a board that suits external drivers</td><td>₹4,000 to ₹15,000</td></tr>
+<tr><td><b>FluidNC</b></td><td>ESP32 boards</td><td>Wi-Fi and a browser interface built in, one readable config file, auto-squaring</td><td>Fewer spare input and output pins on small boards</td><td>₹3,000 to ₹10,000</td></tr>
+<tr><td><b>LinuxCNC</b></td><td>A PC running Linux, plus a Mesa interface card</td><td>Industrial-grade: any number of axes, servos, full tool tables, custom logic. Free software</td><td>Needs a dedicated PC, and the most learning</td><td>₹15,000 to ₹30,000 for the card, plus a PC</td></tr>
+<tr><td><b>Mach3 / Mach4</b></td><td>A Windows PC plus a USB or Ethernet motion card</td><td>What most Indian router builders use, so local help and parts exist. Many screen layouts</td><td>Mach3 is old and unsupported. Licence is paid. Cheap USB cards vary in quality</td><td>₹3,000 to ₹15,000 for the card, plus licence</td></tr>
+<tr><td><b>Standalone (DDCS and similar)</b></td><td>A self-contained box with screen and keypad</td><td>No PC at the machine. Reads G-code from a USB stick</td><td>Small screen, limited support, quirks</td><td>₹12,000 to ₹25,000</td></tr>
+</tbody></table></div>
+<p class="cap">Prices are rough late-2026 ranges for orientation. Check current listings before you budget.</p>
+<div data-w="ctrlpick"><p class="cap">Interactive: Which controller suits you? Three questions, one suggestion. A starting point, not a verdict. It appears when the page has loaded.</p></div>
+<div class="note"><b>A sensible default for this machine</b><p>A 32-bit board running grblHAL or FluidNC, with at least four outputs for external drivers and at least four limit inputs. That gives each Y motor its own driver and switch for automatic squaring, enough speed for any microstep setting, and it uses the same G-code and sender programs as the enormous GRBL community. If you later want a tool changer, grblHAL has the most room to grow short of LinuxCNC.</p></div>
+<h2>Drivers</h2>
+<p>You need four, one per motor, each able to supply 3 A.</p>
+<div class="tbl"><table>
+<thead><tr><th>Driver</th><th>What it is</th><th>Verdict</th><th>Rough cost each</th></tr></thead>
+<tbody>
+<tr><td>TB6600</td><td>Basic analogue driver, up to about 40 V</td><td>Works, but noisy and rough at low speed. The ratings on clones are optimistic.</td><td>₹500 to ₹900</td></tr>
+<tr><td>DM542</td><td>Digital driver, 20 to 50 V, up to 4.2 A peak</td><td>The standard choice for NEMA 23 at 3 A. Quiet and smooth.</td><td>₹1,200 to ₹2,500</td></tr>
+<tr><td>DM556</td><td>As DM542 with more current headroom (5.6 A)</td><td>Fine, slightly more than you need.</td><td>₹1,800 to ₹3,000</td></tr>
+<tr><td>Closed-loop set (motor with encoder plus matching driver)</td><td>The driver watches the motor and corrects or raises an alarm if it falls behind</td><td>Removes silent lost steps. You would replace the kit motors, so treat it as a later upgrade.</td><td>₹6,000 to ₹10,000 per axis</td></tr>
+</tbody></table></div>
+<h2>Power supply</h2>
+<h3>Voltage</h3>
+<p>You saw in the stepper lesson that voltage buys speed. Stay inside the driver's limit with a margin, because a slowing motor pushes voltage back into the supply. For DM542 drivers (50 V maximum) a <b>36 V</b> supply is the comfortable choice. 48 V is too close to the limit for that driver.</p>
+<h3>Current</h3>
+<p>The motors never all draw full current from the supply at once. A common rule is two thirds of the total rated motor current:</p>
+<p style="font-family:var(--f-mono);font-size:14.5px">4 motors × 3 A × 0.67 ≈ 8 A &nbsp;→&nbsp; choose a 36 V, 10 A (350 W) supply</p>
+<p>A 36 V 10 A switch-mode supply costs roughly ₹2,000 to ₹3,500. The controller usually wants its own small 5 V, 12 V or 24 V supply. Keeping logic power separate from motor power avoids a lot of strange faults.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Controller thinks, drivers amplify, supply feeds.</li>
+<li>STEP and DIR are the whole interface to a driver.</li>
+<li>Choose a controller that can drive two Y motors independently.</li>
+<li>Four DM542-class drivers and a 36 V 10 A supply fit your motors.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. What does one pulse on the STEP wire do?</p><ul><li>Moves the motor one (micro)step</li><li>Sets the motor current</li><li>Turns the spindle on</li></ul><p class="why">Answer: Moves the motor one (micro)step. Each pulse is one increment. The pulse rate is the speed and the count is the distance.</p></div><div class="q"><p>2. Why is classic GRBL on an Arduino Uno a weak match for this machine?</p><ul><li>It cannot read G-code</li><li>It has only three axis outputs, so it cannot drive the two Y motors separately to square the gantry</li><li>It needs a Windows PC</li></ul><p class="why">Answer: It has only three axis outputs, so it cannot drive the two Y motors separately to square the gantry. Both Y drivers would share one signal. grblHAL, FluidNC and LinuxCNC can treat them as a squared pair.</p></div><div class="q"><p>3. Four 3 A motors. Which supply is sensible with DM542 drivers?</p><ul><li>12 V, 3 A</li><li>36 V, 10 A</li><li>60 V, 20 A</li></ul><p class="why">Answer: 36 V, 10 A. 36 V leaves margin below the driver's 50 V limit, and about two thirds of 12 A total is 8 A.</p></div></section><div class="lnav"><a href="../../lessons/squaring/">Back: Dual Y motors, squaring and racking</a><a class="next" href="../../lessons/wiring/">Next: Wiring it up</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

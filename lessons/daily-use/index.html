@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Running the machine day to day | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The routine around the cutting: starting up, reading the sender screen, changing a bit, and getting a job back after something interrupts it.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/daily-use/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/daily-use.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Running the machine day to day">
+<meta property="og:description" content="The routine around the cutting: starting up, reading the sender screen, changing a bit, and getting a job back after something interrupts it.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/daily-use/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/daily-use/#lesson","name":"Running the machine day to day","description":"The routine around the cutting: starting up, reading the sender screen, changing a bit, and getting a job back after something interrupts it.","url":"https://cnc.rohu.in/lessons/daily-use/","learningResourceType":"Lesson","position":26,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/daily-use.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Running the machine day to day","item":"https://cnc.rohu.in/lessons/daily-use/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/" class="on" aria-current="page"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 26 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>Running the machine day to day</h1><p class="lede">The routine around the cutting: starting up, reading the sender screen, changing a bit, and getting a job back after something interrupts it.</p>
+<p>Your <a href="../../lessons/first-job/">first job</a> walked through one project. This lesson is about every job after that. Good habits here are what make the machine boring in the best sense: it does the same thing every time.</p>
+<h2>Starting up</h2>
+<div data-w="checklist" data-set="start" data-title="Start of the session"><p class="cap">Interactive: Start of the session. It appears when the page has loaded.</p><ul><li>Look over the table and the rails: nothing lying where the gantry will travel</li><li>Mains on, then the electronics. E-stop released</li><li>Connect the sender and home the machine</li><li>Jog each axis a short way and listen. It should sound the same as yesterday</li><li>Fit the bit and check the collet nut is tight</li><li>Clamp the stock, then set X, Y and Z zero</li><li>Dust extraction and ear and eye protection ready before the spindle starts</li></ul></div>
+<div class="note why"><b>Why power goes on in that order</b><p>If the controller and the motor supply have separate switches, switch the controller on first and off last. Its outputs are then in a known state whenever the drivers have power, so no axis twitches. The sender connects after both.</p></div>
+<h2>Reading the sender screen</h2>
+<p>Every sender shows the same few things, whatever its layout. Find these on yours before you cut anything.</p>
+<div class="tbl"><table><thead><tr><th>On screen</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td><b>State: Idle</b></td><td>Ready and waiting.</td></tr>
+<tr><td><b>Run</b></td><td>A program or a move is running.</td></tr>
+<tr><td><b>Hold</b></td><td>Paused by feed hold. The position is still good. Resume carries on.</td></tr>
+<tr><td><b>Jog</b></td><td>Moving because you pressed a jog button.</td></tr>
+<tr><td><b>Home</b></td><td>A homing cycle is running.</td></tr>
+<tr><td><b>Alarm</b></td><td>The controller has locked itself: a limit was hit, homing failed, or it has just been switched on and wants to be homed. Nothing moves until you home or unlock.</td></tr>
+<tr><td><b>Check</b></td><td>A test mode that reads a whole file for errors without moving.</td></tr>
+<tr><td><b>Machine position</b> (MPos)</td><td>Where the axes are, measured from the home switches. It never changes meaning.</td></tr>
+<tr><td><b>Work position</b> (WPos)</td><td>Where the bit is, measured from the work zero you set. This is what your G-code uses.</td></tr>
+<tr><td><b>Feed and speed overrides</b></td><td>Percent controls that speed up or slow down the programmed feed and spindle speed while the job runs.</td></tr>
+</tbody></table></div>
+<h2>Commands worth knowing</h2>
+<p>These work on GRBL, grblHAL and FluidNC. Your sender has a button for most of them, and you can also type them into its console line.</p>
+<div class="tbl"><table><thead><tr><th>Type this</th><th>What happens</th></tr></thead><tbody>
+<tr><td><code>$H</code></td><td>Run the homing cycle.</td></tr>
+<tr><td><code>$X</code></td><td>Unlock after an alarm without homing. Use it only when you know why the alarm happened, and remember the position may be wrong.</td></tr>
+<tr><td><code>$$</code></td><td>List every setting. Copy the list into a text file as a backup.</td></tr>
+<tr><td><code>?</code></td><td>Report the state and the position right now.</td></tr>
+<tr><td><code>!</code></td><td>Feed hold: slow to a stop, keeping position.</td></tr>
+<tr><td><code>~</code></td><td>Resume after a feed hold.</td></tr>
+<tr><td>Ctrl-X</td><td>Soft reset. Stops everything at once. If the machine was moving, treat the position as lost and home again.</td></tr>
+<tr><td><code>G10 L20 P1 X0 Y0</code></td><td>Make the present spot X0 Y0 of the first work zero (G54). This is what the "zero X" and "zero Y" buttons send.</td></tr>
+<tr><td><code>G53 G0 Z-5</code></td><td>Lift Z to 5 mm below the top of its travel, in machine coordinates. A safe first move before going anywhere. It needs a homed machine.</td></tr>
+<tr><td><code>G0 X0 Y0</code></td><td>Go to work zero in X and Y. Lift Z first.</td></tr>
+</tbody></table></div>
+<h2>Changing a bit</h2>
+<ol class="steps">
+<li><b>Stop the spindle and wait until it is still.</b> With a trim router, pull its plug. With a VFD spindle, stop it and keep your hand off the start button.</li>
+<li><b>Lift Z</b> so there is room for your hands and the spanners.</li>
+<li><b>Hold the bit</b> with a cloth or your fingers so it does not drop onto the table when the collet lets go. Loosen the collet nut with the two spanners, or with the spanner and the spindle lock button.</li>
+<li><b>Clean</b> the collet, the nut and the taper inside the spindle nose. Blow or brush the dust out.</li>
+<li><b>With an ER collet, click the collet into the nut first.</b> Push it in at a slight angle until it snaps past the ring inside the nut. Only then screw the nut onto the spindle. A collet that is dropped into the spindle loose, with the nut screwed on after it, grips off-centre and can jam.</li>
+<li><b>Insert the new bit</b> so the collet grips shank along at least three quarters of its length, with none of the flutes inside the collet and the shank not touching the bottom.</li>
+<li><b>Tighten firmly.</b> Two spanners squeezed together in one hand is the right amount. Do not use a hammer or a pipe.</li>
+<li><b>Set Z zero again.</b> The new bit sticks out a different amount. X and Y zero are still good.</li>
+</ol>
+<h2>When a job is interrupted</h2>
+<p>Sooner or later a bit breaks, the power fails or something looks wrong halfway through. What you can save depends on one question: does the controller still know where the machine is?</p>
+<div class="tbl"><table><thead><tr><th>What happened</th><th>Is the position still good?</th><th>What to do</th></tr></thead><tbody>
+<tr><td>You pressed feed hold</td><td>Yes</td><td>Look, fix, press resume. If you stopped the spindle, start it and let it reach speed before resuming.</td></tr>
+<tr><td>A bit broke</td><td>Yes, if you used feed hold and not reset</td><td>Hold. Stop the spindle. Note the line number the sender shows. Lift Z, fit a new bit and set Z zero again. Restart the file from a little before that line. Most senders have "start from line".</td></tr>
+<tr><td>E-stop or soft reset while moving</td><td>No</td><td>Home the machine. Your work zero is stored in the controller, so it is still right after homing. Restart the file from before the stopping point.</td></tr>
+<tr><td>Power cut</td><td>No</td><td>When power returns: home, check the work zero by jogging to X0 Y0 above the stock, then restart from a line before the cut stopped. This recovery is the strongest reason to fit home switches.</td></tr>
+<tr><td>Motors lost steps (a shift in the cut)</td><td>No, and the controller does not know it</td><td>Stop. Home. Find the cause before restarting: a clamp in the way, too much depth, too much speed. The fault finder lists them.</td></tr>
+<tr><td>The sender lost its connection</td><td>Usually no</td><td>Reconnect and home. If it happens when the spindle starts, it is electrical noise: see the wiring lesson.</td></tr>
+</tbody></table></div><div class="note warn"><b>Restarting from a line, safely</b><p>Pick a line that is a rapid move at safe height, just before the cut you want to redo. The sender must first replay the setup words from the top of the file (units, absolute mode, spindle on, feed rate). "Start from line" does this for you. If you instead cut the file in two by hand, copy the setup lines into the second half. Always do the restart with a hand on feed hold.</p></div>
+<h2>Shutting down</h2>
+<div data-w="checklist" data-set="stop" data-title="End of the session"><p class="cap">Interactive: End of the session. It appears when the page has loaded.</p><ul><li>Spindle stopped. Lift Z and jog the gantry to the back so the table is clear</li><li>Take the bit out and put it back in its case</li><li>Vacuum the table, the rails and the screws</li><li>Rest the Z axis on a block of wood if it tends to sink</li><li>Electronics off, then mains off at the wall. Unplug a trim router</li><li>Note anything odd in the log: a new noise, a loose bolt, a setting you changed</li><li>In humid months, wipe the rails and screws with an oily rag and cover the machine</li></ul></div>
+<h2>Keep three records</h2>
+<ul>
+<li><b>A settings backup.</b> The text of <code>$$</code> saved in a file, and a photo of the driver switch positions. If the controller ever resets itself to defaults, you are back in five minutes.</li>
+<li><b>A feeds notebook.</b> Material, bit, rpm, feed, depth, and how it went.</li>
+<li><b>A machine log.</b> Date, hours run, what was tightened, greased or replaced, and any backlash and squareness measurements. The <a href="../../lessons/maintenance/">maintenance lesson</a> uses it.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>Same start-up and shut-down routine every time.</li>
+<li>Know your state line: Idle, Run, Hold, Alarm.</li>
+<li>Feed hold keeps position. Reset and E-stop do not.</li>
+<li>After any loss of position: home first, then restart from a safe line.</li>
+<li>New bit means new Z zero. X and Y stay.</li>
+<li>Back up your settings.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. A bit snaps in the middle of a job. Which action keeps the most of your work?</p><ul><li>Press E-stop</li><li>Press feed hold, stop the spindle, note the line number</li><li>Switch off at the wall</li></ul><p class="why">Answer: Press feed hold, stop the spindle, note the line number. Feed hold keeps the position, so only Z needs re-zeroing after the new bit goes in.</p></div><div class="q"><p>2. After a power cut, why can you often carry on with the same job?</p><ul><li>The motors remember where they were</li><li>Homing gives back the machine position, and the stored work zero is measured from it</li><li>The sender guesses</li></ul><p class="why">Answer: Homing gives back the machine position, and the stored work zero is measured from it. Machine zero comes from the switches and the work zero is stored as an offset from it, so homing restores both.</p></div><div class="q"><p>3. You have just changed the bit. What must be set again?</p><ul><li>X, Y and Z zero</li><li>Z zero only</li><li>Nothing</li></ul><p class="why">Answer: Z zero only. A different bit sticks out a different amount. X and Y have not moved.</p></div></section><div class="lnav"><a href="../../lessons/first-job/">Back: Your first job, start to finish</a><a class="next" href="../../lessons/safety/">Next: Safety</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

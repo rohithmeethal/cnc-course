@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Stepper motors | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="A stepper does not spin freely like a fan motor. It moves in exact steps, one for each electrical pulse, so the controller can count its way to any position.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/steppers/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/steppers.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Stepper motors">
+<meta property="og:description" content="A stepper does not spin freely like a fan motor. It moves in exact steps, one for each electrical pulse, so the controller can count its way to any position.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/steppers/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/steppers/#lesson","name":"Stepper motors","description":"A stepper does not spin freely like a fan motor. It moves in exact steps, one for each electrical pulse, so the controller can count its way to any position.","url":"https://cnc.rohu.in/lessons/steppers/","learningResourceType":"Lesson","position":8,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/steppers.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Stepper motors","item":"https://cnc.rohu.in/lessons/steppers/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/" class="on" aria-current="page"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 8 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>Stepper motors</h1><p class="lede">A stepper does not spin freely like a fan motor. It moves in exact steps, one for each electrical pulse, so the controller can count its way to any position.</p>
+<h2>Position by counting</h2>
+<p>An ordinary motor turns when you apply power and you have no idea how far it went. A stepper is different: each pulse of current moves it one fixed step and then it stops and holds. Send 200 pulses and it has made exactly one turn. Send 40,000 and the axis has moved exactly one metre. No sensor is needed. The controller simply keeps count.</p>
+<h2>How a step happens</h2>
+<p>Inside are two separate coils of wire, called phase A and phase B, wound around the outside, and a magnetised rotor in the middle. Put current through a coil and it becomes an electromagnet that pulls the rotor into line with it. Switch the coils in the right sequence and the rotor is dragged round step by step.</p>
+<div data-w="stepper3d"><p class="cap">Interactive: How a stepper steps. Two coils, switched in sequence, drag the rotor round one step at a time. It appears when the page has loaded.</p></div>
+<p>Try all three modes. In full-step mode the rotor snaps from one position to the next. In microstep mode the driver shares the current between both coils in a smooth sine pattern, and the rotor glides through many small positions in between.</p>
+<h2>The numbers for your motors</h2>
+<div class="tbl"><table>
+<tbody>
+<tr><th>NEMA 23</th><td>A mounting standard: the face is 57 mm square (2.3 inches). It says nothing about power.</td></tr>
+<tr><th>1.8° per step</th><td>200 full steps per turn.</td></tr>
+<tr><th>3 A</th><td>The current each coil is rated for. You set this on the driver. More current gives more torque and more heat.</td></tr>
+<tr><th>4 wires</th><td>Two for coil A, two for coil B.</td></tr>
+<tr><th>8 mm shaft</th><td>Matches the small end of the kit's couplers.</td></tr>
+</tbody></table></div>
+<h2>Resolution on your machine</h2>
+<p>One turn is 200 steps and moves the axis 5 mm, so one full step is 5 ÷ 200 = <b>0.025 mm</b>. With the driver set to 1/8 microstepping there are 1600 pulses per turn, and one pulse is 0.003 mm.</p>
+<div class="note warn"><b>Microsteps are for smoothness, not accuracy</b><p>The small positions between full steps are soft. The motor only holds them weakly, and friction can pull it off by a full microstep or more. Use microstepping because it makes the machine quiet and smooth and avoids resonance. Do not expect 0.003 mm accuracy from it. 1/8 is a good setting for this machine.</p></div>
+<h2>Torque drops as speed rises</h2>
+<p>A stepper is strongest when standing still. As it speeds up, each coil has less time to fill with current before it must switch again, and torque falls away. A higher supply voltage fills the coils faster and keeps the torque up for longer.</p>
+<div data-w="torque"><p class="cap">Interactive: Torque falls with speed. Why supply voltage sets your top speed. It appears when the page has loaded.</p></div>
+<p>This is why CNC machines run their steppers from 36 V or 48 V even though the motor's nameplate voltage is only about 3 V. The driver limits the current to a safe 3 A. The extra voltage is there for speed.</p>
+<h2>Lost steps</h2>
+<p>If you ask for more torque than the motor has at that speed, it stalls or skips. The controller does not know, because nothing is measuring position. It carries on counting, and from then on every position is wrong by the skipped amount. This is the main weakness of an open-loop stepper system. Open loop means commands go out and nothing comes back to confirm them.</p>
+<p>Causes, in order of likelihood: acceleration set too high, top speed set too high, cutting too aggressively, driver current set too low, or something binding mechanically. The cure is always to leave a margin. Find the speed at which a motor stalls and set your limit a third below it.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>One pulse, one step. 200 steps per turn, 0.025 mm per full step on your screws.</li>
+<li>Microstepping smooths motion. It does not add real accuracy.</li>
+<li>Torque falls with speed. Higher supply voltage pushes the fall further out.</li>
+<li>A stalled stepper loses position silently. Run with a margin.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. How does the controller know where an axis is?</p><ul><li>A sensor on the motor reports the angle</li><li>It counts the step pulses it has sent</li><li>It measures the motor current</li></ul><p class="why">Answer: It counts the step pulses it has sent. Standard steppers are open loop. Position is simply the running total of pulses, which is why lost steps are serious.</p></div><div class="q"><p>2. With 1/8 microstepping, how many pulses make one turn of a 200-step motor?</p><ul><li>200</li><li>800</li><li>1600</li></ul><p class="why">Answer: 1600. 200 × 8 = 1600 pulses per turn, or 320 pulses per mm on a 5 mm screw.</p></div><div class="q"><p>3. Why run a 3 V motor from a 36 V supply?</p><ul><li>To force more than 3 A through it</li><li>The higher voltage builds current in the coils faster, so torque holds up at speed</li><li>Because 3 V supplies are hard to find</li></ul><p class="why">Answer: The higher voltage builds current in the coils faster, so torque holds up at speed. The driver still limits current to the set value. Voltage buys speed, not extra current.</p></div></section><div class="lnav"><a href="../../lessons/ballscrews/">Back: Ball screws</a><a class="next" href="../../lessons/drive-types/">Next: Ball screw against rack and pinion</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

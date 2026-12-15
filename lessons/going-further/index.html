@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Upgrades and going further | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Once the machine cuts reliably, here is where extra money and effort pay back most, in rough order of value.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/going-further/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/going-further.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Upgrades and going further">
+<meta property="og:description" content="Once the machine cuts reliably, here is where extra money and effort pay back most, in rough order of value.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/going-further/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/going-further/#lesson","name":"Upgrades and going further","description":"Once the machine cuts reliably, here is where extra money and effort pay back most, in rough order of value.","url":"https://cnc.rohu.in/lessons/going-further/","learningResourceType":"Lesson","position":31,"timeRequired":"PT10M","educationalLevel":"Advanced","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/going-further.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Upgrades and going further","item":"https://cnc.rohu.in/lessons/going-further/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/" class="on" aria-current="page"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Advanced · Lesson 31 of 32</span><span class="chip adv">Advanced</span><span>10 min</span></div><h1>Upgrades and going further</h1><p class="lede">Once the machine cuts reliably, here is where extra money and effort pay back most, in rough order of value.</p>
+<h2>Upgrades worth doing early</h2>
+<div class="cards">
+<div class="card"><h3>Dust shoe and extraction</h3><p>A brush skirt around the bit connected to a shop vacuum or dust collector. Better for your lungs, the rails and the cut. The single best quality-of-life upgrade.</p></div>
+<div class="card"><h3>Touch plate and tool setter</h3><p>Fast, repeatable Z zero and painless tool changes. See <a href="../../lessons/tool-changing/">tool changing</a>.</p></div>
+<div class="card"><h3>Fourth limit switch</h3><p>One per Y motor, for a gantry that squares itself on every homing.</p></div>
+<div class="card"><h3>Fence and hold-down grid</h3><p>A machined corner fence and a grid of threaded inserts or T-track in the spoilboard. Setup time drops from minutes to seconds.</p></div>
+<div class="card"><h3>Proper electronics enclosure</h3><p>A metal box with a fan and filter, a mains switch, an E-stop contactor and labelled connectors. Reliability comes from here.</p></div>
+<div class="card"><h3>Pendant or wireless jog control</h3><p>Jog and zero while standing at the work rather than at the laptop.</p></div>
+</div>
+<h2>Bigger upgrades</h2>
+<h3>VFD spindle</h3>
+<p>If you started with a trim router, a 1.5 kW 65 mm spindle is the largest single improvement in cut quality, noise and endurance. See <a href="../../lessons/spindles/">the spindle lesson</a>.</p>
+<h3>Aluminium in place of printed parts</h3>
+<p>The designer offers an all-aluminium version of the gantry plates and mounts. You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: gantry side plates, then the Z axis plates, then motor mounts.</p>
+<h3>Closed-loop motors</h3>
+<p>A stepper with an encoder and a matching driver that corrects position errors and raises an alarm if it cannot keep up. No more silent lost steps, and usually higher usable speed. Worth it on Y first, where a lost step also racks the gantry.</p>
+<h3>Rotary (fourth) axis</h3>
+<p>A motor-driven chuck and tailstock lying along the table. The work rotates under the bit, so you can carve table legs, columns and round signs. It needs a spare driver and a controller with a fourth axis that is not already used for the second Y motor.</p>
+<h3>Laser module</h3>
+<p>A diode laser clamped beside the spindle engraves wood and cuts thin material using the same G-code. Needs eye protection rated for its wavelength, an enclosure, and a controller with a laser mode.</p>
+<h2>Techniques to grow into</h2>
+<ul>
+<li><b>V-carve inlay.</b> A pocket and a matching plug, both cut with a V-bit, glue together into an inlay with no visible gap.</li>
+<li><b>Two-sided machining.</b> Flip the part and carry on, using dowel pins in the spoilboard to keep both sides aligned.</li>
+<li><b>Tiling.</b> Cutting something longer than 1220 mm by sliding the sheet along and re-registering on pins.</li>
+<li><b>3D relief carving.</b> Rough with a flat end mill, finish with a ball nose at 8 to 10% stepover. Hours of machine time, striking results.</li>
+<li><b>Aluminium.</b> Single-flute carbide, 0.5 to 1 mm depth, chip load 0.02 to 0.05 mm, lubricant mist or a drop of cutting fluid, and chips cleared so they are never cut twice.</li>
+<li><b>Probing.</b> A touch probe in the spindle finds edges and hole centres and can map a warped surface so the engraving depth follows it.</li>
+</ul>
+<h2>Where to keep learning</h2>
+<ul>
+<li>The designer's build video and Onshape model for anything specific to this machine.</li>
+<li>The documentation wiki of whichever controller firmware you pick. They are thorough and kept current.</li>
+<li>Your own notebook of feeds, speeds and mistakes. It becomes the most valuable reference you own.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>Dust control, a tool setter and a fourth limit switch give the most for the least.</li>
+<li>Replace printed parts with aluminium where the load is highest, and the machine can make them itself.</li>
+<li>New techniques cost nothing but time. Take them one at a time.</li>
+</ul></div><div class="lnav"><a href="../../lessons/tool-changing/">Back: Tool changing, from touch plate to ATC</a><a class="next" href="../../lessons/glossary/">Next: Glossary and quick reference</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

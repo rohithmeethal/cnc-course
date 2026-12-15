@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Linear rails and blocks | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Rails are the machine's sense of straight. They allow one motion and refuse five others.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/rails/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/rails.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Linear rails and blocks">
+<meta property="og:description" content="Rails are the machine's sense of straight. They allow one motion and refuse five others.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/rails/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/rails/#lesson","name":"Linear rails and blocks","description":"Rails are the machine's sense of straight. They allow one motion and refuse five others.","url":"https://cnc.rohu.in/lessons/rails/","learningResourceType":"Lesson","position":6,"timeRequired":"PT9M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/rails.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Linear rails and blocks","item":"https://cnc.rohu.in/lessons/rails/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/" class="on" aria-current="page"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 6 of 32</span><span class="chip core">Core</span><span>9 min</span></div><h1>Linear rails and blocks</h1><p class="lede">Rails are the machine's sense of straight. They allow one motion and refuse five others.</p>
+<h2>One freedom out of six</h2>
+<p>A loose object can move in six basic ways: slide in three directions and rotate about three axes. Every other movement you can think of is a mix of those six. A carriage on a pair of rails has five of those taken away. It can only slide along the rail. Not sideways, not up, and no tilting, rocking or twisting. That is what turns a motor's push into a straight cut.</p>
+<div data-w="dof"><p class="cap">Interactive: Six ways to move, five of them blocked. Push the carriage each way. Then put it on the rails and try again. It appears when the page has loaded.</p></div>
+<h2>What is inside a block</h2>
+<p>Each block holds four rows of hardened steel balls. The balls sit in grooves ground into the rail and roll as the block moves. At the end of the block they are scooped up, sent back through a return channel and fed in again at the other end. They circulate for as long as the block keeps moving.</p>
+<div data-w="rail3d"><p class="cap">Interactive: Inside a rail block. The block slides, the balls roll. Make the block see-through or cut it open to follow them. It appears when the page has loaded.</p></div>
+<div class="note why"><b>Why rolling balls?</b><p>Sliding surfaces need a small gap to move at all, and that gap is play. Balls can be fitted with no gap, even slightly squeezed (this is called preload), and still roll with almost no friction. You get zero play and free movement at the same time, which nothing that slides can give you.</p></div>
+<h2>Reading the name: HGR15</h2>
+<ul>
+<li><b>HG</b>: the heavy-load series with four ball rows in contact at 45°. The block carries the same load whether you push down, pull up or push from either side. Useful on your machine, where the X rails are mounted on a vertical face and loaded sideways all the time.</li>
+<li><b>R</b>: rail. The matching blocks are called HGH15.</li>
+<li><b>15</b>: the rail is 15 mm wide.</li>
+</ul>
+<h2>Why two rails per axis and two blocks per rail</h2>
+<p>One block on one rail can still rock slightly about the rail. Two blocks spaced apart on the same rail stop it pitching. A second rail, parallel to the first, stops it rolling. Four blocks at the corners of a rectangle give a carriage that resists tilt in every direction. The wider and longer that rectangle, the better it resists the leverage of the cutter.</p>
+<div class="tbl"><table>
+<thead><tr><th>Axis</th><th>Rails</th><th>Blocks</th><th>Mounted on</th></tr></thead>
+<tbody>
+<tr><td><b class="y">Y</b></td><td>2 × 1400 mm</td><td class="num">4</td><td>Top slot of each 2080 base beam, 1.4 m apart</td></tr>
+<tr><td><b class="x">X</b></td><td>2 × 1400 mm</td><td class="num">4</td><td>Front edges of the two gantry 2060s, 100 mm apart</td></tr>
+<tr><td><b class="z">Z</b></td><td>2 × 300 mm</td><td class="num">4</td><td>The X carriage plate</td></tr>
+</tbody></table></div>
+<h2>Handling rules that save money</h2>
+<ul>
+<li><b>Never slide a block off the end of its rail.</b> The balls fall out and you will be on the floor looking for 60 tiny spheres. New blocks come on a plastic dummy rail: push it against the real rail and slide the block across.</li>
+<li><b>Rails are only as straight as what they are bolted to.</b> A rail is flexible on its own. It takes its straightness from the extrusion and from how you align it.</li>
+<li><b>Two rails must be parallel.</b> If they converge, the blocks bind at one end of travel. The assembly lesson shows the standard trick: fix one rail, let the carriage position the other.</li>
+<li><b>Keep them oiled.</b> In a humid coastal climate bare rail steel shows rust within weeks. Wipe with light machine oil and grease the blocks through their nipples. The <a href="../../lessons/maintenance/">maintenance lesson</a> shows how and how often.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>A rail allows one straight motion and blocks all others.</li>
+<li>Recirculating balls give free movement with no play.</li>
+<li>Four blocks in a rectangle per axis. Wider spacing resists leverage better.</li>
+<li>Do not let a block leave its rail.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. What is the job of a linear rail?</p><ul><li>To push the axis along</li><li>To guide the axis in a straight line and stop every other movement</li><li>To measure the position</li></ul><p class="why">Answer: To guide the axis in a straight line and stop every other movement. Rails guide. The ball screw does the pushing.</p></div><div class="q"><p>2. Why do the balls inside a block recirculate?</p><ul><li>To cool them down</li><li>So the block can travel any distance while balls keep rolling between block and rail</li><li>To make a clicking sound for feedback</li></ul><p class="why">Answer: So the block can travel any distance while balls keep rolling between block and rail. A ball rolls at half the speed of the block, so it would be left behind. The return channel brings it back to the front.</p></div><div class="q"><p>3. A carriage moves freely at one end of the axis and binds at the other. The likely cause is:</p><ul><li>The two rails are not parallel</li><li>The motor is too weak</li><li>The blocks have too much oil</li></ul><p class="why">Answer: The two rails are not parallel. If the rails get closer or further apart along their length, the blocks are forced sideways and jam.</p></div></section><div class="lnav"><a href="../../lessons/frame/">Back: The frame and why stiffness matters</a><a class="next" href="../../lessons/ballscrews/">Next: Ball screws</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Your first job, start to finish | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="One simple project that uses every step: a 150 mm coaster with a pocket, cut from 12 mm plywood or MDF.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/first-job/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/first-job.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Your first job, start to finish">
+<meta property="og:description" content="One simple project that uses every step: a 150 mm coaster with a pocket, cut from 12 mm plywood or MDF.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/first-job/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/first-job/#lesson","name":"Your first job, start to finish","description":"One simple project that uses every step: a 150 mm coaster with a pocket, cut from 12 mm plywood or MDF.","url":"https://cnc.rohu.in/lessons/first-job/","learningResourceType":"Lesson","position":25,"timeRequired":"PT9M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/first-job.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Your first job, start to finish","item":"https://cnc.rohu.in/lessons/first-job/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/" class="on" aria-current="page"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Build and run · Lesson 25 of 32</span><span class="chip core">Core</span><span>9 min</span></div><h1>Your first job, start to finish</h1><p class="lede">One simple project that uses every step: a 150 mm coaster with a pocket, cut from 12 mm plywood or MDF.</p>
+<h2>1. Design</h2>
+<p>In your CAD or CAM program draw a 150 mm circle. Inside it, draw a 110 mm circle. Put the origin at the front-left of a 200 × 200 mm stock rectangle and set the stock thickness to what your calipers say, not what the shop said.</p>
+<h2>2. Toolpaths</h2>
+<div class="tbl"><table>
+<thead><tr><th>Order</th><th>Toolpath</th><th>Settings for a 6 mm 2-flute upcut bit</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Pocket the inner circle, 4 mm deep</td><td>12,000 rpm, feed 2000 mm/min, 2 mm per pass, 40% stepover</td></tr>
+<tr><td class="num">2</td><td>Profile the outer circle, outside the line, through the stock</td><td>Feed 2000 mm/min, 3 mm per pass, final depth = thickness + 0.3 mm, four tabs 6 mm wide and 2 mm thick</td></tr>
+</tbody></table></div>
+<p>Always cut inside features first and the outline last. Once the outline is cut the part is held only by tabs.</p>
+<p>Look at the simulation. Does the pocket stay inside the outline? Are the tabs there? Save the G-code with the post-processor for your controller.</p>
+<h2>3. At the machine</h2>
+<div data-w="checklist" data-set="first" data-title="Before you press start"><p class="cap">Interactive: Before you press start. It appears when the page has loaded.</p><ul><li>Safety glasses and ear protection on, sleeves rolled up, no gloves</li><li>Work is held down and does not move when you push it hard</li><li>Clamps and screws are outside the path the bit will take</li><li>Correct bit in the collet, shank at least 20 mm deep, nut tight</li><li>Machine homed</li><li>X and Y zero set at the corner your CAM file expects</li><li>Z zero set on the surface your CAM file expects (top of stock or spoilboard)</li><li>Dry run done with Z raised 20 mm: the path looks right and stays on the stock</li><li>Dust extraction on, spindle up to speed</li><li>Hand near the E-stop or feed hold for the first cut</li></ul></div>
+<h2>4. The air cut</h2>
+<p>For a first run of any new file: set Z zero 20 mm above the real surface and run the program in the air with the spindle off. Watch the path. Does it stay over the stock? Does it clear the clamps? Then set the true Z zero and run for real.</p>
+<h2>5. While it cuts</h2>
+<ul>
+<li>Stay with the machine. Listen. The sound should be steady.</li>
+<li>Know where <b>feed hold</b> is in your sender: it pauses motion cleanly and can be resumed. The E-stop is for emergencies and loses your position.</li>
+<li>Most senders have a feed override. Nudge it between 80% and 120% and hear how the cut changes. This is the fastest way to learn feeds.</li>
+</ul>
+<h2>6. Afterwards</h2>
+<ul>
+<li>Wait for the spindle to stop completely before reaching in.</li>
+<li>Vacuum the chips. Cut the tabs with a chisel or flush-cut saw and sand them off.</li>
+<li>Measure the part. Is the outer diameter 150 mm? Is the pocket 4 mm deep? Write down what you find and what you would change.</li>
+</ul>
+<div class="note"><b>If something goes wrong</b><p>It will, and it is how everyone learns. Hit feed hold or E-stop, lift Z, and work out what happened before trying again. The <a href="../../lessons/troubleshooting/">fault finder</a> lists the usual causes.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Inside features first, outline last, tabs on the outline.</li>
+<li>Air cut every new file.</li>
+<li>Feed hold pauses. E-stop is for emergencies.</li>
+<li>Measure the result and write down what you learned.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. In what order should the coaster be cut?</p><ul><li>Outline first, then the pocket</li><li>Pocket first, then the outline</li><li>It does not matter</li></ul><p class="why">Answer: Pocket first, then the outline. After the outline is cut the part is only held by tabs. Do the inside work while the stock is still solid.</p></div><div class="q"><p>2. What is an air cut?</p><ul><li>Running the program above the stock to check the path before cutting</li><li>Blowing chips away with compressed air</li><li>Cutting foam</li></ul><p class="why">Answer: Running the program above the stock to check the path before cutting. A dry run with Z raised shows any gross error in the file or the zero while it can do no harm.</p></div></section><div class="lnav"><a href="../../lessons/setup/">Back: First power-up and calibration</a><a class="next" href="../../lessons/daily-use/">Next: Running the machine day to day</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

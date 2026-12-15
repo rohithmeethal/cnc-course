@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Materials and starting settings | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="A table you can cut from on day one: bit, speed, feed and depth for the sheet materials you will find in an Indian timber shop, and what to watch for in each.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/materials/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/materials.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Materials and starting settings">
+<meta property="og:description" content="A table you can cut from on day one: bit, speed, feed and depth for the sheet materials you will find in an Indian timber shop, and what to watch for in each.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/materials/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/materials/#lesson","name":"Materials and starting settings","description":"A table you can cut from on day one: bit, speed, feed and depth for the sheet materials you will find in an Indian timber shop, and what to watch for in each.","url":"https://cnc.rohu.in/lessons/materials/","learningResourceType":"Lesson","position":19,"timeRequired":"PT10M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/materials.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Materials and starting settings","item":"https://cnc.rohu.in/lessons/materials/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/" class="on" aria-current="page"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Cutting · Lesson 19 of 32</span><span class="chip core">Core</span><span>10 min</span></div><h1>Materials and starting settings</h1><p class="lede">A table you can cut from on day one: bit, speed, feed and depth for the sheet materials you will find in an Indian timber shop, and what to watch for in each.</p>
+<p>The <a href="../../lessons/feeds/">feeds and speeds lesson</a> gave you the idea of chip load. This lesson turns it into numbers for this machine. They are starting points chosen to be safe on a light ball-screw router. Begin here, listen, and adjust.</p>
+<h2>Starting settings with a 6 mm bit</h2>
+<div class="tbl"><table><thead><tr><th>Material</th><th>Bit</th><th>Spindle speed</th><th>Feed</th><th>Depth per pass</th><th>Watch for</th></tr></thead><tbody>
+<tr><td>MDF</td><td>2-flute upcut or downcut</td><td>12,000 rpm</td><td>2400 to 3000 mm/min</td><td>3 to 6 mm</td><td>Very fine dust. Use extraction and a mask. Blunts bits faster than wood.</td></tr>
+<tr><td>Plywood</td><td>2-flute upcut. Downcut or compression for a clean top face</td><td>12,000 to 14,000 rpm</td><td>2000 to 2800 mm/min</td><td>3 to 5 mm</td><td>Top veneer fraying. Hard glue lines and hidden gaps inside cheap sheets.</td></tr>
+<tr><td>Softwood and rubberwood</td><td>2-flute upcut</td><td>12,000 rpm</td><td>2400 to 3000 mm/min</td><td>3 to 5 mm</td><td>Fuzzy edges on pine: take a light finishing pass.</td></tr>
+<tr><td>Hardwood such as teak or mahogany</td><td>2-flute upcut</td><td>12,000 rpm</td><td>1500 to 2400 mm/min</td><td>2 to 3 mm</td><td>Burning if you go slowly. Teak contains fine grit that blunts edges.</td></tr>
+<tr><td>Cast acrylic</td><td>Single O-flute</td><td>14,000 to 16,000 rpm</td><td>1000 to 1800 mm/min</td><td>2 to 3 mm</td><td>Melting. Chips must come out as flakes, not as a sticky string.</td></tr>
+<tr><td>ACP sheet</td><td>Single O-flute</td><td>16,000 rpm</td><td>800 to 1600 mm/min</td><td>Full 3 or 4 mm in one or two passes</td><td>Burrs on the aluminium skin. Keep the bit sharp.</td></tr>
+<tr><td>PVC foam board</td><td>Single O-flute</td><td>14,000 to 16,000 rpm</td><td>2000 to 3000 mm/min</td><td>Up to 5 mm</td><td>Heat. A slow or blunt cut makes harmful fumes, so cut fast and ventilate.</td></tr>
+<tr><td>HDPE</td><td>Single O-flute</td><td>14,000 rpm</td><td>1400 to 2800 mm/min</td><td>3 to 5 mm</td><td>Stringy chips wrapping round the bit.</td></tr>
+<tr><td>Aluminium plate</td><td>Single O-flute made for aluminium</td><td>16,000 rpm</td><td>300 to 800 mm/min</td><td>0.5 to 1 mm</td><td>Chips welding to the bit. Use a drop of cutting fluid and clear the chips.</td></tr>
+</tbody></table></div><p class="cap">Plunge at about one third of the feed, or ramp in. These figures match the green band of the calculator in the feeds and speeds lesson.</p>
+<div class="note"><b>For a 3 mm bit</b><p>A thinner bit is weaker and needs a thinner chip. Keep the same spindle speed, halve the feed and halve the depth per pass. A 3.175 mm bit in plywood: about 1000 to 1400 mm/min at 12,000 rpm, 1.5 mm per pass.</p></div><div class="note why"><b>With a trim router</b><p>A trim router cannot go below about 10,000 rpm and is hard to set exactly. Use dial setting 1 to 2 for wood and plastics, which is roughly 10,000 to 12,000 rpm on a Makita-type router, and use the lower feeds in the table. Check the speed table in your router's manual.</p></div>
+<h2>Knowing your sheet materials</h2>
+<div class="cards">
+<div class="card"><h3>Plywood</h3><p>Thin wood layers glued with the grain crossed. Commercial (MR grade) sheets are cheapest and may have gaps inside. BWR and marine (BWP) grades use harder waterproof glue: stronger, and harder on bits. Thickness is nominal: "18 mm" may measure 16.5 to 18.5 mm.</p></div>
+<div class="card"><h3>MDF and HDHMR</h3><p>Wood fibre and resin pressed flat, the same all the way through, with no grain. It cuts cleanly and holds fine detail. HDHMR is a denser, moisture-resistant version: it cuts like hard MDF and blunts bits a little sooner. Both swell if their edges get wet.</p></div>
+<div class="card"><h3>Pre-laminated board</h3><p>Particle board or MDF with a hard decorative skin on both faces. The skin chips easily. Use a compression bit, or a downcut bit with the last pass just breaking through.</p></div>
+<div class="card"><h3>Solid wood</h3><p>It has grain, so the edge is clean on one side of a curve and furry on the other. Leave 0.3 mm and take a light finishing pass. Wood must be dry, or the part changes shape after it is cut.</p></div>
+<div class="card"><h3>Acrylic</h3><p>Buy cast acrylic for routing. Extruded acrylic is cheaper and melts much more easily. Leave the protective film on while cutting.</p></div>
+<div class="card"><h3>ACP</h3><p>Two 0.2 to 0.5 mm aluminium skins on a plastic core. Cut it through with an O-flute. To fold it, a 90° V-bit cuts from the back and leaves the front skin and a thin layer of core, so the sheet bends into a sharp corner.</p></div>
+</div>
+<h2>Before you cut any sheet</h2>
+<ul>
+<li><b>Measure the real thickness</b> with calipers in three or four places and enter the largest in CAM. If you zero Z on the spoilboard, as the <a href="../../lessons/homing/">homing lesson</a> suggests for cut-outs, thickness errors stop mattering for the through cut.</li>
+<li><b>Check that it lies flat.</b> A bowed sheet lifts in the middle and the bit cuts too deep there. Add screws or clamps in the waste areas.</li>
+<li><b>Store sheets flat and off the floor.</b> A sheet leaned against a damp wall for a week in the monsoon takes a permanent curve.</li>
+<li><b>Test on an offcut first.</b> A 50 mm square with a pocket in it tells you in two minutes whether the feed, the depth and the fit are right.</li>
+</ul>
+<h2>When a bit is worn out</h2>
+<p>Carbide bits do not last for ever, and a blunt bit does more damage than a broken one because it keeps working badly. Change it when you see any of these:</p>
+<ul>
+<li>Burn marks or fuzz with settings that used to cut cleanly.</li>
+<li>A louder, harsher sound at the same feed.</li>
+<li>A shiny rounded line along the cutting edge where it used to be sharp, or tiny chips out of the edge. Look with a phone camera zoomed in.</li>
+<li>Parts coming out slightly oversize in pockets and undersize outside, because a worn bit is thinner than it was.</li>
+</ul><p>As a rough guide, a decent 6 mm carbide bit cuts some hundreds of metres in plywood and less in MDF and laminates. Keep bits in their plastic tubes. Carbide edges chip when they knock against each other in a drawer.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Start from the table, then listen and look at the chips.</li>
+<li>Thinner bit: same rpm, half the feed, half the depth.</li>
+<li>Wood and MDF: two flutes. Plastics and aluminium: one O-flute.</li>
+<li>Measure every sheet. Nominal thickness is never the real thickness.</li>
+<li>A blunt bit burns, shouts and cuts the wrong size. Replace it.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. You switch from a 6 mm bit to a 3 mm bit in the same plywood. A sensible change is:</p><ul><li>Double the feed</li><li>Keep the rpm, halve the feed and halve the depth per pass</li><li>Double the rpm and the depth</li></ul><p class="why">Answer: Keep the rpm, halve the feed and halve the depth per pass. A thinner bit is weaker and needs a thinner chip and a shallower cut.</p></div><div class="q"><p>2. Acrylic chips are coming off as a sticky melted string. You should:</p><ul><li>Slow the feed down</li><li>Use a single O-flute, feed faster or lower the rpm</li><li>Cut deeper</li></ul><p class="why">Answer: Use a single O-flute, feed faster or lower the rpm. Melting means too much rubbing and too little chip. Bigger chips carry the heat away.</p></div><div class="q"><p>3. Why measure a sheet instead of trusting its label?</p><ul><li>Shops always lie</li><li>Nominal thickness varies by a millimetre or more, which changes cut depth and joint fit</li><li>Calipers need exercise</li></ul><p class="why">Answer: Nominal thickness varies by a millimetre or more, which changes cut depth and joint fit. An "18 mm" sheet is often 16.5 to 18.5 mm. Slots, pockets and through cuts all depend on the real figure.</p></div></section><div class="lnav"><a href="../../lessons/feeds/">Back: Feeds and speeds</a><a class="next" href="../../lessons/spindles/">Next: Trim router or VFD spindle</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

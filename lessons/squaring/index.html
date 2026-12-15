@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Dual Y motors, squaring and racking | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Your gantry is driven by two separate screws that have no mechanical link between them. Keeping them in step is what keeps your rectangles rectangular.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/squaring/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/squaring.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Dual Y motors, squaring and racking">
+<meta property="og:description" content="Your gantry is driven by two separate screws that have no mechanical link between them. Keeping them in step is what keeps your rectangles rectangular.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/squaring/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/squaring/#lesson","name":"Dual Y motors, squaring and racking","description":"Your gantry is driven by two separate screws that have no mechanical link between them. Keeping them in step is what keeps your rectangles rectangular.","url":"https://cnc.rohu.in/lessons/squaring/","learningResourceType":"Lesson","position":11,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/squaring.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Dual Y motors, squaring and racking","item":"https://cnc.rohu.in/lessons/squaring/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/" class="on" aria-current="page"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 11 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Dual Y motors, squaring and racking</h1><p class="lede">Your gantry is driven by two separate screws that have no mechanical link between them. Keeping them in step is what keeps your rectangles rectangular.</p>
+<h2>What racking is</h2>
+<p>Push one end of a long gantry and the other end lags behind. The gantry pivots slightly and is no longer at 90° to the Y axis. That is racking. A machine driven from one side only does it under every cutting load, which is why wide machines are driven from both sides.</p>
+<p>On your machine each side has its own motor and screw. Mechanically that is very stiff. But nothing forces the two sides to be at the same position. If one motor is 2 mm ahead when the power comes on, it stays 2 mm ahead all day.</p>
+<div data-w="racking3d"><p class="cap">Interactive: Gantry racking. The two Y screws are only linked by electronics. Put one side ahead of the other. It appears when the page has loaded.</p></div>
+<h2>How the two sides get out of step</h2>
+<ul>
+<li><b>At power-on.</b> A stepper with no power can be turned by hand. When power arrives, each motor snaps to its nearest full-step position, and the two sides may snap in different directions.</li>
+<li><b>Lost steps on one side.</b> One motor stalls briefly, for example because a clamp was in the way, and the other does not.</li>
+<li><b>Someone leaning on one end</b> of the gantry while the drivers are off.</li>
+</ul>
+<h2>Squaring the gantry</h2>
+<h3>By hand, with hard stops</h3>
+<p>With the drivers switched off, push the gantry toward one end until both side plates touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.</p>
+<h3>Automatically, with a switch on each side</h3>
+<p>Give each Y motor its own driver output on the controller and its own limit switch. During homing the controller drives both sides toward the switches. When one side's switch clicks, that motor stops while the other keeps going until its own switch clicks. The gantry is pulled square on every homing cycle. Press "Home with a switch on each side" in the bench above to watch it.</p>
+<div class="note"><b>On your machine</b><p>The kit has three limit switches: one each for X, Y and Z. For automatic squaring you need a fourth so that each Y side has its own, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.</p></div>
+<h2>Setting the switches so "square" is truly square</h2>
+<p>Auto-squaring makes the gantry line up with the two switches. If one switch sits 1 mm further back than the other, the gantry will be squared 1 mm crooked every time, very repeatably. So the switch positions have to be tuned once:</p>
+<ol>
+<li>Home the machine.</li>
+<li>Cut or mark the corners of the largest rectangle that fits, for example 1000 × 1000 mm, with a V-bit just touching the surface.</li>
+<li>Measure both diagonals with a steel tape.</li>
+<li>If they are equal, the gantry is square. If not, move one Y switch (or change its offset setting in the controller) and repeat.</li>
+</ol>
+<div class="note why"><b>Why diagonals?</b><p>A rectangle and a parallelogram can have identical sides. Only their diagonals differ. For a 1 m square, a diagonal difference of 1 mm means the gantry is out by about 0.7 mm per metre. A tape measure can see that easily, so this method is more sensitive than any square you own.</p></div>
+<h2>The frame has to be square too</h2>
+<p>Squaring the gantry assumes the two Y rails are parallel and the base is not a parallelogram itself. That is done once at assembly, again by matching diagonals, and is covered in <a href="../../lessons/assembly/">the assembly lesson</a>.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Two Y motors are linked only by the controller. They can start out of step.</li>
+<li>A racked gantry turns rectangles into parallelograms.</li>
+<li>Best cure: one switch and one driver output per Y motor, squared on every homing.</li>
+<li>Check squareness by comparing diagonals.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. The right Y motor is 3 mm ahead of the left. What happens to a rectangle you cut?</p><ul><li>It comes out smaller</li><li>It comes out as a parallelogram</li><li>Nothing, the controller corrects it</li></ul><p class="why">Answer: It comes out as a parallelogram. X moves follow the skewed gantry while Y moves follow the straight screws, so the corners are no longer 90°.</p></div><div class="q"><p>2. What does automatic squaring need?</p><ul><li>A stronger power supply</li><li>A separate driver output and a separate limit switch for each Y motor</li><li>A belt joining the two screws</li></ul><p class="why">Answer: A separate driver output and a separate limit switch for each Y motor. The controller must be able to stop one side while the other keeps moving to its own switch.</p></div><div class="q"><p>3. How do you check a large rectangle is truly square?</p><ul><li>Measure all four sides</li><li>Measure both diagonals and compare them</li><li>Look along the edge by eye</li></ul><p class="why">Answer: Measure both diagonals and compare them. A parallelogram can have correct sides. Equal diagonals prove the corners are 90°.</p></div></section><div class="lnav"><a href="../../lessons/precision/">Back: Precision, accuracy and backlash</a><a class="next" href="../../lessons/controllers/">Next: Controller, drivers and power supply</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

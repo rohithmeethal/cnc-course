@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>The frame and why stiffness matters | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/frame/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/frame.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="The frame and why stiffness matters">
+<meta property="og:description" content="The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/frame/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/frame/#lesson","name":"The frame and why stiffness matters","description":"The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.","url":"https://cnc.rohu.in/lessons/frame/","learningResourceType":"Lesson","position":5,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/frame.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"The frame and why stiffness matters","item":"https://cnc.rohu.in/lessons/frame/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/" class="on" aria-current="page"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 5 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>The frame and why stiffness matters</h1><p class="lede">The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.</p>
+<h2>The cutter pushes back</h2>
+<p>When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the side plates, the Y beams and back through the table to the workpiece. Engineers call this the <b>force loop</b>.</p>
+<div data-w="forceloop3d"><p class="cap">Interactive: The force loop. The bit pushes the wood, the wood pushes the bit, and the frame has to carry that push all the way round. It appears when the page has loaded.</p></div>
+<p>Every part in the loop bends a little under that force. If the total bend is 0.3 mm, the bit is 0.3 mm away from where the controller believes it is, and your part is wrong by that much. Worse, the force changes thousands of times a second as each cutting edge bites, so a flexible frame vibrates. That vibration is <b>chatter</b>: a screaming noise, a rippled surface and broken bits.</p>
+<div class="note why"><b>Stiffness and strength are different things</b><p>Strength is about not breaking. Stiffness is about not bending. Your frame is hundreds of times stronger than it needs to be. It will never break. The question is only how many hundredths of a millimetre it bends.</p></div>
+<h2>Shape beats material</h2>
+<p>How much a beam bends depends hugely on how its cross-section is arranged relative to the load. The rule: material far from the centre line, in the direction of the push, does nearly all the work. Height counts with the power of three. Double the height and the beam is eight times stiffer.</p>
+<p>Try it. The same 2080 extrusion laid flat or stood on edge, then the I-beam your gantry uses.</p>
+<div data-w="beam3d"><p class="cap">Interactive: Beam stiffness bench. Same aluminium, different shape. Load the middle of a 1500 mm span. It appears when the page has loaded.</p></div>
+<p>Two things to notice. Standing a 2080 on edge makes it 16 times stiffer against a downward load, but weak sideways. The I-beam is stiff in both directions, which is exactly what a gantry needs: the cutter pushes it up and down when plunging and front to back when cutting along Y.</p>
+<h2>Your Y base</h2>
+<div data-w="xsec" data-mode="ybase"><p class="cap">Diagram: Cross-section of one Y base beam, to scale. It appears when the page has loaded.</p></div>
+<div data-w="m3d-detail" data-mode="ybeam"><p class="cap">Interactive: One Y base beam in 3D. A short slice of the left side of the base, with everything that bolts to it. It appears when the page has loaded.</p></div>
+<p>Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the spoilboard screwed on top turns the base into a wide, shallow box. A box is very hard to rack out of square.</p>
+<h2>Your gantry</h2>
+<div data-w="xsec" data-mode="gantry"><p class="cap">Diagram: Cross-section of the gantry I-beam, to scale. It appears when the page has loaded.</p></div>
+<div data-w="m3d-detail" data-mode="gantry"><p class="cap">Interactive: The gantry I-beam in 3D. A short slice of the gantry, seen from the front of the machine. It appears when the page has loaded.</p></div>
+<p>The gantry is the hardest part of any router to make stiff, because it is a long bridge supported only at its ends, with the cutting force applied on a lever arm hanging off its front. Three things in this design fight that:</p>
+<ul>
+<li><b>The I-beam.</b> Stiff in bending both ways, as you saw.</li>
+<li><b>Two X rails spaced 100 mm apart vertically.</b> The cutter sits well below the gantry and tries to twist it. A wide rail spacing gives a long lever to resist that twist.</li>
+<li><b>Short overhang.</b> The further the spindle hangs in front of and below the gantry, the more every small flex is magnified at the tip. Keep the bit stick-out and Z extension as short as the job allows.</li>
+</ul>
+<div class="note"><b>On your machine: the printed parts</b><p>The side plates, motor mounts and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.</p></div>
+<h2>Joints matter as much as beams</h2>
+<p>A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat plates: joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on <a href="../../lessons/toolkit/">tools, bolts and printed parts</a> shows how a T-nut grips and how to tell when one has not turned.</p>
+<div class="duo"><div data-w="m3d-detail" data-mode="bracket"><p class="cap">Interactive: Corner bracket. Holds two extrusions at a right angle. It appears when the page has loaded.</p></div><div data-w="m3d-detail" data-mode="plate"><p class="cap">Interactive: Flat plate. Ties two extrusions together across their faces. It appears when the page has loaded.</p></div></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Cutting force flows in a loop through every part. Any flex in the loop becomes error at the bit.</li>
+<li>Height in the direction of the load is what makes a beam stiff.</li>
+<li>The gantry is the critical member. Its I-beam shape and wide rail spacing are there to resist bending and twisting.</li>
+<li>Tight joints and short tool stick-out cost nothing and help a lot.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. A 2080 beam is turned from flat to on edge. Against a downward load it becomes about:</p><ul><li>Twice as stiff</li><li>4 times as stiff</li><li>16 times as stiff</li></ul><p class="why">Answer: 16 times as stiff. Stiffness goes with width × height³. Going from 20 mm tall to 80 mm tall is 4× the height, and 4³ ÷ 4 (the width shrinks) gives 16.</p></div><div class="q"><p>2. What is chatter?</p><ul><li>Vibration of a flexible machine as the cutting edges bite</li><li>Noise from the cooling fan</li><li>Electrical interference on the cables</li></ul><p class="why">Answer: Vibration of a flexible machine as the cutting edges bite. The cutting force pulses with every edge. If the frame is springy it resonates, leaving ripples and breaking bits.</p></div><div class="q"><p>3. Which of these reduces flex at the bit without spending anything?</p><ul><li>Running the spindle faster</li><li>Pushing the bit deeper into the collet so less sticks out</li><li>Using longer bolts</li></ul><p class="why">Answer: Pushing the bit deeper into the collet so less sticks out. A shorter lever arm between the gantry and the cutting edge magnifies flex less.</p></div></section><div class="lnav"><a href="../../lessons/tour/">Back: A tour of your machine</a><a class="next" href="../../lessons/rails/">Next: Linear rails and blocks</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# CNC router course for the HTMCNC MK2
+
+> A free, interactive, beginner-to-advanced course on building, using and maintaining a DIY CNC router, written around the HTMCNC 3DP MK2 with a 1220 × 1220 mm work area. It has 3D models you can turn, simulators for ball screws, steppers and homing, a G-code viewer, calculators and quizzes.
+
+The course has 32 lessons in 6 parts and is free to read and reuse under the MIT licence. Each lesson below links to a plain Markdown copy. The interactive version of a lesson is at https://cnc.rohu.in/lessons/<id>/ and the whole course in one file is at https://cnc.rohu.in/llms-full.txt.
+
+Machine assumptions used throughout: SFU1605 ball screws (5 mm per turn), HGR15 linear rails, NEMA 23 steppers at 1/8 microstepping (320 steps per mm), a 36 V 10 A supply with DM542 drivers, grblHAL or FluidNC firmware, and a 65 mm spindle mount. Prices in rupees are rough ranges, not quotes.
+
+## Start here
+
+- [How this course works](https://cnc.rohu.in/lessons/welcome.md): A complete path from "what is a CNC?" to tool changers, built around the machine you are making: the HTMCNC 3DP MK2 with a 1220 × 1220 mm work area.
+- [What a CNC router is](https://cnc.rohu.in/lessons/what-is-cnc.md): A CNC router is a machine that moves a spinning cutter along a path a computer gives it. That is the whole idea. Everything else is detail about doing it accurately.
+- [The three axes: X, Y and Z](https://cnc.rohu.in/lessons/axes.md): Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.
+- [A tour of your machine](https://cnc.rohu.in/lessons/tour.md): Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
+
+## Mechanics
+
+- [The frame and why stiffness matters](https://cnc.rohu.in/lessons/frame.md): The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.
+- [Linear rails and blocks](https://cnc.rohu.in/lessons/rails.md): Rails are the machine's sense of straight. They allow one motion and refuse five others.
+- [Ball screws](https://cnc.rohu.in/lessons/ballscrews.md): A ball screw turns the motor's rotation into straight-line travel: exactly 5 mm for every turn.
+- [Stepper motors](https://cnc.rohu.in/lessons/steppers.md): A stepper does not spin freely like a fan motor. It moves in exact steps, one for each electrical pulse, so the controller can count its way to any position.
+- [Ball screw against rack and pinion](https://cnc.rohu.in/lessons/drive-types.md): There are four common ways to turn a motor's rotation into axis travel. Knowing all four explains why your machine differs from the ready-made routers you may have seen quoted.
+- [Precision, accuracy and backlash](https://cnc.rohu.in/lessons/precision.md): Four words get mixed up constantly: resolution, repeatability, accuracy and backlash. Each one has a different cause and a different cure.
+- [Dual Y motors, squaring and racking](https://cnc.rohu.in/lessons/squaring.md): Your gantry is driven by two separate screws that have no mechanical link between them. Keeping them in step is what keeps your rectangles rectangular.
+
+## Electronics and software
+
+- [Controller, drivers and power supply](https://cnc.rohu.in/lessons/controllers.md): Three boxes turn a text file into motion. None of them is in your kit, so this lesson explains what each does and how to choose.
+- [Wiring it up](https://cnc.rohu.in/lessons/wiring.md): Wiring is where most first builds lose a weekend. A few rules, followed every time, prevent nearly all of it.
+- [Limit switches, homing and zero](https://cnc.rohu.in/lessons/homing.md): When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.
+- [From drawing to toolpath: CAD and CAM](https://cnc.rohu.in/lessons/workflow.md): Before the machine moves, two pieces of software do their work. CAD describes the part. CAM decides how to cut it.
+- [G-code, line by line](https://cnc.rohu.in/lessons/gcode.md): G-code looks cryptic for about ten minutes. It is a short list of words, and you will read it fluently by the end of this page.
+
+## Cutting
+
+- [Bits and what each is for](https://cnc.rohu.in/lessons/bits.md): The bit is the only part of the machine that touches the work. Choosing the right one matters more than any setting.
+- [Feeds and speeds](https://cnc.rohu.in/lessons/feeds.md): Two numbers decide whether a cut is clean, burnt or broken: how fast the bit spins and how fast it travels. What matters is the relationship between them.
+- [Materials and starting settings](https://cnc.rohu.in/lessons/materials.md): A table you can cut from on day one: bit, speed, feed and depth for the sheet materials you will find in an Indian timber shop, and what to watch for in each.
+- [Trim router or VFD spindle](https://cnc.rohu.in/lessons/spindles.md): The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.
+- [Spoilboard and holding the work](https://cnc.rohu.in/lessons/spoilboard.md): The table under your work is a consumable part of the machine, and holding the work still is half of getting a good cut.
+
+## Build and run
+
+- [Tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md): Before the first bolt goes in: what you need on the bench, which bolt goes where, how a T-slot joint really holds, and how to print parts that last.
+- [Assembly and squaring](https://cnc.rohu.in/lessons/assembly.md): A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.
+- [First power-up and calibration](https://cnc.rohu.in/lessons/setup.md): The moment of truth, done in an order that finds mistakes while they are still harmless.
+- [Your first job, start to finish](https://cnc.rohu.in/lessons/first-job.md): One simple project that uses every step: a 150 mm coaster with a pocket, cut from 12 mm plywood or MDF.
+- [Running the machine day to day](https://cnc.rohu.in/lessons/daily-use.md): The routine around the cutting: starting up, reading the sender screen, changing a bit, and getting a job back after something interrupts it.
+- [Safety](https://cnc.rohu.in/lessons/safety.md): A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.
+- [Fault finding](https://cnc.rohu.in/lessons/troubleshooting.md): Most faults on a DIY router come from a short list of causes. Check the cheap, likely things first.
+- [Maintenance and care](https://cnc.rohu.in/lessons/maintenance.md): Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.
+
+## Advanced
+
+- [Tool changing, from touch plate to ATC](https://cnc.rohu.in/lessons/tool-changing.md): Real jobs use more than one bit. There is a ladder of ways to change tools, from a spanner and a touch plate up to a spindle that swaps its own.
+- [Upgrades and going further](https://cnc.rohu.in/lessons/going-further.md): Once the machine cuts reliably, here is where extra money and effort pay back most, in rough order of value.
+- [Glossary and quick reference](https://cnc.rohu.in/lessons/glossary.md): Every term used in the course in one place, plus the handful of numbers worth knowing by heart.
+
+## Optional
+
+- [Whole course in one file](https://cnc.rohu.in/llms-full.txt): every lesson, in order
+- [Source code](https://github.com/rohithmeethal/cnc-course): plain HTML, CSS and JavaScript, open to contributions
+- [Original HTMCNC design](https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/): the machine by How To Mechatronics that this independent course is written around

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Trim router or VFD spindle | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/spindles/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/spindles.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Trim router or VFD spindle">
+<meta property="og:description" content="The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/spindles/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/spindles/#lesson","name":"Trim router or VFD spindle","description":"The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.","url":"https://cnc.rohu.in/lessons/spindles/","learningResourceType":"Lesson","position":20,"timeRequired":"PT10M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/spindles.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Trim router or VFD spindle","item":"https://cnc.rohu.in/lessons/spindles/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/" class="on" aria-current="page"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Cutting · Lesson 20 of 32</span><span class="chip core">Core</span><span>10 min</span></div><h1>Trim router or VFD spindle</h1><p class="lede">The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.</p>
+<h2>The two options</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Trim router</th><th>VFD spindle</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>A handheld woodworking router (for example Makita RT0700C, 710 W) clamped in the Z axis</td><td>A purpose-built motor (1.5 or 2.2 kW) with a separate electronic drive box, the VFD</td></tr>
+<tr><td>Speed</td><td>10,000 to 30,000 rpm, set by a dial on the router</td><td>About 6,000 to 24,000 rpm, set from G-code</td></tr>
+<tr><td>Noise</td><td>Very loud, a harsh whine. Ear protection always</td><td>Much quieter. The cut is louder than the motor</td></tr>
+<tr><td>Usable power</td><td>Modest. Bogs down in heavy cuts</td><td>Two to three times more, with steady torque</td></tr>
+<tr><td>Running for hours</td><td>Not designed for it. Brushes wear, bearings heat</td><td>Designed for continuous duty</td></tr>
+<tr><td>Bit holding</td><td>6 mm and 8 mm or 1/4 inch collets supplied by the maker</td><td>ER collets: every size from 1 mm up, precise and cheap</td></tr>
+<tr><td>Runout (wobble)</td><td>Acceptable</td><td>Better, so cleaner cuts and longer bit life</td></tr>
+<tr><td>Wiring</td><td>Plug into the wall</td><td>VFD setup, shielded motor cable, careful earthing</td></tr>
+<tr><td>Weight</td><td>About 1.8 kg</td><td>About 3 kg (1.5 kW, 65 mm) to 5 kg (2.2 kW, 80 mm)</td></tr>
+<tr><td>Rough cost</td><td>₹7,000 to ₹10,000</td><td>₹18,000 to ₹35,000 for motor, VFD and collets</td></tr>
+</tbody></table></div>
+<p class="cap">Prices are rough late-2026 ranges. Check current listings.</p>
+<h2>What a VFD is</h2>
+<p>A spindle motor is a three-phase induction motor wound for high frequency. Its speed follows the frequency of the electricity it is fed: 400 Hz gives 24,000 rpm, 200 Hz gives 12,000 rpm. A variable frequency drive takes your ordinary 230 V single-phase mains and manufactures three-phase power at whatever frequency you ask for. The controller can tell the VFD what speed to run, so the <code>S</code> word in G-code finally does something.</p>
+<h2>Air-cooled or water-cooled</h2>
+<ul>
+<li><b>Air-cooled.</b> A fan on the motor shaft. Simple, nothing to leak. The fan slows with the motor, so do not run it for long below about 8,000 rpm. Somewhat louder.</li>
+<li><b>Water-cooled.</b> A small pump circulates coolant from a bucket or radiator. Very quiet, and cooling does not depend on speed. More plumbing, and a failed pump can cook the spindle. Add a little anti-corrosion coolant, not plain tap water.</li>
+</ul>
+<h2>ER collets</h2>
+<p>Spindles use a standard collet system called ER. The number is the collet size: ER11 takes shanks up to 7 mm, ER16 up to 10 mm, ER20 up to 13 mm. Most 1.5 kW 65 mm spindles are ER11, which covers 3.175 mm and 6 mm bits. 2.2 kW 80 mm spindles are usually ER20 and can hold 12 mm shanks.</p>
+<div class="note"><b>The upgrade path on your machine</b><p>A Makita-style trim router has a 65 mm body. So do the common 800 W and 1.5 kW spindles. If your Z axis has a 65 mm clamp you can start with the router, learn the machine, and later bolt a 65 mm spindle into the same mount. A 2.2 kW spindle needs an 80 mm mount and weighs about 5 kg, which is a lot to hang on a printed Z axis. For this machine a 1.5 kW 65 mm air-cooled spindle is a well-matched ceiling.</p></div>
+<h2>First run of a VFD spindle</h2>
+<p>A VFD arrives set up for an ordinary 50 Hz factory motor. Running a spindle on those settings can burn it out in seconds, so set these before the first start. The parameter numbers differ between VFD brands. The names are the same, and the values come from the label on the spindle.</p>
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Value for a typical 24,000 rpm spindle</th><th>Why</th></tr></thead><tbody>
+<tr><td>Maximum frequency and motor rated frequency</td><td>400 Hz</td><td>400 Hz is 24,000 rpm. Left at 50 Hz, the spindle gets full voltage at a crawl and overheats.</td></tr>
+<tr><td>Motor rated voltage</td><td>220 V</td><td>From the spindle label.</td></tr>
+<tr><td>Motor rated current</td><td>From the label, about 5 A for 1.5 kW</td><td>Lets the VFD protect the motor from overload.</td></tr>
+<tr><td>Minimum frequency</td><td>100 to 130 Hz for air-cooled (6,000 to 8,000 rpm)</td><td>Stops you running it too slowly to cool itself.</td></tr>
+<tr><td>Acceleration and deceleration time</td><td>3 to 5 seconds</td><td>Too short trips the VFD on overcurrent or overvoltage.</td></tr>
+<tr><td>Source of the run command and the speed</td><td>Keypad to begin with. Later the controller, through a 0 to 10 V signal or RS-485</td><td>Get it running by hand first, then hand control to the controller.</td></tr>
+</tbody></table></div><ul>
+<li><b>Check the direction before fitting a bit.</b> Seen from above, the spindle must turn clockwise. If it turns the other way, switch off, wait five minutes, and swap any two of the three motor wires at the VFD.</li>
+<li><b>Run it in.</b> A new spindle should run for about ten minutes each at a low, a middle and a high speed with no bit, so the bearing grease spreads. It should become warm, not hot.</li>
+<li><b>Water-cooled:</b> see the water moving in the return hose before every start.</li>
+</ul>
+<h2>Power in an Indian workshop</h2>
+<ul>
+<li>At full load a 1.5 kW spindle and its VFD can draw 12 A or more from a single-phase supply, and a 2.2 kW close to 20 A, though ordinary wood cutting uses a fraction of that. Give a 1.5 kW spindle a 16 A socket on its own circuit, not an extension board shared with the dust collector. A 2.2 kW needs a dedicated 20 A circuit.</li>
+<li>Buy a VFD whose input is rated for <b>single-phase 220 to 240 V</b>. Many are, but not all.</li>
+<li>Earth the spindle body, the VFD and the machine frame. A VFD on a poorly earthed machine gives tingles from the frame and wrecks USB communication.</li>
+<li>Use shielded 4-core cable from VFD to spindle, with the shield earthed at the VFD.</li>
+<li>Voltage dips are common in many areas. A VFD tolerates them better than a router does, but a servo stabiliser on the supply is worth considering if your lights flicker when the pump starts.</li>
+</ul>
+<div class="take"><h3>Remember</h3><ul>
+<li>Trim router: cheap, simple, loud, limited. Fine to learn on.</li>
+<li>VFD spindle: quiet, strong, speed from G-code, runs all day, needs careful wiring.</li>
+<li>65 mm is the mount size shared by trim routers and 1.5 kW spindles.</li>
+<li>Earth everything, and give the spindle its own circuit.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. What does a VFD do?</p><ul><li>Cools the spindle</li><li>Converts mains into three-phase power of adjustable frequency to set spindle speed</li><li>Holds the bit</li></ul><p class="why">Answer: Converts mains into three-phase power of adjustable frequency to set spindle speed. Spindle speed follows supply frequency. The VFD generates that frequency on demand.</p></div><div class="q"><p>2. Why is a 65 mm mount a useful choice on this machine?</p><ul><li>It is the lightest</li><li>A trim router and a 1.5 kW spindle both fit it, so you can upgrade later without new parts</li><li>It is required by GRBL</li></ul><p class="why">Answer: A trim router and a 1.5 kW spindle both fit it, so you can upgrade later without new parts. Both have a 65 mm body, so one clamp serves both.</p></div><div class="q"><p>3. An air-cooled spindle should not be run for long at very low rpm because:</p><ul><li>The collet loosens</li><li>Its cooling fan is on the shaft and slows down with it</li><li>The VFD cannot make low frequencies</li></ul><p class="why">Answer: Its cooling fan is on the shaft and slows down with it. Less fan speed means less cooling while the motor still makes heat.</p></div></section><div class="lnav"><a href="../../lessons/materials/">Back: Materials and starting settings</a><a class="next" href="../../lessons/spoilboard/">Next: Spoilboard and holding the work</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

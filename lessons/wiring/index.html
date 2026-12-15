@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Wiring it up | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Wiring is where most first builds lose a weekend. A few rules, followed every time, prevent nearly all of it.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/wiring/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/wiring.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Wiring it up">
+<meta property="og:description" content="Wiring is where most first builds lose a weekend. A few rules, followed every time, prevent nearly all of it.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/wiring/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/wiring/#lesson","name":"Wiring it up","description":"Wiring is where most first builds lose a weekend. A few rules, followed every time, prevent nearly all of it.","url":"https://cnc.rohu.in/lessons/wiring/","learningResourceType":"Lesson","position":13,"timeRequired":"PT13M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/wiring.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Wiring it up","item":"https://cnc.rohu.in/lessons/wiring/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/" class="on" aria-current="page"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Electronics and software · Lesson 13 of 32</span><span class="chip core">Core</span><span>13 min</span></div><h1>Wiring it up</h1><p class="lede">Wiring is where most first builds lose a weekend. A few rules, followed every time, prevent nearly all of it.</p>
+<div class="note warn"><b>Mains can kill</b><p>The power supply and any spindle drive carry 230 V. Wire the mains side with the plug out of the wall, cover every mains terminal, earth all metal, and feed the machine through an RCCB (30 mA) and a correctly rated MCB. The RCCB trips if current leaks to earth, for example through you. The MCB trips on overload or a short circuit. You need both. If you are not sure about the mains side, have an electrician do that part. The low-voltage side is safe to learn on.</p></div>
+<h2>The map</h2>
+<p>This shows one axis. The other three motors and drivers are wired the same way, and the two Y drivers each get their own signals if your controller supports squaring.</p>
+<div data-w="wiring"><p class="cap">Interactive: Wiring map for one axis. Click a wire group or a box to see what it carries and the rule for wiring it. It appears when the page has loaded.</p></div>
+<h2>Finding the motor coils</h2>
+<p>A stepper has four wires: two for coil A, two for coil B. Colours are not standard. To find the pairs, set a multimeter to resistance. Two wires of the same coil read a few ohms. Wires from different coils read open circuit. No multimeter handy? Touch two bare wire ends together and turn the shaft by hand. If it becomes noticeably harder to turn, those two are a pair.</p>
+<p>Connect one pair to A+ and A−, the other to B+ and B−. If the motor turns the wrong way, do not swap wires. Change the direction setting in the controller.</p>
+<div class="note warn"><b>The rule that saves drivers</b><p>Never connect or disconnect a motor while its driver is powered. The collapsing current in the coil makes a voltage spike that destroys the driver's output stage instantly. Power off, wait ten seconds, then touch the plugs.</p></div>
+<h2>The terminals on a driver</h2>
+<p>A DM542 and its relatives have two green terminal strips. The names are printed beside each screw.</p>
+<div class="tbl"><table><thead><tr><th>Terminal</th><th>Connect to</th><th>Note</th></tr></thead><tbody>
+<tr><td>PUL+ and PUL−</td><td>The controller's STEP output for that motor</td><td>One pulse here is one microstep.</td></tr>
+<tr><td>DIR+ and DIR−</td><td>The controller's DIR output</td><td>Sets which way the motor turns.</td></tr>
+<tr><td>ENA+ and ENA−</td><td>The controller's ENABLE output, or leave both empty</td><td>Left empty, the driver is always on, which is fine to start with.</td></tr>
+<tr><td>+V (or VDC) and GND</td><td>The 36 V supply, plus and minus</td><td>Each driver gets its own pair of wires back to the supply. Do not chain from one driver to the next.</td></tr>
+<tr><td>A+, A−, B+, B−</td><td>The two motor coils</td><td>One coil pair to A, the other to B.</td></tr>
+</tbody></table></div><p>Each signal has a plus and a minus because it drives a tiny light inside the driver (an opto-isolator), which keeps motor noise out of the controller. Two ways of wiring it are common. Either join all the plus terminals to the controller's 5 V and take each minus terminal to its STEP, DIR or ENABLE pin. Or take each plus terminal to its pin and join all the minus terminals to the controller's ground. Your controller board's manual shows which one it expects. Many boards made for external drivers have a labelled plug per axis that settles it for you.</p>
+<h2>Wire sizes</h2>
+<div class="tbl"><table><thead><tr><th>Run</th><th>Wire</th><th>Why</th></tr></thead><tbody>
+<tr><td>Mains to the power supply and VFD</td><td>1.5 mm², three-core with earth</td><td>Carries the full load. Fuse or MCB to suit.</td></tr>
+<tr><td>Power supply to each driver</td><td>0.75 to 1 mm² (18 AWG)</td><td>Up to 3 to 4 A each.</td></tr>
+<tr><td>Driver to motor</td><td>0.75 mm² (18 AWG), four-core, shielded, flexible</td><td>Moves in the cable chain all day.</td></tr>
+<tr><td>Limit switches, probe, E-stop signal</td><td>0.3 mm² (22 AWG), two-core, shielded</td><td>Tiny currents. The shield matters more than the thickness.</td></tr>
+<tr><td>VFD to spindle</td><td>1.5 mm² four-core, shielded, flexible</td><td>Three phases and earth.</td></tr>
+<tr><td>Earth wires</td><td>Same size as the mains wire, green and yellow</td><td>To one common stud.</td></tr>
+</tbody></table></div>
+<h2>Inside the electronics box</h2>
+<ul>
+<li><b>Mains comes in through a switch and a fuse or MCB</b>, then goes to the power supply. Nothing else touches mains.</li>
+<li><b>Keep the noisy things on one side</b> (power supply, drivers, VFD if it is in the same box) and the controller on the other. Cross signal wires over power wires at right angles, and do not run them side by side.</li>
+<li><b>Crimp a ferrule on every stranded wire</b> that goes under a screw terminal. Loose strands are the classic cause of a short.</li>
+<li><b>Label both ends of every cable</b>: X, Y1, Y2, Z, and each switch. You will thank yourself at the first fault.</li>
+<li><b>Give it air.</b> Drivers and the supply make heat. A fan blowing in through a filter, and a vent at the top, is enough.</li>
+<li><b>Use plugs between the box and the machine</b>, such as GX16 aviation connectors, so the box can be taken off. Remember the rule: never pull a motor plug with the power on.</li>
+</ul>
+<h2>Setting the driver</h2>
+<p>Each driver has a row of small switches. They set the motor current and the microstepping. The table for decoding them is printed on the driver's case.</p>
+<div data-w="dip"><p class="cap">Interactive: Driver DIP switches. Set motor current and microstepping. Example table from a common DM542. It appears when the page has loaded.</p></div>
+<p>For your 3 A motors, pick the setting whose RMS value is at or just under 3 A. The table on the driver shows two columns, peak and RMS. RMS is the steady, heating value of the current and is the one to match to the motor's rating. On a DM542 that is the 4.2 A peak, 3.0 A RMS row. If the motors are too hot to keep a hand on after an hour, go one setting lower. For microstepping, 1600 pulses per turn (1/8) is a good balance.</p>
+<h2>Limit switches: wire them normally closed</h2>
+<p>A switch has three terminals: common (C), normally open (NO) and normally closed (NC). Use C and NC. Current flows through the switch all the time and stops when the switch is pressed.</p>
+<div class="note why"><b>Why normally closed?</b><p>Think about what happens when a wire breaks or a plug falls out. With NC wiring the signal disappears, which looks exactly like a pressed switch, so the machine stops and tells you. With NO wiring a broken wire looks like "not pressed" for ever, and the first you know of it is the gantry hitting the end stop.</p></div>
+<h2>Noise: the invisible problem</h2>
+<p>Motor cables carry current that is switched on and off tens of thousands of times a second. A spindle cable is worse. Each acts as a small radio transmitter, and the limit switch wires next to them are aerials. The result is false limit alarms, lost USB connections and jobs that stop for no reason. The defences:</p>
+<ul>
+<li><b>Shielded cable</b> for motors and switches. Your kit includes 18 AWG 4-core for motors and 22 AWG 2-core for switches, both shielded.</li>
+<li><b>Earth each shield at the electronics box end only.</b> Connected at both ends, the shield becomes a loop that carries noise itself.</li>
+<li><b>One earth point.</b> Run every earth wire to a single stud in the box, like the spokes of a wheel.</li>
+<li><b>Keep power and signal apart.</b> Do not bundle switch wires with motor or spindle cables. In the cable chains, put them on opposite sides.</li>
+<li><b>Earth the frame.</b> Anodised extrusions do not conduct reliably to each other through the coating. Run an earth wire to each major part: both Y beams, the gantry and the Z axis.</li>
+</ul>
+<h2>Cable chains</h2>
+<p>Your machine has three: one along Y, one along the gantry for X, one for Z. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.</p>
+<h2>The E-stop</h2>
+<p>Mount a red mushroom button where your hand reaches without thinking. Wire it normally closed, like the limit switches. The simple version tells the controller to halt. The better version also drops a contactor (a heavy relay) that removes power from the drivers and spindle, so it works even if the controller has frozen.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Mains side: covered, earthed, protected, or done by an electrician.</li>
+<li>Never unplug a motor from a live driver.</li>
+<li>Switches and E-stop normally closed, so a broken wire stops the machine.</li>
+<li>Shields earthed at one end, all earths to one point, signals kept away from power.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. A motor turns the wrong way on first test. What should you do?</p><ul><li>Swap two motor wires while it is running</li><li>Change the direction setting for that axis in the controller</li><li>Replace the driver</li></ul><p class="why">Answer: Change the direction setting for that axis in the controller. A setting change is instant and safe. Unplugging motor wires under power kills drivers.</p></div><div class="q"><p>2. Why are limit switches wired normally closed?</p><ul><li>It uses less wire</li><li>A broken wire then looks like a triggered switch, so the machine stops safely</li><li>Normally open switches wear out faster</li></ul><p class="why">Answer: A broken wire then looks like a triggered switch, so the machine stops safely. Fail-safe wiring: any fault in the circuit produces the safe result.</p></div><div class="q"><p>3. Where should a cable shield be connected to earth?</p><ul><li>At both ends</li><li>At the electronics box end only</li><li>Nowhere</li></ul><p class="why">Answer: At the electronics box end only. One end only. Earthing both ends forms a loop that picks up and carries noise.</p></div></section><div class="lnav"><a href="../../lessons/controllers/">Back: Controller, drivers and power supply</a><a class="next" href="../../lessons/homing/">Next: Limit switches, homing and zero</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

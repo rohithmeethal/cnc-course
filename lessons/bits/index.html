@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Bits and what each is for | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The bit is the only part of the machine that touches the work. Choosing the right one matters more than any setting.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/bits/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/bits.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Bits and what each is for">
+<meta property="og:description" content="The bit is the only part of the machine that touches the work. Choosing the right one matters more than any setting.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/bits/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/bits/#lesson","name":"Bits and what each is for","description":"The bit is the only part of the machine that touches the work. Choosing the right one matters more than any setting.","url":"https://cnc.rohu.in/lessons/bits/","learningResourceType":"Lesson","position":17,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/bits.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Bits and what each is for","item":"https://cnc.rohu.in/lessons/bits/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/" class="on" aria-current="page"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Cutting · Lesson 17 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Bits and what each is for</h1><p class="lede">The bit is the only part of the machine that touches the work. Choosing the right one matters more than any setting.</p>
+<h2>Anatomy of a bit</h2>
+<ul>
+<li><b>Shank.</b> The plain cylinder gripped by the collet. Common sizes: 3.175 mm (1/8 inch), 6 mm, 6.35 mm (1/4 inch) and 8 mm.</li>
+<li><b>Flutes.</b> The cutting edges and the spiral grooves that carry chips away. Fewer flutes leave more room for chips. More flutes give a finer finish at the same feed.</li>
+<li><b>Cutting diameter</b> and <b>cutting length.</b> How wide and how deep it can cut.</li>
+</ul>
+<p>Router bits that cut on their sides are properly called <b>end mills</b>. Almost all are solid carbide: very hard, stays sharp a long time, and brittle. Drop one on a concrete floor and the tip chips.</p>
+<div data-w="bits3d"><p class="cap">Interactive: Bit library. Pick a bit to see its shape, which way the chips go and the cut it leaves. It appears when the page has loaded.</p></div>
+<h2>Which way the spiral goes matters</h2>
+<p>An upcut bit pulls chips and the workpiece upward. A downcut bit pushes both down. For sheet goods with a decorative face, such as laminated plywood, that decides whether the visible edge is crisp or frayed. A compression bit does both at once and is the usual choice for cutting laminated board in one pass.</p>
+<h2>A starter set</h2>
+<div class="tbl"><table>
+<thead><tr><th>Bit</th><th>Use</th><th>Rough cost</th></tr></thead>
+<tbody>
+<tr><td>6 mm 2-flute upcut end mill</td><td>General cutting and pockets in wood and MDF</td><td>₹300 to ₹900</td></tr>
+<tr><td>6 mm 2-flute downcut end mill</td><td>Clean top edges in plywood and laminate</td><td>₹400 to ₹1,000</td></tr>
+<tr><td>3.175 mm 2-flute upcut</td><td>Fine detail, small inside corners</td><td>₹150 to ₹500</td></tr>
+<tr><td>6 mm single O-flute</td><td>Acrylic, ACP, aluminium</td><td>₹400 to ₹1,200</td></tr>
+<tr><td>90° and 60° V-bits</td><td>Lettering, chamfers, ACP folding</td><td>₹300 to ₹1,000</td></tr>
+<tr><td>6 mm ball nose</td><td>3D carving</td><td>₹400 to ₹1,000</td></tr>
+<tr><td>Surfacing bit, 22 to 38 mm</td><td>Flattening the spoilboard</td><td>₹600 to ₹2,500</td></tr>
+</tbody></table></div>
+<p class="cap">Rough ranges for orientation. Quality varies a lot at the low end. A few good bits beat a box of forty poor ones.</p>
+<h2>Collets</h2>
+<p>The collet is a slotted steel sleeve. Tightening the nut squeezes it around the shank. It must match the shank diameter exactly. A 6.35 mm (1/4 inch) shank in a 6 mm collet will not go in, and a 6 mm shank in a 6.35 mm collet will seem to hold and then slip or run off-centre. The two are easy to confuse, so keep them apart and label them.</p>
+<ul>
+<li>Insert the shank until at least three quarters of the collet length is filled, but not bottomed out against the spindle.</li>
+<li>Keep stick-out as short as the cut allows. Twice the stick-out means eight times the bending.</li>
+<li>Blow dust out of the collet and nut every time. A grain of dust under the collet makes the bit run out of true.</li>
+<li>Collets wear. A bit that keeps slipping or leaves a rough finish is often telling you to replace a ₹200 collet.</li>
+</ul>
+<div class="note why"><b>Bit diameter and corners</b><p>A round bit cannot cut a sharp inside corner. Every inside corner comes out with a radius of half the bit diameter. If a square peg must fit a routed square hole, use a smaller bit for the corners, or have CAM add small relief notches ("dog bones") at each corner.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Upcut clears chips and frays the top. Downcut gives a clean top. Compression does both faces.</li>
+<li>Single flute for plastics and aluminium. V-bit for letters. Ball nose for 3D. Wide bit for surfacing.</li>
+<li>Match the collet to the shank exactly, and keep stick-out short.</li>
+<li>Inside corners always have the bit's radius.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. You are cutting laminated plywood and the top face must stay perfect. Which bit?</p><ul><li>Upcut spiral</li><li>Downcut spiral</li><li>Drill bit</li></ul><p class="why">Answer: Downcut spiral. A downcut presses the top fibres down as it cuts, leaving a clean top edge.</p></div><div class="q"><p>2. Why is a single O-flute bit used for acrylic?</p><ul><li>It is cheaper</li><li>It makes large chips that carry heat away, so the plastic does not melt</li><li>It spins faster</li></ul><p class="why">Answer: It makes large chips that carry heat away, so the plastic does not melt. Melting is the enemy with plastics. Big chips and room to eject them keep the cut cool.</p></div><div class="q"><p>3. A pocket is cut with a 6 mm bit. Its inside corners will be:</p><ul><li>Perfectly sharp</li><li>Rounded with a 3 mm radius</li><li>Rounded with a 6 mm radius</li></ul><p class="why">Answer: Rounded with a 3 mm radius. The corner radius equals the radius of the bit, half its diameter.</p></div></section><div class="lnav"><a href="../../lessons/gcode/">Back: G-code, line by line</a><a class="next" href="../../lessons/feeds/">Next: Feeds and speeds</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

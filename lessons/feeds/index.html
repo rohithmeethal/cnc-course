@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Feeds and speeds | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Two numbers decide whether a cut is clean, burnt or broken: how fast the bit spins and how fast it travels. What matters is the relationship between them.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/feeds/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/feeds.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Feeds and speeds">
+<meta property="og:description" content="Two numbers decide whether a cut is clean, burnt or broken: how fast the bit spins and how fast it travels. What matters is the relationship between them.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/feeds/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/feeds/#lesson","name":"Feeds and speeds","description":"Two numbers decide whether a cut is clean, burnt or broken: how fast the bit spins and how fast it travels. What matters is the relationship between them.","url":"https://cnc.rohu.in/lessons/feeds/","learningResourceType":"Lesson","position":18,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/feeds.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Feeds and speeds","item":"https://cnc.rohu.in/lessons/feeds/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/" class="on" aria-current="page"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Cutting · Lesson 18 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>Feeds and speeds</h1><p class="lede">Two numbers decide whether a cut is clean, burnt or broken: how fast the bit spins and how fast it travels. What matters is the relationship between them.</p>
+<h2>The one idea: chip load</h2>
+<p>Each time a cutting edge comes round, it slices off a chip. The thickness of that chip is the <b>chip load</b>. It is the number the bit actually cares about.</p>
+<p style="font-family:var(--f-mono);font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px">chip load = feed rate ÷ (spindle rpm × number of flutes)</p>
+<p>Example: 2400 mm/min, 12,000 rpm, 2 flutes. That is 2400 ÷ 24,000 = 0.1 mm per tooth.</p>
+<div class="note why"><b>Why too slow is as bad as too fast</b><p>It feels safe to creep along. It is not. If the chip is too thin, the edge does not cut. It rubs. Rubbing makes heat, and with no chip to carry the heat away it goes into the bit and the wood. You get burn marks and a bit that goes blunt in minutes. A proper chip is the bit's cooling system.</p></div>
+<div data-w="feeds"><p class="cap">Interactive: Feeds and speeds calculator. Chip load = feed ÷ (rpm × flutes). Keep it in the green band. It appears when the page has loaded.</p></div>
+<p>Play with it. Notice that halving the rpm has the same effect on chip load as doubling the feed. If your machine cannot move fast enough for a proper chip, slow the spindle down instead.</p>
+<h2>Depth and width of cut</h2>
+<p>Chip load is only how thick each bite is. The total load on the machine also depends on how much of the bit is buried.</p>
+<ul>
+<li><b>Depth per pass.</b> For wood on a machine like yours, start at half the bit diameter and work up to one diameter if it sounds happy. For aluminium, 0.5 to 1 mm with a 6 mm bit.</li>
+<li><b>Width of cut (stepover).</b> A full-width slot is the hardest cut there is, because the bit is buried on both sides and chips have nowhere to go. Pocketing at 40% stepover is much easier on everything.</li>
+<li><b>Plunge rate.</b> Most end mills cut poorly straight down. Plunge at about a third of the feed rate, or better, have CAM ramp into the cut at an angle.</li>
+</ul>
+<h2>Your machine's limits</h2>
+<p>Your ball screws top out at a few metres per minute, and a light gantry cannot take the heavy cuts an industrial router can. So the practical recipe for this machine is:</p>
+<ol>
+<li>Pick the chip load from the low to middle of the band.</li>
+<li>Run the spindle at the lower end of its range, 12,000 to 16,000 rpm, so that a proper chip load is reachable at feeds of 1500 to 3000 mm/min.</li>
+<li>Take shallow passes and more of them.</li>
+</ol>
+<h2>Listening and looking</h2>
+<div class="tbl"><table>
+<thead><tr><th>What you notice</th><th>What it means</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>Fine dust, burnt smell, dark edges</td><td>Chip too thin, rubbing</td><td>Feed faster or lower the rpm</td></tr>
+<tr><td>Small curled chips or flakes, steady hum</td><td>Good</td><td>Note the settings</td></tr>
+<tr><td>Loud squeal, rippled edge</td><td>Chatter: the machine or bit is flexing</td><td>Shallower pass, shorter stick-out, change rpm by 10 to 20%</td></tr>
+<tr><td>Motor sound drops, gantry shudders</td><td>Overloaded, about to lose steps</td><td>Feed hold. Reduce depth</td></tr>
+<tr><td>Plastic welding itself back behind the bit</td><td>Melting</td><td>Single flute, lower rpm, faster feed</td></tr>
+</tbody></table></div>
+<div class="note"><b>Keep a notebook</b><p>Every combination of machine, bit and material has its own sweet spot. Write down what worked: material, bit, rpm, feed, depth. After a month you will have a feeds chart made for your machine, which is worth more than any table.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Chip load = feed ÷ (rpm × flutes). Keep it in the band for the material.</li>
+<li>Too slow burns. Too fast breaks.</li>
+<li>On a light machine: moderate rpm, shallow passes, sensible feed.</li>
+<li>The sound and the chips tell you more than the numbers.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Feed 3000 mm/min, 15,000 rpm, 2 flutes. What is the chip load?</p><ul><li>0.05 mm</li><li>0.1 mm</li><li>0.2 mm</li></ul><p class="why">Answer: 0.1 mm. 3000 ÷ (15,000 × 2) = 0.1 mm per tooth.</p></div><div class="q"><p>2. You get burn marks on hardwood. The usual fix is to:</p><ul><li>Slow the feed right down</li><li>Feed faster or reduce the spindle speed</li><li>Use a longer bit</li></ul><p class="why">Answer: Feed faster or reduce the spindle speed. Burning means the edge is rubbing. A thicker chip carries the heat away.</p></div><div class="q"><p>3. Your machine cannot feed fast enough to reach a good chip load. What else can you change?</p><ul><li>Lower the spindle rpm</li><li>Raise the spindle rpm</li><li>Cut deeper</li></ul><p class="why">Answer: Lower the spindle rpm. Chip load is feed divided by rpm and flutes. Lowering rpm thickens the chip at the same feed.</p></div></section><div class="lnav"><a href="../../lessons/bits/">Back: Bits and what each is for</a><a class="next" href="../../lessons/materials/">Next: Materials and starting settings</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

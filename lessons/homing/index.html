@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Limit switches, homing and zero | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/homing/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/homing.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Limit switches, homing and zero">
+<meta property="og:description" content="When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/homing/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/homing/#lesson","name":"Limit switches, homing and zero","description":"When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.","url":"https://cnc.rohu.in/lessons/homing/","learningResourceType":"Lesson","position":14,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/homing.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Limit switches, homing and zero","item":"https://cnc.rohu.in/lessons/homing/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/" class="on" aria-current="page"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Electronics and software · Lesson 14 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Limit switches, homing and zero</h1><p class="lede">When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.</p>
+<h2>Why homing exists</h2>
+<p>Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks is declared machine zero. From then on the controller knows the true position of everything.</p>
+<div data-w="homing3d"><p class="cap">Interactive: Homing and work zero. Run a homing cycle, then jog and set a work zero. It appears when the page has loaded.</p></div>
+<p>Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and press "Set work zero here". Watch the two sets of coordinates: machine position is always measured from the switches, work position from the zero you chose.</p>
+<h2>What homing gives you</h2>
+<ul>
+<li><b>Soft limits.</b> Knowing where the ends of travel are, the controller can refuse any move that would run past them. This prevents most crashes.</li>
+<li><b>Recovery.</b> After a power cut or an E-stop, home again and your saved work zero is still valid. You can carry on with a job, or cut a second part in exactly the same place tomorrow.</li>
+<li><b>A square gantry</b>, if each Y side has its own switch, as in the <a href="../../lessons/squaring/">previous lesson</a>.</li>
+<li><b>Fixed locations</b> such as a tool setter or a tool rack. They only work if machine coordinates mean the same thing every day.</li>
+</ul>
+<h2>Two zeros</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Machine zero</th><th>Work zero</th></tr></thead>
+<tbody>
+<tr><td>Set by</td><td>The homing cycle and the switch positions</td><td>You, for each job</td></tr>
+<tr><td>Where</td><td>A fixed corner of the machine</td><td>Usually the front-left corner and top surface of your material</td></tr>
+<tr><td>Changes?</td><td>Never</td><td>Every time you load new stock</td></tr>
+<tr><td>Stored as</td><td>Built into the machine</td><td>An offset called G54 (and G55 to G59 for more)</td></tr>
+</tbody></table></div>
+<p>Your G-code is written in work coordinates. That is why the same file cuts correctly wherever you clamp the stock, as long as you set work zero on it first.</p>
+<h2>Setting work zero in practice</h2>
+<h3>X and Y</h3>
+<p>Jog until the centre of the bit is over the corner of the stock that your CAM file uses as its origin, then press "zero X" and "zero Y" in the sender. For sheet work it rarely needs to be closer than a millimetre, because you cut the part's outline anyway.</p>
+<h3>Z</h3>
+<p>Z matters much more, because it sets the depth of every cut. Three ways, from simple to good:</p>
+<ol>
+<li><b>Paper.</b> Lower the bit in small steps onto a sheet of paper lying on the stock, sliding the paper back and forth. When the paper just starts to drag, you are about 0.1 mm above the surface. Zero Z there.</li>
+<li><b>Touch plate.</b> A metal plate of known thickness sits on the stock, wired to the controller's probe input, with a clip on the bit. The probe command lowers Z slowly until bit and plate make electrical contact, and the controller sets Z to the plate thickness. Accurate to a few hundredths, the same every time, and costs a few hundred rupees.</li>
+<li><b>Fixed tool setter.</b> For when you change bits during a job. Covered in <a href="../../lessons/tool-changing/">the tool changing lesson</a>.</li>
+</ol>
+<div class="note why"><b>Top of stock or top of spoilboard?</b><p>You can set Z zero on the top of the material or on the spoilboard under it. Top is natural for engraving and pockets, where depth from the surface matters. Spoilboard is better for cutting parts out of sheet, because the final pass then ends exactly at the table whatever the real sheet thickness is, and "18 mm" plywood is rarely 18.0 mm. Whichever you choose must match what you told the CAM software.</p></div>
+<h2>Switch types</h2>
+<p>The kit's switches are simple mechanical micro-switches. They repeat within a few hundredths of a millimetre when approached slowly, which is plenty. Inductive proximity sensors are a common upgrade. They have no moving parts and are sealed against dust, and they need a 12 to 24 V supply and a metal target to sense.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>Home after every power-on. It takes twenty seconds and makes soft limits and saved zeros work.</li>
+<li>Machine zero is fixed. Work zero is yours to set for every job.</li>
+<li>Z zero must match what the CAM file assumes: top of stock or top of spoilboard.</li>
+<li>A touch plate makes Z zero quick and repeatable.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Why must the machine be homed after power-on?</p><ul><li>To warm up the motors</li><li>Because the controller has no knowledge of where the axes are until they touch the switches</li><li>To sharpen the bit</li></ul><p class="why">Answer: Because the controller has no knowledge of where the axes are until they touch the switches. Steppers do not report position. Homing gives the count a true starting point.</p></div><div class="q"><p>2. What is G54?</p><ul><li>The command to start the spindle</li><li>A stored offset from machine zero to your work zero</li><li>The maximum feed rate</li></ul><p class="why">Answer: A stored offset from machine zero to your work zero. G54 is the first work coordinate system. G-code positions are measured from it.</p></div><div class="q"><p>3. You are cutting parts out of plywood that might be 17.4 or 18.3 mm thick. The safest Z zero is:</p><ul><li>The top of the plywood</li><li>The top of the spoilboard</li><li>The top of the gantry</li></ul><p class="why">Answer: The top of the spoilboard. Zeroing on the spoilboard makes the last pass end at the table surface regardless of sheet thickness.</p></div></section><div class="lnav"><a href="../../lessons/wiring/">Back: Wiring it up</a><a class="next" href="../../lessons/workflow/">Next: From drawing to toolpath: CAD and CAM</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

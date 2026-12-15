@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Precision, accuracy and backlash | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Four words get mixed up constantly: resolution, repeatability, accuracy and backlash. Each one has a different cause and a different cure.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/precision/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/precision.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Precision, accuracy and backlash">
+<meta property="og:description" content="Four words get mixed up constantly: resolution, repeatability, accuracy and backlash. Each one has a different cause and a different cure.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/precision/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/precision/#lesson","name":"Precision, accuracy and backlash","description":"Four words get mixed up constantly: resolution, repeatability, accuracy and backlash. Each one has a different cause and a different cure.","url":"https://cnc.rohu.in/lessons/precision/","learningResourceType":"Lesson","position":10,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/precision.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Precision, accuracy and backlash","item":"https://cnc.rohu.in/lessons/precision/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/" class="on" aria-current="page"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Mechanics · Lesson 10 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Precision, accuracy and backlash</h1><p class="lede">Four words get mixed up constantly: resolution, repeatability, accuracy and backlash. Each one has a different cause and a different cure.</p>
+<h2>Four different things</h2>
+<div class="tbl"><table>
+<thead><tr><th>Word</th><th>Question it answers</th><th>On your machine</th></tr></thead>
+<tbody>
+<tr><td><b>Resolution</b></td><td>What is the smallest move I can command?</td><td>0.025 mm per full step, 0.003 mm at 1/8 microstep</td></tr>
+<tr><td><b>Repeatability</b></td><td>If I go to the same spot ten times, how close together do I land?</td><td>A few hundredths of a mm if everything is tight</td></tr>
+<tr><td><b>Accuracy</b></td><td>How close is the real position to the commanded one?</td><td>Around 0.05 to 0.1 mm over short distances after calibration</td></tr>
+<tr><td><b>Backlash</b></td><td>How much motion is lost when I reverse direction?</td><td>0.02 to 0.05 mm from the ball nut, more if anything is loose</td></tr>
+</tbody></table></div>
+<p>The trap is believing that fine resolution means fine accuracy. Resolution is only what you can ask for. What you get depends on the screws, the frame and the cut.</p>
+<div data-w="target"><p class="cap">Interactive: Accuracy and repeatability are different things. Each dot is one attempt to cut at the centre. It appears when the page has loaded.</p></div>
+<h2>Where the errors come from</h2>
+<ul>
+<li><b>The screw itself.</b> Affordable rolled ball screws are grade C7: the lead may be off by up to 0.05 mm in any 300 mm. Mostly this is a steady error you can calibrate out.</li>
+<li><b>Backlash.</b> Lost motion on reversal. Explained below.</li>
+<li><b>Deflection.</b> The frame and the bit bend under cutting force. This depends on how hard you cut. A light finishing pass is always more accurate than a heavy roughing pass.</li>
+<li><b>Squareness.</b> If X is not at exactly 90° to Y, every rectangle is a parallelogram. That is the next lesson.</li>
+<li><b>The bit.</b> A "6 mm" bit may measure 5.95 mm, and it may not spin perfectly true. Measure and enter the real diameter in CAM.</li>
+<li><b>The material.</b> Wood moves with humidity by more than all of the above. Chasing 0.02 mm in plywood is pointless.</li>
+</ul>
+<h2>Backlash</h2>
+<p>Somewhere between the motor and the axis there is a tiny gap. While the axis is pushed in one direction the gap is closed and all is well. Reverse the motor, and it has to turn a little way to cross the gap before it starts pushing the other way. For that moment the controller's count goes up and the axis stands still.</p>
+<div data-w="backlash3d"><p class="cap">Interactive: Backlash bench. Move the motor back and forth. The axis lags every time you reverse. It appears when the page has loaded.</p></div>
+<p>Set the backlash to zero and the red line sits on the grey line. Add some, and the red line gets a flat step at every reversal.</p>
+<h3>What it does to parts</h3>
+<ul>
+<li>Circles get small flats at the four points where one axis changes direction.</li>
+<li>A pocket and the plug meant to fit it differ by the backlash amount.</li>
+<li>Fine engraving looks slightly doubled where strokes meet.</li>
+</ul>
+<h3>Where to look for it on your machine</h3>
+<p>The ball nut itself contributes only a few hundredths. When you measure more, it is nearly always one of these, all of which act exactly like backlash:</p>
+<ol>
+<li>FM12 lock nut not tight, so the screw shifts in its fixed bearings.</li>
+<li>Coupler clamp slipping on a shaft.</li>
+<li>Ball nut bolts loose in the nut bracket.</li>
+<li>A printed bracket flexing or cracked.</li>
+<li>Fixed bearing housing loose on the extrusion.</li>
+</ol>
+<div class="note"><b>How to measure it</b><p>A dial indicator is a gauge with a spring plunger and a needle that shows movements of 0.01 mm. Clamp one to the table with its tip against the spindle. Jog the axis 1 mm toward the indicator, zero the dial, jog a further 1 mm the same way, then jog back 1 mm. The dial should return to zero. Whatever it is short by is your backlash. A basic dial indicator with a magnetic base costs roughly ₹1,000 to ₹2,000 and is the most useful measuring tool you can buy for this machine.</p></div>
+<div class="note why"><b>Software backlash compensation</b><p>Some controllers can add extra steps at every reversal to cover a known gap. It helps with positioning moves but cannot fully fix a cut, because the gap is uncontrolled while the cutter is pushing the axis around inside it. Fix the mechanics first and treat compensation as a last few hundredths.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Resolution is what you can command. Accuracy is what you get.</li>
+<li>A steady error can be calibrated away. Scatter means something is loose.</li>
+<li>Backlash appears only on reversal, and is usually a loose fastener rather than the screw.</li>
+<li>Light finishing passes are more accurate than heavy cuts.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Your parts are all exactly 0.4 mm too long, every time. This is a problem of:</p><ul><li>Repeatability</li><li>Accuracy</li><li>Resolution</li></ul><p class="why">Answer: Accuracy. The machine repeats well but lands in the wrong place. A constant error like this is fixed by calibrating steps per mm or correcting the bit diameter in CAM.</p></div><div class="q"><p>2. When does backlash cause an error?</p><ul><li>All the time, in proportion to speed</li><li>Only when an axis reverses direction</li><li>Only on the Z axis</li></ul><p class="why">Answer: Only when an axis reverses direction. While moving one way the gap stays closed. The loss happens when the drive has to cross the gap to push the other way.</p></div><div class="q"><p>3. You measure 0.3 mm of backlash on X. The most sensible first step is:</p><ul><li>Turn on software compensation of 0.3 mm</li><li>Check the lock nut, coupler and nut bracket bolts for looseness</li><li>Replace the ball screw</li></ul><p class="why">Answer: Check the lock nut, coupler and nut bracket bolts for looseness. A sound ball nut has only a few hundredths of play. 0.3 mm means something is loose.</p></div></section><div class="lnav"><a href="../../lessons/drive-types/">Back: Ball screw against rack and pinion</a><a class="next" href="../../lessons/squaring/">Next: Dual Y motors, squaring and racking</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

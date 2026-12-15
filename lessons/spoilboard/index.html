@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>Spoilboard and holding the work | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="The table under your work is a consumable part of the machine, and holding the work still is half of getting a good cut.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/spoilboard/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/spoilboard.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="Spoilboard and holding the work">
+<meta property="og:description" content="The table under your work is a consumable part of the machine, and holding the work still is half of getting a good cut.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/spoilboard/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/spoilboard/#lesson","name":"Spoilboard and holding the work","description":"The table under your work is a consumable part of the machine, and holding the work still is half of getting a good cut.","url":"https://cnc.rohu.in/lessons/spoilboard/","learningResourceType":"Lesson","position":21,"timeRequired":"PT11M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/spoilboard.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"Spoilboard and holding the work","item":"https://cnc.rohu.in/lessons/spoilboard/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/" class="on" aria-current="page"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Cutting · Lesson 21 of 32</span><span class="chip core">Core</span><span>11 min</span></div><h1>Spoilboard and holding the work</h1><p class="lede">The table under your work is a consumable part of the machine, and holding the work still is half of getting a good cut.</p>
+<h2>What the spoilboard is for</h2>
+<ul>
+<li><b>To be cut into.</b> To cut a part free from a sheet, the bit has to go slightly past the bottom of the sheet, by 0.2 to 0.5 mm. It needs something harmless to go into. The spoilboard is "spoiled" a little on every job, and that is its purpose.</li>
+<li><b>To be flat relative to the machine.</b> More on this below. It is the important one.</li>
+<li><b>To hold things down.</b> You can drive screws into it, bolt clamps to it or stick things to it.</li>
+</ul>
+<p>MDF is the standard material: cheap, flat, the same all the way through, and easy to machine. On your machine a sheet of about 18 mm MDF is screwed to the four 2040 cross members.</p>
+<h2>Surfacing: making the table true</h2>
+<p>However carefully you build, the table will not be perfectly parallel to the path the gantry travels. One corner will be half a millimetre high, the MDF will have a slight bow. The fix is neat: let the machine cut its own table. A wide surfacing bit skims the whole spoilboard at one fixed Z height. Whatever shape the table had, its top is now exactly parallel to the machine's motion.</p>
+<div data-w="surface3d"><p class="cap">Interactive: Why you surface the spoilboard. The bit always travels in a straight line set by the rails, whatever the table does. It appears when the page has loaded.</p></div>
+<div class="note why"><b>Parallel, not level</b><p>It does not matter whether the table is level with the floor. What matters is that the distance from the bit to the table is the same everywhere. Surfacing guarantees that by definition, because the bit made the surface.</p></div>
+<h3>How to do it</h3>
+<ol>
+<li>Sink every screw holding the spoilboard at least 6 mm below the surface. Check twice.</li>
+<li>Fit a surfacing bit (22 to 38 mm). Set Z zero on the highest part of the board.</li>
+<li>Run a facing toolpath over the whole reachable area: 0.3 to 0.5 mm deep, stepover 40 to 60% of the bit, around 2000 mm/min at 12,000 to 14,000 rpm.</li>
+<li>Pencil squiggles all over the board first. When every pencil mark is gone, the board is flat.</li>
+</ol>
+<p>If the bit leaves fine ridges between passes, the spindle is leaning slightly. That is a tramming job, covered in <a href="../../lessons/assembly/">assembly and squaring</a>.</p>
+<div class="note"><b>On your machine, in Kerala</b><p>MDF absorbs moisture from humid air and swells, mostly at exposed edges and unevenly. Expect to re-surface at the start of the monsoon and again when it ends. Sealing the edges and underside with a coat of sanding sealer or diluted wood glue slows it down. Many builders use two layers: a fixed base board with threaded inserts, and a thin replaceable top sheet that takes the cuts.</p></div>
+<h2>Holding the work</h2>
+<p>The cutter pushes sideways and, with an upcut bit, pulls upward. If the work moves even slightly, the part is scrap and the bit may snap. Options, from simplest:</p>
+<div class="cards">
+<div class="card"><h3>Screws</h3><p>Screw the stock straight into the spoilboard through the waste areas. Fast, strong, free. Keep them well away from the toolpath. Brass screws are kinder to a bit that finds one.</p></div>
+<div class="card"><h3>Clamps and T-track</h3><p>Aluminium T-track let into the spoilboard, or a grid of threaded inserts, with step clamps or cam clamps. Reusable and quick. Make sure the safe height clears the clamps.</p></div>
+<div class="card"><h3>Tape and glue</h3><p>Masking tape on the spoilboard, masking tape on the work, superglue between the tapes. Holds thin, small or awkward parts flat with nothing in the bit's way. Peels off clean.</p></div>
+<div class="card"><h3>Double-sided tape</h3><p>Quick for small flat parts and plastics. Hold varies with dust and temperature.</p></div>
+<div class="card"><h3>Tabs and onion skin</h3><p>Not hold-downs, but they keep cut-out parts attached: small uncut bridges, or a 0.2 mm skin left at the bottom to cut with a knife afterwards.</p></div>
+<div class="card"><h3>Vacuum table</h3><p>Suction through a porous board holds full sheets instantly. The industrial answer, and it needs a large, power-hungry blower. An upgrade for later.</p></div>
+</div>
+<h2>A fence saves time</h2>
+<p>Screw two straight strips along the left and front edges of the spoilboard, then have the machine trim their inner faces. They are now exactly parallel to X and Y. Push any sheet into that corner and it is aligned to the machine, with its corner at a known position.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>The spoilboard is sacrificial. Cut 0.2 to 0.5 mm into it on through-cuts.</li>
+<li>Surfacing makes it parallel to the machine's motion, which is what gives even depth.</li>
+<li>Re-surface when humidity changes or the board gets chewed up.</li>
+<li>If the work can move, it will. Test by pushing it hard before every job.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Why is the spoilboard surfaced with the machine itself?</p><ul><li>To make it level with the floor</li><li>To make its top exactly parallel to the path the bit travels</li><li>To make it thinner and lighter</li></ul><p class="why">Answer: To make its top exactly parallel to the path the bit travels. The bit cuts the surface at a constant Z, so the distance from bit to table becomes the same everywhere.</p></div><div class="q"><p>2. Before surfacing, the most important check is:</p><ul><li>The spindle is at full speed</li><li>Every hold-down screw is well below the surface</li><li>The board is painted</li></ul><p class="why">Answer: Every hold-down screw is well below the surface. A surfacing bit hitting a steel screw is destroyed instantly and can throw fragments.</p></div><div class="q"><p>3. You need to hold a small, thin acrylic part with no clamps in the way. A good method is:</p><ul><li>Hold it by hand</li><li>Masking tape on both surfaces with superglue between them</li><li>Rest a weight on it</li></ul><p class="why">Answer: Masking tape on both surfaces with superglue between them. The tape-and-glue method holds the whole underside flat and leaves the top clear for the bit.</p></div></section><div class="lnav"><a href="../../lessons/spindles/">Back: Trim router or VFD spindle</a><a class="next" href="../../lessons/toolkit/">Next: Tools, bolts and printed parts</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>The three axes: X, Y and Z | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/axes/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/axes.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="The three axes: X, Y and Z">
+<meta property="og:description" content="Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/axes/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/axes/#lesson","name":"The three axes: X, Y and Z","description":"Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.","url":"https://cnc.rohu.in/lessons/axes/","learningResourceType":"Lesson","position":3,"timeRequired":"PT8M","educationalLevel":"Beginner","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/axes.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"The three axes: X, Y and Z","item":"https://cnc.rohu.in/lessons/axes/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/" class="on" aria-current="page"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Start here · Lesson 3 of 32</span><span class="chip basic">Basics</span><span>8 min</span></div><h1>The three axes: X, Y and Z</h1><p class="lede">Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.</p>
+<h2>Three names first</h2>
+<p>This lesson uses three names for the parts that move. The next lesson shows every part, so for now this is enough:</p>
+<ul>
+<li>The <b>gantry</b> is the bridge that spans the table from left to right.</li>
+<li>The <b>carriage</b> is the plate that slides along the gantry.</li>
+<li>The <b>spindle</b> is the motor on the carriage that spins the cutter, which is called the <b>bit</b>.</li>
+</ul>
+<h2>Three directions at right angles</h2>
+<p>Stand at the front of the machine, where you will load material.</p>
+<ul>
+<li><b class="x">X</b> runs left to right. The carriage slides along the gantry.</li>
+<li><b class="y">Y</b> runs front to back. The whole gantry travels along the base.</li>
+<li><b class="z">Z</b> runs up and down. The spindle moves toward or away from the table.</li>
+</ul>
+<p>Move the sliders and watch which parts of the machine travel for each axis. Moving an axis by hand like this, a little at a time, is called <b>jogging</b>. Notice that Y has to carry the gantry and everything on it, X carries only the carriage and Z axis, and Z carries only the spindle. Each axis rides on the one before it.</p>
+<div data-w="m3d-jog"><p class="cap">Interactive: Jog the machine. Move each axis and watch which parts travel. It appears when the page has loaded.</p></div>
+<h2>Plus and minus</h2>
+<p>Positive X is to the right, positive Y is away from you, positive Z is up. This is the same right-handed system used in maths and in every CAD program, which is why a drawing on your screen comes out the same way round on the table.</p>
+<div class="note why"><b>Why is Z negative when cutting?</b><p>By convention Z zero is the top surface of your material. Above the surface is positive, safe air. Below it is negative: inside the material. So <code>Z-3</code> means "3 mm deep". If you see a positive Z in a cutting move, something is wrong.</p></div>
+<div class="note why"><b>Is this naming the same on every machine?</b><p>The rule everyone shares is that Z is the spindle's own direction, up and down. For X and Y the usual convention on a gantry router is the one used here: X along the gantry, Y along the base. Some makers swap them, most often on long 4 × 8 ft machines. Nothing breaks if a machine is labelled the other way. What matters is that the controller, the CAM software and you all agree.</p></div>
+<h2>Axes describe the tool, not the motors</h2>
+<p>Your machine has four motors but three axes. Y is so wide that it is driven from both sides, by two motors turning two ball screws together. They are one axis and must always move as one. The lesson on <a href="../../lessons/squaring/">dual Y motors and squaring</a> is about what happens when they do not.</p>
+<h2>Coordinates</h2>
+<p>A position is written as three numbers, for example <code>X610 Y300 Z-5</code>: 610 mm to the right of zero, 300 mm back, 5 mm below the surface. Where zero is turns out to be something you choose for each job, and there are two zeros to know about, the machine's and the job's. The lesson on <a href="../../lessons/homing/">homing and zero</a> covers both.</p>
+<div class="tbl"><table>
+<thead><tr><th>Axis</th><th>Direction</th><th>What moves</th><th>Travel</th><th>Driven by</th></tr></thead>
+<tbody>
+<tr><td><b class="x">X</b></td><td>Left to right</td><td>Carriage on the gantry</td><td class="num">1220 mm</td><td>1 motor, 1 × 1400 mm screw</td></tr>
+<tr><td><b class="y">Y</b></td><td>Front to back</td><td>The whole gantry</td><td class="num">1220 mm</td><td>2 motors, 2 × 1400 mm screws</td></tr>
+<tr><td><b class="z">Z</b></td><td>Up and down</td><td>The spindle</td><td class="num">about 130 mm</td><td>1 motor, 1 × 300 mm screw</td></tr>
+</tbody></table></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>X is left-right, Y is front-back, Z is up-down.</li>
+<li>Z0 is usually the top of the material, so cutting depths are negative Z.</li>
+<li>Y uses two motors but is still one axis.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. You jog Y in the positive direction. What moves?</p><ul><li>Only the spindle, upward</li><li>The carriage, to the right</li><li>The whole gantry, away from you</li></ul><p class="why">Answer: The whole gantry, away from you. Y carries the entire gantry along the base, and positive Y is toward the back.</p></div><div class="q"><p>2. A line of G-code says Z-6. Where is the tip of the bit?</p><ul><li>6 mm above the material</li><li>6 mm below the top surface of the material</li><li>6 mm from the left edge</li></ul><p class="why">Answer: 6 mm below the top surface of the material. With Z zero on the top of the stock, negative Z is depth into the material.</p></div><div class="q"><p>3. Why does the Y axis have two motors?</p><ul><li>The gantry is wide, so it is pushed from both ends to keep it square</li><li>One is a spare</li><li>One moves it forward and the other backward</li></ul><p class="why">Answer: The gantry is wide, so it is pushed from both ends to keep it square. Driving only one end of a 1.5 m gantry would let the other end lag behind and twist.</p></div></section><div class="lnav"><a href="../../lessons/what-is-cnc/">Back: What a CNC router is</a><a class="next" href="../../lessons/tour/">Next: A tour of your machine</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

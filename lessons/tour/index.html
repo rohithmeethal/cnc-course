@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>A tour of your machine | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/tour/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/tour.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="A tour of your machine">
+<meta property="og:description" content="Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/tour/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/tour/#lesson","name":"A tour of your machine","description":"Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.","url":"https://cnc.rohu.in/lessons/tour/","learningResourceType":"Lesson","position":4,"timeRequired":"PT10M","educationalLevel":"Beginner","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/tour.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"A tour of your machine","item":"https://cnc.rohu.in/lessons/tour/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/" class="on" aria-current="page"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Start here · Lesson 4 of 32</span><span class="chip basic">Basics</span><span>10 min</span></div><h1>A tour of your machine</h1><p class="lede">Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.</p>
+<p>Click the parts. For each one, read what it does and why it is there. You do not need to memorise anything yet. The aim is that no word in the later lessons is new.</p>
+<div data-w="m3d-parts"><p class="cap">Interactive: Part explorer. Pick a name below and the camera flies to that part. You can also click the model. It appears when the page has loaded.</p></div>
+<h2>Three groups of parts</h2>
+<h3>Structure: holds everything still</h3>
+<p>The base beams, cross members, gantry beam and side plates. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.</p>
+<h3>Motion: moves the tool</h3>
+<p>Rails and blocks decide <i>where</i> an axis is allowed to go: in one straight line. Motors, couplers and ball screws decide <i>how far</i> along that line it goes. Keep those two jobs separate in your head. A rail never pushes anything and a screw never guides anything.</p>
+<h3>Control: decides what happens</h3>
+<p>Limit switches, cables, and the electronics that are not on the frame: controller, drivers and power supply. Plus the spindle, which does the cutting.</p>
+<h2>Reading the names on the kit list</h2>
+<p>Part names look like codes, and they are. Each one packs a size into a few characters. Once you can read them the kit list stops being a wall of numbers.</p>
+<div class="tbl"><table><thead><tr><th>Name</th><th>How to read it</th></tr></thead><tbody>
+<tr><td><b>2080</b>, 2060, 2040</td><td>Aluminium bar (extrusion) with a cross-section of 20 × 80 mm, 20 × 60 mm or 20 × 40 mm. The length is given separately.</td></tr>
+<tr><td><b>T-slot</b></td><td>The T-shaped groove along each face of the bar. A small T-nut sits in the groove, and a bolt into that nut clamps a bracket anywhere along the bar. No drilling needed.</td></tr>
+<tr><td><b>HGR15</b></td><td>A linear rail 15 mm wide. The blocks that ride on it are HGH15.</td></tr>
+<tr><td><b>SFU1605</b></td><td>A ball screw 16 mm in diameter that moves its nut 5 mm for each turn.</td></tr>
+<tr><td><b>NEMA 23</b></td><td>A motor with a 57 mm square face (2.3 inches). The name gives the size of the face, not the power.</td></tr>
+<tr><td><b>M5 × 10</b></td><td>A metric bolt 5 mm in diameter and 10 mm long. Most bolts on this machine are M5, with M4 on the rails and M3 on the switches.</td></tr>
+</tbody></table></div>
+<h2>What is in the kit</h2>
+<div class="tbl"><table>
+<thead><tr><th>Part</th><th>Size</th><th>Qty</th><th>Where it goes</th></tr></thead>
+<tbody>
+<tr><td>2080 extrusion</td><td class="num">1400 mm</td><td class="num">2</td><td>Y base beams, on edge</td></tr>
+<tr><td>2080 extrusion</td><td class="num">1500 mm</td><td class="num">1</td><td>Gantry web (upright)</td></tr>
+<tr><td>2060 extrusion</td><td class="num">1500 mm</td><td class="num">4</td><td>Two form the gantry flanges; two more are used in the frame</td></tr>
+<tr><td>2040 extrusion</td><td class="num">1400 mm</td><td class="num">4</td><td>Cross members under the spoilboard</td></tr>
+<tr><td>HGR15 rail</td><td class="num">1400 mm</td><td class="num">4</td><td>Two on Y, two on X</td></tr>
+<tr><td>HGR15 rail</td><td class="num">300 mm</td><td class="num">2</td><td>Z axis</td></tr>
+<tr><td>Rail blocks</td><td>HGH15</td><td class="num">12</td><td>Two per rail</td></tr>
+<tr><td>SFU1605 ball screw</td><td class="num">1400 mm</td><td class="num">3</td><td>Two on Y, one on X</td></tr>
+<tr><td>SFU1605 ball screw</td><td class="num">300 mm</td><td class="num">1</td><td>Z axis</td></tr>
+<tr><td>NEMA 23 stepper, 3 A</td><td></td><td class="num">4</td><td>Two on Y, one on X, one on Z</td></tr>
+<tr><td>Coupler D20 × L30</td><td>8 to 10 mm</td><td class="num">4</td><td>Motor to screw</td></tr>
+<tr><td>7001 angular contact bearings</td><td>pairs</td><td class="num">4</td><td>Fixed end of each screw</td></tr>
+<tr><td>6000 ball bearings</td><td></td><td class="num">4</td><td>Floating end of each screw</td></tr>
+<tr><td>FM12 lock nuts</td><td>M12 × 1</td><td class="num">4</td><td>Clamp each screw into its fixed bearings</td></tr>
+<tr><td>Limit switches</td><td></td><td class="num">3</td><td>One per axis</td></tr>
+<tr><td>Cable chain</td><td>3 m total</td><td class="num">3</td><td>Y, X and Z cable runs</td></tr>
+</tbody></table></div>
+<div class="note"><b>Not in the kit, and yours to choose</b><p>Controller, four stepper drivers, power supply, spindle or router, spoilboard sheet, wiring enclosure and E-stop. The lessons on <a href="../../lessons/controllers/">the controller, drivers and power supply</a>, <a href="../../lessons/wiring/">wiring</a> and <a href="../../lessons/spindles/">the spindle</a> walk through the options and rough prices in rupees.</p></div>
+<div class="take"><h3>Remember</h3><ul>
+<li>Structure holds still, motion parts move the tool, control decides.</li>
+<li>Rails guide. Screws push. They are different jobs.</li>
+<li>The electronics and spindle are your choice.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. Which part decides the direction an axis is allowed to move in?</p><ul><li>The ball screw</li><li>The linear rail</li><li>The stepper motor</li></ul><p class="why">Answer: The linear rail. The rail constrains motion to one straight line. The screw only sets how far along that line.</p></div><div class="q"><p>2. How many rail blocks does the machine use, and how are they shared out?</p><ul><li>12: two on each of the six rails</li><li>6: one per rail</li><li>8: four on Y and four on Z</li></ul><p class="why">Answer: 12: two on each of the six rails. Four long rails and two short ones, each with two blocks. Two blocks per rail stop the carriage from tilting.</p></div><div class="q"><p>3. Which of these do you still have to choose and buy separately?</p><ul><li>Ball screws</li><li>Linear rails</li><li>Controller, drivers, power supply and spindle</li></ul><p class="why">Answer: Controller, drivers, power supply and spindle. The kit covers the mechanics. The electronics and the spindle are left open.</p></div></section><div class="lnav"><a href="../../lessons/axes/">Back: The three axes: X, Y and Z</a><a class="next" href="../../lessons/frame/">Next: The frame and why stiffness matters</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

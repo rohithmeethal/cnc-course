@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--page:head-->
+<title>From drawing to toolpath: CAD and CAM | CNC router course (HTMCNC MK2)</title>
+<meta name="description" content="Before the machine moves, two pieces of software do their work. CAD describes the part. CAM decides how to cut it.">
+<link rel="canonical" href="https://cnc.rohu.in/lessons/workflow/">
+<link rel="alternate" type="text/markdown" href="https://cnc.rohu.in/lessons/workflow.md" title="This lesson as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CNC router course for the HTMCNC MK2">
+<meta property="og:title" content="From drawing to toolpath: CAD and CAM">
+<meta property="og:description" content="Before the machine moves, two pieces of software do their work. CAD describes the part. CAM decides how to cut it.">
+<meta property="og:url" content="https://cnc.rohu.in/lessons/workflow/">
+<meta property="og:image" content="https://cnc.rohu.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://cnc.rohu.in/lessons/workflow/#lesson","name":"From drawing to toolpath: CAD and CAM","description":"Before the machine moves, two pieces of software do their work. CAD describes the part. CAM decides how to cut it.","url":"https://cnc.rohu.in/lessons/workflow/","learningResourceType":"Lesson","position":15,"timeRequired":"PT12M","educationalLevel":"Intermediate","inLanguage":"en","isAccessibleForFree":true,"image":"https://cnc.rohu.in/og.png","author":{"@type":"Person","name":"Rohith","url":"https://github.com/rohithmeethal"},"isPartOf":{"@type":"Course","@id":"https://cnc.rohu.in/#course","name":"CNC router course for the HTMCNC MK2","url":"https://cnc.rohu.in/"},"encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"https://cnc.rohu.in/lessons/workflow.md"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CNC router course for the HTMCNC MK2","item":"https://cnc.rohu.in/"},{"@type":"ListItem","position":2,"name":"From drawing to toolpath: CAD and CAM","item":"https://cnc.rohu.in/lessons/workflow/"}]}]}</script>
+<!--/page:head-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../course.css">
+</head>
+<body>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Show or hide the lesson list" title="Show or hide the lesson list" aria-controls="side" aria-expanded="true"><span></span><span></span><span></span></button>
+  <a class="brand" href="../../"><b>CNC router course</b><span>HTMCNC 3DP MK2, 1220 × 1220 mm</span></a>
+  <div class="prog" title="Lessons completed"><div class="prog-bar"><i id="progFill"></i></div><span id="progTxt"></span></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Lessons"><!--page:nav--><h2>Start here</h2><a href="../../"><span class="n">1</span><span>How this course works</span><span class="ck"></span></a><a href="../../lessons/what-is-cnc/"><span class="n">2</span><span>What a CNC router is</span><span class="ck"></span></a><a href="../../lessons/axes/"><span class="n">3</span><span>The three axes: X, Y and Z</span><span class="ck"></span></a><a href="../../lessons/tour/"><span class="n">4</span><span>A tour of your machine</span><span class="ck"></span></a><h2>Mechanics</h2><a href="../../lessons/frame/"><span class="n">5</span><span>The frame and why stiffness matters</span><span class="ck"></span></a><a href="../../lessons/rails/"><span class="n">6</span><span>Linear rails and blocks</span><span class="ck"></span></a><a href="../../lessons/ballscrews/"><span class="n">7</span><span>Ball screws</span><span class="ck"></span></a><a href="../../lessons/steppers/"><span class="n">8</span><span>Stepper motors</span><span class="ck"></span></a><a href="../../lessons/drive-types/"><span class="n">9</span><span>Ball screw against rack and pinion</span><span class="ck"></span></a><a href="../../lessons/precision/"><span class="n">10</span><span>Precision, accuracy and backlash</span><span class="ck"></span></a><a href="../../lessons/squaring/"><span class="n">11</span><span>Dual Y motors, squaring and racking</span><span class="ck"></span></a><h2>Electronics and software</h2><a href="../../lessons/controllers/"><span class="n">12</span><span>Controller, drivers and power supply</span><span class="ck"></span></a><a href="../../lessons/wiring/"><span class="n">13</span><span>Wiring it up</span><span class="ck"></span></a><a href="../../lessons/homing/"><span class="n">14</span><span>Limit switches, homing and zero</span><span class="ck"></span></a><a href="../../lessons/workflow/" class="on" aria-current="page"><span class="n">15</span><span>From drawing to toolpath: CAD and CAM</span><span class="ck"></span></a><a href="../../lessons/gcode/"><span class="n">16</span><span>G-code, line by line</span><span class="ck"></span></a><h2>Cutting</h2><a href="../../lessons/bits/"><span class="n">17</span><span>Bits and what each is for</span><span class="ck"></span></a><a href="../../lessons/feeds/"><span class="n">18</span><span>Feeds and speeds</span><span class="ck"></span></a><a href="../../lessons/materials/"><span class="n">19</span><span>Materials and starting settings</span><span class="ck"></span></a><a href="../../lessons/spindles/"><span class="n">20</span><span>Trim router or VFD spindle</span><span class="ck"></span></a><a href="../../lessons/spoilboard/"><span class="n">21</span><span>Spoilboard and holding the work</span><span class="ck"></span></a><h2>Build and run</h2><a href="../../lessons/toolkit/"><span class="n">22</span><span>Tools, bolts and printed parts</span><span class="ck"></span></a><a href="../../lessons/assembly/"><span class="n">23</span><span>Assembly and squaring</span><span class="ck"></span></a><a href="../../lessons/setup/"><span class="n">24</span><span>First power-up and calibration</span><span class="ck"></span></a><a href="../../lessons/first-job/"><span class="n">25</span><span>Your first job, start to finish</span><span class="ck"></span></a><a href="../../lessons/daily-use/"><span class="n">26</span><span>Running the machine day to day</span><span class="ck"></span></a><a href="../../lessons/safety/"><span class="n">27</span><span>Safety</span><span class="ck"></span></a><a href="../../lessons/troubleshooting/"><span class="n">28</span><span>Fault finding</span><span class="ck"></span></a><a href="../../lessons/maintenance/"><span class="n">29</span><span>Maintenance and care</span><span class="ck"></span></a><h2>Advanced</h2><a href="../../lessons/tool-changing/"><span class="n">30</span><span>Tool changing, from touch plate to ATC</span><span class="ck"></span></a><a href="../../lessons/going-further/"><span class="n">31</span><span>Upgrades and going further</span><span class="ck"></span></a><a href="../../lessons/glossary/"><span class="n">32</span><span>Glossary and quick reference</span><span class="ck"></span></a><!--/page:nav--></nav>
+  <main id="main" tabindex="-1"><!--page:main--><article class="lesson"><div class="eyebrow"><span>Electronics and software · Lesson 15 of 32</span><span class="chip core">Core</span><span>12 min</span></div><h1>From drawing to toolpath: CAD and CAM</h1><p class="lede">Before the machine moves, two pieces of software do their work. CAD describes the part. CAM decides how to cut it.</p>
+<h2>The three steps on the computer</h2>
+<ol>
+<li><b>CAD</b> (design). You draw the shape. For flat parts this is a 2D drawing of outlines. For carvings it is a 3D model.</li>
+<li><b>CAM</b> (toolpaths). You choose a bit and a cutting strategy for each feature. The software calculates the path the centre of the bit must follow, and shows a preview.</li>
+<li><b>Post-processing.</b> CAM writes the toolpath out as G-code in the dialect of your controller. Choose the post-processor that matches: "GRBL", "LinuxCNC" or "Mach3".</li>
+</ol>
+<p>Then a fourth program, the <b>sender</b>, runs on the computer at the machine. It connects to the controller, lets you jog and set zero, and feeds the G-code file through line by line.</p>
+<h2>Software to start with</h2>
+<div class="tbl"><table>
+<thead><tr><th>Program</th><th>Does</th><th>Cost</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Carbide Create</td><td>2D CAD and CAM together</td><td>Free</td><td>A first sign or cut-out within an hour</td></tr>
+<tr><td>Estlcam</td><td>CAM for 2D drawings and 3D models</td><td>Low-cost licence</td><td>Simple, quick, popular with DIY builders</td></tr>
+<tr><td>Vectric VCarve, Aspire</td><td>2D and relief CAD and CAM</td><td>Paid, from mid to high</td><td>Sign making and woodwork. The standard in Indian router shops</td></tr>
+<tr><td>Fusion (personal use)</td><td>Full 3D CAD and CAM</td><td>Free for hobby use with limits</td><td>Mechanical parts, 3D work, aluminium</td></tr>
+<tr><td>FreeCAD</td><td>Full 3D CAD and CAM</td><td>Free, open source</td><td>Those who want no licence strings</td></tr>
+<tr><td>Inkscape</td><td>2D vector drawing only</td><td>Free</td><td>Drawing or tracing artwork to bring into CAM</td></tr>
+</tbody></table></div>
+<h3>Senders</h3>
+<p>For GRBL-family controllers: gSender, Universal G-code Sender (UGS), CNCjs, and ioSender for grblHAL. FluidNC has its own browser interface. LinuxCNC and Mach have the sender built into their main screen.</p>
+<h2>Toolpath types</h2>
+<div class="cards">
+<div class="card"><h3>Profile (contour)</h3><p>Follow an outline to cut a part out of the sheet, or to cut a hole. You choose inside, outside or on the line.</p></div>
+<div class="card"><h3>Pocket</h3><p>Clear all the material inside a boundary down to a set depth, leaving a flat-bottomed recess.</p></div>
+<div class="card"><h3>Drill</h3><p>Plunge straight down at points. Deep holes are "pecked": down a bit, up to clear chips, down further.</p></div>
+<div class="card"><h3>V-carve</h3><p>A V-bit follows the middle of letters and shapes, varying its depth to vary the width. Gives sharp inside corners.</p></div>
+<div class="card"><h3>3D rough and finish</h3><p>Roughing removes bulk in layers with a flat bit. Finishing traces the true surface with a ball-nose bit in many close passes.</p></div>
+<div class="card"><h3>Facing (surfacing)</h3><p>Skim a wide flat area to make it level. Used on the spoilboard and on rough slabs.</p></div>
+</div>
+<h2>The bit has width</h2>
+<p>The most common beginner mistake is forgetting that G-code steers the <i>centre</i> of the bit, and the bit removes material half its diameter either side of that. CAM handles it for you, but only if you tell it which side of the line to cut.</p>
+<div data-w="offset"><p class="cap">Interactive: Which side of the line? You drew a 100 × 60 mm rectangle and want to cut it out as a part. It appears when the page has loaded.</p></div>
+<h2>Things you set for every toolpath</h2>
+<ul>
+<li><b>Tool.</b> Type, diameter and number of flutes. Measure the real diameter.</li>
+<li><b>Feed rate and spindle speed.</b> See <a href="../../lessons/feeds/">feeds and speeds</a>.</li>
+<li><b>Depth per pass.</b> A 12 mm deep cut with a 6 mm bit is done in two to four passes, not one.</li>
+<li><b>Stepover.</b> For pockets, how far each pass overlaps the last, usually 40% of the bit diameter.</li>
+<li><b>Safe height.</b> How high Z lifts for rapid moves between cuts. It must clear your clamps.</li>
+<li><b>Tabs.</b> Small bridges left in a profile cut so the part does not come loose and get thrown by the bit on the last pass.</li>
+<li><b>Lead-in and ramp.</b> Entering the cut along a slope or arc instead of plunging straight down is kinder to the bit and leaves no mark.</li>
+</ul>
+<h2>Climb and conventional cutting</h2>
+<figure><svg viewBox="0 0 720 220" role="img" aria-label="Seen from above: the same clockwise bit and feed direction give conventional cutting with the material on one side and climb cutting with it on the other" style="color:var(--ink)">
+<rect x="30" y="134" width="300" height="50" fill="var(--mdf)"/><circle cx="180" cy="100" r="34" fill="var(--steel)" stroke="var(--ink)"/>
+<path d="M 160 82 A 26 26 0 0 1 200 82" fill="none" stroke="var(--panel)" stroke-width="3"/><polygon points="206,90 192,84 202,76" fill="var(--panel)"/>
+<line x1="40" y1="100" x2="110" y2="100" stroke="var(--x)" stroke-width="3"/><polygon points="122,100 108,93 108,107" fill="var(--x)"/><text x="40" y="88" font-size="12">feed</text>
+<line x1="200" y1="146" x2="160" y2="146" stroke="var(--ink)" stroke-width="2"/><polygon points="150,146 162,140 162,152" fill="var(--ink)"/><text x="210" y="150" font-size="12">edge in the cut</text>
+<text x="180" y="208" text-anchor="middle" font-size="13" font-weight="600">Conventional: edge moves against the feed</text>
+<rect x="390" y="16" width="300" height="50" fill="var(--mdf)"/><circle cx="540" cy="100" r="34" fill="var(--steel)" stroke="var(--ink)"/>
+<path d="M 520 82 A 26 26 0 0 1 560 82" fill="none" stroke="var(--panel)" stroke-width="3"/><polygon points="566,90 552,84 562,76" fill="var(--panel)"/>
+<line x1="400" y1="100" x2="470" y2="100" stroke="var(--x)" stroke-width="3"/><polygon points="482,100 468,93 468,107" fill="var(--x)"/><text x="400" y="88" font-size="12">feed</text>
+<line x1="520" y1="54" x2="560" y2="54" stroke="var(--ink)" stroke-width="2"/><polygon points="570,54 558,48 558,60" fill="var(--ink)"/><text x="400" y="58" font-size="12">edge in the cut</text>
+<text x="540" y="208" text-anchor="middle" font-size="13" font-weight="600">Climb: edge moves with the feed</text>
+</svg><figcaption>Seen from above. The bit spins clockwise and travels to the right in both pictures. Only the side the material is on differs. With the material on the near side, the edge in the cut moves against the feed. With the material on the far side, it moves with the feed.</figcaption></figure>
+<p>Climb cutting usually leaves a cleaner edge in wood, but it pulls the tool into the work, which a machine with any slack will answer with a jerk. Conventional cutting pushes steadily against the drive. A good habit on a light machine: rough conventional, leave 0.3 mm, then take one light climb pass to finish.</p>
+<div class="take"><h3>Remember</h3><ul>
+<li>CAD draws, CAM plans, the post-processor writes G-code, the sender delivers it.</li>
+<li>G-code steers the bit's centre. Tell CAM which side of the line to cut.</li>
+<li>Several shallow passes, tabs on cut-outs, safe height above the clamps.</li>
+<li>Pick the post-processor that matches your controller.</li>
+</ul></div><section class="quiz"><h2>Check yourself</h2><div class="q"><p>1. What does CAM software produce?</p><ul><li>The drawing of the part</li><li>Toolpaths, written out as G-code</li><li>Step pulses for the motors</li></ul><p class="why">Answer: Toolpaths, written out as G-code. CAM turns geometry plus your tool and cutting choices into a toolpath, and its post-processor writes that as G-code.</p></div><div class="q"><p>2. You want a 100 mm square part and cut "on the line" with a 6 mm bit. The part measures:</p><ul><li>100 mm</li><li>94 mm</li><li>106 mm</li></ul><p class="why">Answer: 94 mm. The bit removes 3 mm inside the line on every side, so the part loses 6 mm overall.</p></div><div class="q"><p>3. What are tabs for?</p><ul><li>Holding the cut-out part in the sheet until the job ends</li><li>Labelling the part</li><li>Cooling the bit</li></ul><p class="why">Answer: Holding the cut-out part in the sheet until the job ends. Without tabs the part comes free on the last pass, shifts into the bit and is damaged or thrown.</p></div></section><div class="lnav"><a href="../../lessons/homing/">Back: Limit switches, homing and zero</a><a class="next" href="../../lessons/gcode/">Next: G-code, line by line</a></div></article><!--/page:main--></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/gloss.js"></script>
+<script src="../../js/kit3d.js"></script>
+<script src="../../js/model3d.js"></script>
+<script src="../../js/w-mech.js"></script>
+<script src="../../js/w-elec.js"></script>
+<script src="../../js/w-soft.js"></script>
+<script src="../../js/w-adv.js"></script>
+<script src="../../js/w-3d.js"></script>
+<script src="../../js/w-ref.js"></script>
+<script src="../../js/l-basics.js"></script>
+<script src="../../js/l-mech.js"></script>
+<script src="../../js/l-elec.js"></script>
+<script src="../../js/l-cut.js"></script>
+<script src="../../js/l-build.js"></script>
+<script src="../../js/l-adv.js"></script>
+<script>CNC.start();</script>
+</body>
+</html>

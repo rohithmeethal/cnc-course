@@ -101,12 +101,42 @@ try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done) CNC.sta
 function save() { try { localStorage.setItem(KEY, JSON.stringify(CNC.state)); } catch (e) {} }
 function markDone(id, v) { if (v === false) delete CNC.state.done[id]; else CNC.state.done[id] = 1; save(); paintSide(); }
 
+/* ---------- lesson addresses ----------
+   Every lesson has its own page: the first lesson is the site root, the rest are lessons/<id>/.
+   Those pages are written by tools/build-pages.js so that search engines and AI agents can read them
+   without running JavaScript. In the browser the course still switches lessons without a reload.
+   Old links of the form #<id> keep working. */
+CNC.site = { name: 'CNC router course for the HTMCNC MK2', tag: 'Free and interactive', short: 'CNC router course (HTMCNC MK2)' };
+(function () {
+  var m = location.pathname.match(/^(.*\/)lessons\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  CNC.root = m ? m[1] : location.pathname.replace(/[^\/]*$/, '');
+})();
+function hasLesson(id) { return CNC.lessons.some(function (l) { return l.id === id; }); }
+function url(id) { return id === CNC.lessons[0].id ? CNC.root : CNC.root + 'lessons/' + id + '/'; }
+function pageTitle(i) { return i === 0 ? CNC.site.name + ' | ' + CNC.site.tag : CNC.lessons[i].title + ' | ' + CNC.site.short; }
+/* Which lesson a link points at, or '' when it is not a lesson link. */
+function linkId(a) {
+  var h = a.getAttribute('href') || '';
+  if (h.charAt(0) === '#') return hasLesson(h.slice(1)) ? h.slice(1) : '';
+  if (a.origin !== location.origin || a.hash) return '';
+  if (a.pathname === CNC.root || a.pathname === CNC.root + 'index.html') return CNC.lessons[0].id;
+  var m = a.pathname.match(/\/lessons\/([a-z0-9-]+)\/(?:index\.html)?$/);
+  return m && a.pathname.indexOf(CNC.root + 'lessons/') === 0 && hasLesson(m[1]) ? m[1] : '';
+}
+function setMeta(i) {
+  var l = CNC.lessons[i], t = document.createElement('div'); t.innerHTML = l.lede;
+  document.title = pageTitle(i);
+  var c = $('link[rel="canonical"]'), d = $('meta[name="description"]');
+  if (c) c.href = location.origin + url(l.id);
+  if (d && i > 0) d.content = t.textContent;
+}
+
 /* ---------- sidebar ---------- */
 function paintSide() {
   var side = $('#side'), cur = CNC.cur, html = '', n = 0;
   CNC.lessons.forEach(function (l, i) {
     CNC.parts.forEach(function (p) { if (p.from === i) html += '<h2>' + p.name + '</h2>'; });
-    html += '<a href="#' + l.id + '" class="' + (l.id === cur ? 'on ' : '') + (CNC.state.done[l.id] ? 'done' : '') + '"' + (l.id === cur ? ' aria-current="page"' : '') + '><span class="n">' + (i + 1) + '</span><span>' + l.title + '</span><span class="ck"></span></a>';
+    html += '<a href="' + url(l.id) + '" class="' + (l.id === cur ? 'on ' : '') + (CNC.state.done[l.id] ? 'done' : '') + '"' + (l.id === cur ? ' aria-current="page"' : '') + '><span class="n">' + (i + 1) + '</span><span>' + l.title + '</span><span class="ck"></span></a>';
     if (CNC.state.done[l.id]) n++;
   });
   var top = side.scrollTop; side.innerHTML = html; side.scrollTop = top;
@@ -145,6 +175,8 @@ function show(id) {
   var lv = { basic: 'Basics', core: 'Core', adv: 'Advanced' }[l.level];
   var art = el('<article class="lesson"><div class="eyebrow"><span>' + part + ' · Lesson ' + (i + 1) + ' of ' + CNC.lessons.length + '</span><span class="chip ' + l.level + '">' + lv + '</span><span>' + l.mins + ' min</span></div><h1>' + l.title + '</h1><p class="lede">' + l.lede + '</p>' + l.html + '</article>');
   main.innerHTML = ''; main.appendChild(art);
+  $$('a[href^="#"]', art).forEach(function (a) { var to = linkId(a); if (to) a.setAttribute('href', url(to)); });
+  setMeta(i);
   if (CNC.glossify && l.id !== 'glossary') { try { CNC.glossify(art); } catch (e) { console.error('glossary', e); } }
   $$('[data-w]', art).forEach(function (h) {
     var fn = CNC.widgets[h.dataset.w];
@@ -153,13 +185,13 @@ function show(id) {
   });
   var qz = quiz(l); if (qz) art.appendChild(qz);
   var nav = el('<div class="lnav"></div>'), prev = CNC.lessons[i - 1], next = CNC.lessons[i + 1];
-  nav.appendChild(prev ? el('<a href="#' + prev.id + '">Back: ' + prev.title + '</a>') : el('<span></span>'));
+  nav.appendChild(prev ? el('<a href="' + url(prev.id) + '">Back: ' + prev.title + '</a>') : el('<span></span>'));
   if (!l.quiz) {
     var mb = el('<button type="button" class="btn ghost"></button>');
     var setTxt = function () { mb.textContent = CNC.state.done[l.id] ? 'Completed. Undo' : 'Mark as read'; };
     mb.addEventListener('click', function () { markDone(l.id, !CNC.state.done[l.id]); setTxt(); }); setTxt(); nav.appendChild(mb);
   }
-  if (next) nav.appendChild(el('<a class="next" href="#' + next.id + '">Next: ' + next.title + '</a>'));
+  if (next) nav.appendChild(el('<a class="next" href="' + url(next.id) + '">Next: ' + next.title + '</a>'));
   art.appendChild(nav);
   main.scrollTop = 0; paintSide();
   $('#side').classList.remove('open'); navAria();
@@ -169,8 +201,28 @@ function show(id) {
 function narrow() { return window.matchMedia && matchMedia('(max-width: 860px)').matches; }
 function navAria() { $('#menuBtn').setAttribute('aria-expanded', narrow() ? $('#side').classList.contains('open') : !document.body.classList.contains('nav-hidden')); }
 CNC.start = function () {
-  function route() { show((location.hash || '').replace('#', '') || 'welcome'); }
+  var first = CNC.lessons[0].id;
+  function setUrl(id, replace) { try { history[replace ? 'replaceState' : 'pushState'](null, '', url(id)); } catch (e) {} }
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    if (h && hasLesson(h)) { setUrl(h, true); show(h); return; }   /* old #lesson links */
+    show(pathNow());
+  }
+  function pathNow() { var m = location.pathname.match(/\/lessons\/([a-z0-9-]+)\/(?:index\.html)?$/); return m && hasLesson(m[1]) ? m[1] : first; }
+  /* Relative links in the page shell would go stale once the address changes, so pin them to the site root. */
+  var brand = $('.brand'), icon = $('link[rel="icon"]');
+  if (brand) brand.setAttribute('href', url(first));
+  if (icon) icon.setAttribute('href', CNC.root + 'favicon.svg');
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', function () { if (!location.hash) show(pathNow()); });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+    var id = linkId(a); if (!id) return;
+    e.preventDefault();
+    if (id !== CNC.cur || location.hash) setUrl(id);
+    show(id);
+  });
   if (CNC.state.navHidden) document.body.classList.add('nav-hidden');
   $('#menuBtn').addEventListener('click', function (e) {
     e.stopPropagation();
