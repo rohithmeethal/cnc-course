@@ -98,7 +98,7 @@ CNC.MAINT = {
     ['Run each cable chain through its full travel and watch the cables', 'A cable that rubs or kinks will break inside its insulation and give faults that come and go.'],
     ['Press each limit switch by hand and watch the sender', 'A switch that has stopped working shows itself here and not as a crash.'],
     ['Press the E-stop and check that everything stops', 'You need to know it works before the day you need it.']]],
-  month: ['Monthly', ['block', 'coupler', 'bearing', 'plate', 'zaxis', 'motor'], [
+  month: ['Monthly', ['block', 'nut', 'coupler', 'bearing', 'plate', 'zaxis', 'mount'], [
     ['Grease the 12 rail blocks and the 4 ball nuts', 'One or two small pumps each, then run the axis end to end and wipe off what comes out.'],
     ['Check every coupler clamp screw', 'Draw a pen line across shaft and coupler. If the line breaks later, it slipped.'],
     ['Push and pull each screw endways by hand', 'Any click or movement means the lock nut at the fixed end has loosened.'],

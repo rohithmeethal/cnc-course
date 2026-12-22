@@ -84,23 +84,3 @@ W('wiring', function (host) {
   $$('g[data-k]', wrap).forEach(function (g) { if (!g.dataset.k) return; g.addEventListener('click', function () { pick(g.dataset.k); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.k); } }); });
   pick('mot');
 });
-
-W('dip', function (host) {
-  var body = frame(host, 'Driver DIP switches', 'Set motor current and microstepping. Example table from a common DM542');
-  var sw = [false, false, false, false, false, false, true, true]; // true = ON. Default: 4.20 A peak (3.0 A RMS), half current when idle, 1600 pulses per turn
-  var dip = el('<div class="dip" style="margin:22px 0 0"></div>'), read = el('<div class="read"></div>');
-  var CUR = [[1.00, 0.71], [1.46, 1.04], [1.91, 1.36], [2.37, 1.69], [2.84, 2.03], [3.31, 2.36], [3.76, 2.69], [4.20, 3.00]];
-  var MS = [0, 400, 800, 1600, 3200, 6400, 12800, 25600, 1000, 2000, 4000, 5000, 8000, 10000, 20000, 25000];
-  sw.forEach(function (v, i) { var b = el('<button type="button" aria-pressed="' + v + '" aria-label="Switch ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>'); b.addEventListener('click', function () { sw[i] = !sw[i]; b.setAttribute('aria-pressed', sw[i]); calc(); }); dip.appendChild(b); });
-  var row = el('<div class="w-row"><div class="w-panel" style="flex:0 1 300px"><p class="cap" style="margin:0">Up = ON. Switches 1 to 3 set current, 4 sets idle current, 5 to 8 set microstepping.</p></div></div>'); row.firstChild.appendChild(dip); row.appendChild(read); read.classList.add('w-panel'); body.appendChild(row);
-  function calc() {
-    var ci = (sw[0] ? 0 : 1) + (sw[1] ? 0 : 2) + (sw[2] ? 0 : 4), mi = (sw[4] ? 0 : 1) + (sw[5] ? 0 : 2) + (sw[6] ? 0 : 4) + (sw[7] ? 0 : 8), c = CUR[ci], ppr = MS[mi];
-    var cv = c[1] > 3.01 ? ['no', 'too high for a 3 A motor'] : c[1] >= 2.3 ? ['ok', 'good for a 3 A motor'] : ['mid', 'safe, but the motor gives less torque than it could'];
-    var h = '<dl class="kv"><dt>Current</dt><dd>' + fx(c[0]) + ' A peak, ' + fx(c[1]) + ' A RMS</dd><dt></dt><dd class="' + cv[0] + '" style="font-family:inherit">' + cv[1] + '</dd><dt>Idle current</dt><dd style="font-family:inherit">' + (sw[3] ? 'full (motor runs hotter)' : 'halved when stopped (cooler, usual choice)') + '</dd>';
-    if (ppr) { var spm = ppr / 5, hz = 3000 / 60 * spm; h += '<dt>Pulses per turn</dt><dd>' + ppr + ' (1/' + ppr / 200 + ' step)</dd><dt>Steps per mm</dt><dd>' + ppr + ' ÷ 5 = ' + spm + '</dd><dt>Smallest move</dt><dd>' + fx(1 / spm, 5) + ' mm</dd><dt>Pulse rate at 3000 mm/min</dt><dd class="' + (hz > 30000 ? 'mid' : 'ok') + '">' + fx(hz / 1000, 1) + ' kHz</dd>'; }
-    else h += '<dt>Pulses per turn</dt><dd style="font-family:inherit">driver default (varies by maker)</dd>';
-    read.innerHTML = h + '</dl><p class="cap">Tables differ between brands and even batches. Always use the table printed on the side of your own driver.</p>';
-  }
-  calc();
-});
-

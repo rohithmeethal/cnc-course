@@ -466,7 +466,8 @@ CNC.Mini = function (host, build, opt) {
   };
   var live = [], labels = [], tv = new T.Vector3();
   function tagsUpdate() {
-    live.forEach(function (t) { t.f.updateWorldMatrix(true, false); tv.copy(t.at).applyMatrix4(t.f.matrixWorld); t.q.dot.position.copy(tv); t.q.home.copy(tv).add(t.off); });
+    live.forEach(function (t) { var q = t.q; q.sp.visible = q.ln.visible = q.dot.visible = t.f.visible; t.f.updateWorldMatrix(true, false); // a hidden part hides its label
+      tv.copy(t.at).applyMatrix4(t.f.matrixWorld); t.q.dot.position.copy(tv); t.q.home.copy(tv).add(t.off); });
   }
   /* Keep every label inside the picture and off its neighbours. Works in screen units (-1 to 1) and eases, so labels glide and never jump. */
   function tagsLayout(first) {
@@ -480,7 +481,7 @@ CNC.Mini = function (host, build, opt) {
     function inside(q) { q.x = clamp(q.x, -1 + q.hw + 0.02, 1 - q.hw - 0.02); q.y = clamp(q.y, -0.98 + q.hh, 0.98 - q.hh); }
     labels.forEach(inside);
     for (n = 0; n < 6; n++) for (i = 0; i < L; i++) for (j = i + 1; j < L; j++) {
-      a = labels[i]; b = labels[j]; if (Math.abs(a.x - b.x) > a.hw + b.hw + 0.01) continue;
+      a = labels[i]; b = labels[j]; if (!a.sp.visible || !b.sp.visible || Math.abs(a.x - b.x) > a.hw + b.hw + 0.01) continue;
       var g = (a.hh + b.hh) * 1.12 - Math.abs(a.y - b.y); if (g <= 0) continue;
       var up = a.p.y >= b.p.y ? 1 : -1; a.y += up * g / 2; b.y -= up * g / 2; inside(a); inside(b);
     }

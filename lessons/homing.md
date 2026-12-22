@@ -48,6 +48,8 @@ Z matters much more, because it sets the depth of every cut. Three ways, from si
 2. **Touch plate.** A metal plate of known thickness sits on the stock, wired to the controller's probe input, with a clip on the bit. The probe command lowers Z slowly until bit and plate make electrical contact, and the controller sets Z to the plate thickness. Accurate to a few hundredths, the same every time, and costs a few hundred rupees.
 3. **Fixed tool setter.** For when you change bits during a job. Covered in [the tool changing lesson](https://cnc.rohu.in/lessons/tool-changing.md).
 
+> On the web page: Interactive: Set Z zero. Lower the bit until it touches, tell the controller, then check with a 4 mm deep pocket.
+
 > **Top of stock or top of spoilboard?**
 >
 > You can set Z zero on the top of the material or on the spoilboard under it. Top is natural for engraving and pockets, where depth from the surface matters. Spoilboard is better for cutting parts out of sheet, because the final pass then ends exactly at the table whatever the real sheet thickness is, and "18 mm" plywood is rarely 18.0 mm. Whichever you choose must match what you told the CAM software.

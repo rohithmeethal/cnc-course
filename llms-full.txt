@@ -1023,7 +1023,7 @@ Each signal has a plus and a minus because it drives a tiny light inside the dri
 
 Each driver has a row of small switches. They set the motor current and the microstepping. The table for decoding them is printed on the driver's case.
 
-> On the web page: Interactive: Driver DIP switches. Set motor current and microstepping. Example table from a common DM542.
+> On the web page: Interactive: Driver switches and what they do. Set the motor current and the microstepping, then send pulses. The table is from a common DM542.
 
 For your 3 A motors, pick the setting whose RMS value is at or just under 3 A. The table on the driver shows two columns, peak and RMS. RMS is the steady, heating value of the current and is the one to match to the motor's rating. On a DM542 that is the 4.2 A peak, 3.0 A RMS row. If the motors are too hot to keep a hand on after an hour, go one setting lower. For microstepping, 1600 pulses per turn (1/8) is a good balance.
 
@@ -1133,6 +1133,8 @@ Z matters much more, because it sets the depth of every cut. Three ways, from si
 2. **Touch plate.** A metal plate of known thickness sits on the stock, wired to the controller's probe input, with a clip on the bit. The probe command lowers Z slowly until bit and plate make electrical contact, and the controller sets Z to the plate thickness. Accurate to a few hundredths, the same every time, and costs a few hundred rupees.
 3. **Fixed tool setter.** For when you change bits during a job. Covered in [the tool changing lesson](https://cnc.rohu.in/lessons/tool-changing.md).
 
+> On the web page: Interactive: Set Z zero. Lower the bit until it touches, tell the controller, then check with a 4 mm deep pocket.
+
 > **Top of stock or top of spoilboard?**
 >
 > You can set Z zero on the top of the material or on the spoilboard under it. Top is natural for engraving and pockets, where depth from the surface matters. Spoilboard is better for cutting parts out of sheet, because the final pass then ends exactly at the table whatever the real sheet thickness is, and "18 mm" plywood is rarely 18.0 mm. Whichever you choose must match what you told the CAM software.
@@ -1230,7 +1232,7 @@ Skim a wide flat area to make it level. Used on the spoilboard and on rough slab
 
 The most common beginner mistake is forgetting that G-code steers the *centre* of the bit, and the bit removes material half its diameter either side of that. CAM handles it for you, but only if you tell it which side of the line to cut.
 
-> On the web page: Interactive: Which side of the line? You drew a 100 × 60 mm rectangle and want to cut it out as a part.
+> On the web page: Interactive: Which side of the line? You drew a 100 × 60 mm rectangle. The bit has cut right through the board.
 
 ### Things you set for every toolpath
 

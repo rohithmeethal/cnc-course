@@ -57,7 +57,7 @@ Skim a wide flat area to make it level. Used on the spoilboard and on rough slab
 
 The most common beginner mistake is forgetting that G-code steers the *centre* of the bit, and the bit removes material half its diameter either side of that. CAM handles it for you, but only if you tell it which side of the line to cut.
 
-> On the web page: Interactive: Which side of the line? You drew a 100 × 60 mm rectangle and want to cut it out as a part.
+> On the web page: Interactive: Which side of the line? You drew a 100 × 60 mm rectangle. The bit has cut right through the board.
 
 ## Things you set for every toolpath
 

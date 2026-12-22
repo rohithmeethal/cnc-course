@@ -1,4 +1,4 @@
-/* Cut-away benches: the two ends of a ball screw, a collet, a trim router beside a spindle, and the 3D view of the G-code simulator.
+/* Hands-on benches: ball screw ends, collet, trim router beside a spindle, side of the line, driver switches, Z zero, and the 3D view of the G-code simulator.
    Built on CNC.Mini (model3d.js) and the shared kit (kit3d.js). */
 
 /* A turned part, drawn from its half cross-section [[along, radius], ...] and swept round an axis ('x' or 'z').
@@ -48,7 +48,6 @@ W('ends3d', function (host) {
     // screw: thread from -78 to 42, 12 mm journal to the left, 10 mm journal to the right
     scr = part([34, 0], function () {
       A.put(K.screw(120, { ends: [0.01, 0.01] }), [-18, 0, 0]); turned(A, 'x', [[-140, 0], [-140, 5], [-118, 5], [-118, 6], [-78, 6], [-78, 0]], C.steel); turned(A, 'x', [[42, 0], [42, 5], [70, 5], [70, 0]], C.steel);
-      
     });
     // fixed end, from the thread outward: collar, block, bearing, bearing, lid, lock nut, coupler
     part([22, 0], function () { both([[-83, 6.1], [-78, 6.1], [-78, 9], [-83, 9]], C.brass); });
@@ -146,6 +145,144 @@ W('motor65', function (host) {
   }, { yaw: -0.3, pitch: 0.2, spin: false, pad: 0.84, aspect: '16 / 13', tick: function (dt) {
     if (on) bits[k].rotation.y -= dt * s.r / 1500;
     ['router', 'spin'].forEach(function (n) { G[n].position.z = lerp(G[n].position.z, (n === k ? 40 : -40) * S, RM ? 1 : Math.min(1, dt * 6)); });
+  } });
+  show();
+});
+
+/* ---------- which side of the line ---------- */
+W('offset', function (host) {
+  var U = stage3d(host, 'Which side of the line?', 'You drew a 100 × 60 mm rectangle. The bit has cut right through the board'), pan = U.pan, S = 0.001, want = 'part', side = 'out', lift = 0, trip = 0, api = null, made = [], cut, bitG;
+  var BL = 160, BW = 120, TH = 12, W0 = 50, H0 = 30; // board length, width and thickness; half the size of the drawn rectangle
+  seg(pan, [['part', 'I want the piece'], ['hole', 'I want the hole']], want, function (v) { want = v; show(); }, 'What you want to keep');
+  var sides = seg(pan, [['out', 'Outside'], ['on', 'On the line'], ['in', 'Inside']], side, function (v) { side = v; make(); show(); }, 'Side of the line the bit runs on');
+  var s = sliders(pan, [{ k: 'd', label: 'Bit diameter', min: 2, max: 12, step: 0.5, val: 6, unit: 'mm', dp: 1 }, { k: 'l', label: 'Lift the piece out', min: 0, max: 100, val: 0, unit: '%' }], function (v, k) { if (k === 'd') make(); show(); });
+  var read = el('<div class="read" aria-live="polite"></div>'); pan.appendChild(read);
+  function off() { return (side === 'out' ? 1 : side === 'in' ? -1 : 0) * s.d / 2; }
+  function show() {
+    var o = off(), g = want === 'part' ? 2 * o - s.d : 2 * o + s.d, ok = Math.abs(g) < 0.01, h = (want === 'part' ? 'Piece' : 'Hole') + ' you get<span class="big ' + (ok ? 'ok' : 'no') + '">' + fx(100 + g, 1) + ' × ' + fx(60 + g, 1) + ' mm</span>';
+    if (want === 'part') h += ok ? 'Correct. The bit runs half its diameter outside the line, so its edge just touches the line.' : 'Too small by ' + fx(-g, 1) + ' mm. The bit has width, and here it eats into the piece.';
+    else h += ok ? 'Correct. The bit runs half its diameter inside the line. A round bit cannot cut a sharp inside corner, so each corner keeps a radius of ' + fx(s.d / 2, 1) + ' mm.' : 'Too big by ' + fx(g, 1) + ' mm. For a hole the bit has to stay inside the line.';
+    read.innerHTML = h + '<p class="cap">Dark line: your drawing. Teal line: the path of the bit centre.</p>';
+  }
+  function rect(T, a, b, r, P) { // a rectangle of half size a × b with corner radius r, in mm
+    var p = new (P || T.Shape)(); r = Math.max(0, Math.min(r, a, b)); p.moveTo((-a + r) * S, -b * S); p.lineTo((a - r) * S, -b * S); if (r) p.absarc((a - r) * S, (-b + r) * S, r * S, -Math.PI / 2, 0, false);
+    p.lineTo(a * S, (b - r) * S); if (r) p.absarc((a - r) * S, (b - r) * S, r * S, 0, Math.PI / 2, false); p.lineTo((-a + r) * S, b * S); if (r) p.absarc((-a + r) * S, (b - r) * S, r * S, Math.PI / 2, Math.PI, false);
+    p.lineTo(-a * S, (-b + r) * S); if (r) p.absarc((-a + r) * S, (-b + r) * S, r * S, Math.PI, Math.PI * 1.5, false); return p;
+  }
+  function make() { // the board, the loose piece and the two lines, for the present side and bit
+    if (!api) return; var A = api, T = A.T, C = A.COL, r = s.d / 2, o = off(), a = W0 + o, b = H0 + o, pr = Math.max(0, o);
+    made.forEach(function (m) { m.parent.remove(m); m.traverse(function (q) { if (q.geometry) q.geometry.dispose(); if (q.material) q.material.dispose(); }); }); made = [];
+    function sheet(sh, z, t, col, par) { A.into(par || null); var m = A.mesh(new T.ExtrudeGeometry(sh, { depth: t * S, bevelEnabled: false, curveSegments: 10 }), col); m.rotation.x = -Math.PI / 2; m.position.y = z * S; A.into(null); made.push(m); return m; }
+    function ring(x, y, rad, w, z, col, par) { var sh = rect(T, x + w, y + w, rad ? rad + w : 0); sh.holes.push(rect(T, x - w, y - w, rad ? rad - w : 0, T.Path)); A.into(par || null); var m = A.plain(new T.ShapeGeometry(sh, 10), col, { side: T.DoubleSide }); m.rotation.x = -Math.PI / 2; m.position.y = z * S; A.into(null); made.push(m); }
+    var board = rect(T, BL / 2, BW / 2, 0); board.holes.push(rect(T, a + r, b + r, pr + r, T.Path)); sheet(board, -TH, TH, C.mdf);
+    sheet(rect(T, a - r, b - r, 0), -TH, TH, C.mdf, cut);
+    ring(W0, H0, 0, 0.45, 0.35, 0x1b2530); ring(W0, H0, 0, 0.45, 0.35, 0x1b2530, cut); ring(a, b, pr, 0.45, 0.6, 0x0f8a7e);
+    bitG.scale.set(r / 3, 1, r / 3);
+  }
+  function along(d) { // a point on the path of the bit centre, d mm from its start
+    var o = off(), a = W0 + o, b = H0 + o, r = Math.max(0, o), L = [2 * (a - r), 2 * (b - r)], q = Math.PI / 2 * r, per = 2 * (L[0] + L[1]) + 4 * q, i, l, t; d = d % per;
+    var c = [[-a + r, -b, 1, 0], [a, -b + r, 0, 1], [a - r, b, -1, 0], [-a, b - r, 0, -1]], m = [[a - r, -b + r], [a - r, b - r], [-a + r, b - r], [-a + r, -b + r]];
+    for (i = 0; i < 4; i++) { l = L[i % 2]; if (d <= l) return [c[i][0] + c[i][2] * d, c[i][1] + c[i][3] * d]; d -= l; if (d <= q && q) { t = -Math.PI / 2 + i * Math.PI / 2 + d / r; return [m[i][0] + r * Math.cos(t), m[i][1] + r * Math.sin(t)]; } d -= q; }
+    return [-a + r, -b];
+  }
+  mini3d(U.st, function (A) {
+    var C = A.COL; api = A; A.box(0, 0, -TH - 9.2, BL + 50, BW + 46, 18, C.mdf2);
+    [[-1, -1], [1, 1]].forEach(function (q) { A.cyl('z', q[0] * (BL / 2 - 7), q[1] * (BW / 2 - 7), 1, 4, 2, C.bolt); });
+    cut = A.group(); bitG = A.group(); A.into(bitG); A.put(A.K.bit(46, 3), [0, 0, 0]); A.into(null); var top = A.group(bitG); A.into(top); A.cyl('z', 0, 0, 44, 5, 8, C.steel); A.into(null);
+    make(); cut.position.y = 26 * S; // framed with the piece half lifted
+    A.tag('Loose piece', [20, -12, 0], [40, -20, 44], cut); A.tag('Board', [72, -40, 0], [98, -60, 16]); A.tag('Bit', [0, 0, 34], [-22, 0, 58], bitG);
+  }, { yaw: -0.42, pitch: 0.78, spin: false, pad: 0.9, aspect: '15 / 11', tick: function (dt) {
+    lift = lerp(lift, s.l / 100, RM ? 1 : Math.min(1, dt * 6)); cut.position.y = lift * 45 * S;
+    if (!RM && lift < 0.02) trip += dt * 45; var p = along(trip); bitG.position.set(p[0] * S, (-TH + lift * 75) * S, -p[1] * S); if (!RM) bitG.rotation.y -= dt * 12;
+  } });
+  show();
+});
+
+/* ---------- the switches on a stepper driver ---------- */
+W('dip', function (host) {
+  var U = stage3d(host, 'Driver switches and what they do', 'Set the motor current and the microstepping, then send pulses. The table is from a common DM542'), pan = U.pan, S = 0.001;
+  var sw = [false, false, false, false, false, false, true, true]; // true = ON. Start: 4.20 A peak (3.0 A RMS), half current when idle, 1600 pulses per turn
+  var CUR = [[1.00, 0.71], [1.46, 1.04], [1.91, 1.36], [2.37, 1.69], [2.84, 2.03], [3.31, 2.36], [3.76, 2.69], [4.20, 3.00]], MS = [0, 400, 800, 1600, 3200, 6400, 12800, 25600, 1000, 2000, 4000, 5000, 8000, 10000, 20000, 25000];
+  var knobs = [], hand, led, want = 0, at = 0, sent = 0, flash = 0;
+  var dip = el('<div class="dip"></div>'), box = el('<div class="dip-box"><p class="cap" style="margin:0 0 24px">Up = ON. 1 to 3: current. 4: idle current. 5 to 8: microstepping.</p></div>'), read = el('<div class="read" aria-live="polite"></div>');
+  sw.forEach(function (v, i) { var b = el('<button type="button" aria-pressed="' + v + '" aria-label="Switch ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>'); b.addEventListener('click', function () { sw[i] = !sw[i]; b.setAttribute('aria-pressed', sw[i]); sent = 0; want = at = 0; show(); }); dip.appendChild(b); });
+  box.appendChild(dip); pan.appendChild(box);
+  function ppr() { return MS[(sw[4] ? 0 : 1) + (sw[5] ? 0 : 2) + (sw[6] ? 0 : 4) + (sw[7] ? 0 : 8)]; }
+  button(pan, 'Send 200 pulses', function () { if (!ppr()) return; sent += 200; want += 200 / ppr(); flash = 1; show(); }, true);
+  pan.appendChild(read);
+  function show() {
+    var c = CUR[(sw[0] ? 0 : 1) + (sw[1] ? 0 : 2) + (sw[2] ? 0 : 4)], n = ppr(), cv = c[1] > 3.01 ? ['no', 'too high for a 3 A motor'] : c[1] >= 2.3 ? ['ok', 'good for a 3 A motor'] : ['mid', 'safe, but the motor gives less torque than it could'];
+    var h = '<dl class="kv"><dt>Current, RMS</dt><dd>' + fx(c[1], 2) + ' A</dd><dt>Current, peak</dt><dd>' + fx(c[0], 2) + ' A</dd><dt>When stopped</dt><dd>' + (sw[3] ? 'full' : 'half') + '</dd>';
+    if (n) { var spm = n / 5, hz = 3000 / 60 * spm; h += '<dt>Pulses per turn</dt><dd>' + n + '</dd><dt>Microstep</dt><dd>1/' + n / 200 + '</dd><dt>Steps per mm</dt><dd>' + spm + '</dd><dt>Rate at 3000 mm/min</dt><dd class="' + (hz > 30000 ? 'mid' : 'ok') + '">' + fx(hz / 1000, 1) + ' kHz</dd>' + (sent ? '<dt>After ' + sent + ' pulses</dt><dd>' + fx(sent / spm, 2) + ' mm</dd><dt>Shaft turned</dt><dd>' + fx(sent / n * 360, 1) + '°</dd>' : ''); }
+    else h += '<dt>Pulses per turn</dt><dd>not set</dd>';
+    read.innerHTML = h + '</dl><p style="margin:8px 0 0"><span class="' + cv[0] + '">The current is ' + cv[1] + '.</span> ' + (sw[3] ? 'It stays full when the motor stands still, so the motor runs hotter.' : 'It drops to half when the motor stands still, which keeps it cooler. That is the usual choice.') + (n ? ' One turn moves the axis 5 mm.' : ' With 5 to 8 all ON the driver uses its own default, which varies by maker.') + '</p><p class="cap">Tables differ between brands and even batches. Always use the table printed on the side of your own driver.</p>';
+  }
+  mini3d(U.st, function (A) {
+    var C = A.COL, K = A.K, T = A.T, i, F = -37.5, TERM = 0x2f8f5b;
+    // driver, 118 x 75 x 34 mm, lying on its finned back: terminals and switches along the front edge
+    A.box(0, 0, 5, 118, 75, 3, C.alu2); for (i = 0; i < 9; i++) A.box(0, -34 + i * 8.5, 1.6, 118, 2, 3.8, C.alu2); A.box(0, 1, 20.5, 108, 73, 28, C.part);
+    A.box(0, 6, 34.7, 84, 44, 0.5, 0xe8edf2); for (i = 0; i < 7; i++) A.box(0, -10 + i * 5.4, 35.05, 74, i ? 0.7 : 1.6, 0.25, 0x56616d);
+    [-37, 37].forEach(function (x) { A.box(x, F - 3, 15, 31, 9, 13, TERM); for (i = 0; i < 6; i++) { A.cyl('z', x - 12.5 + i * 5, F - 3.5, 21.7, 1.7, 0.8, C.steel); A.box(x - 12.5 + i * 5, F - 7.6, 13, 3, 0.6, 4, 0x14191e); } });
+    function block(x, y, z, k, par) { // the 8-way switch, at k times its real size. The levers of the big copy move
+      A.into(par || null); A.box(x, y, z, 21.5 * k, 4 * k, 9.5 * k, 0xc8372d);
+      for (var j = 0; j < 8; j++) { var u = x + (j - 3.5) * 2.54 * k; A.box(u, y - 2.02 * k, z, 1.5 * k, 0.3 * k, 6 * k, 0x5e1712); var n = A.box(u, y - 2.5 * k, z, 1.3 * k, 1.1 * k, 2.2 * k, 0xf4f6f8); knobs.push({ m: n, i: j, z: z, k: k }); }
+      A.into(null);
+    }
+    block(0, F + 1, 15, 1); block(0, F - 46, 24, 3.4);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { var g = new T.BufferGeometry().setFromPoints([new T.Vector3(q[0] * 10.7 * S, (15 + q[1] * 4.7) * S, 38.6 * S), new T.Vector3(q[0] * 36.5 * S, (24 + q[1] * 16) * S, 77 * S)]), m = new T.LineBasicMaterial({ color: 0xc8372d, transparent: true, opacity: 0.6 }); A.keep(g); A.keep(m); A.root.add(new T.Line(g, m)); });
+    led = A.sphere(22, F + 0.4, 28, 1.8, 0x2fbf5f);
+    // motor standing on its back, with a pointer on the shaft
+    A.put(K.motor(), [128, 6, 78], '+z', '-x'); A.cyl('z', 128, 6, 83, 25, 1, 0xe8edf2); for (i = 0; i < 40; i++) { var a = i * Math.PI / 20, m = A.box(0, 0, 0, i % 5 ? 2.4 : 5, 0.5, 0.4, 0x56616d); m.position.set((128 + (i % 5 ? 23 : 21.8) * Math.cos(a)) * S, 83.8 * S, (-6 - (i % 5 ? 23 : 21.8) * Math.sin(a)) * S); m.rotation.y = a; }
+    hand = A.group(); hand.position.set(128 * S, 0, -6 * S); A.into(hand); A.cyl('z', 0, 0, 88, 6, 7, C.steel); A.box(0, 9, 87, 3, 22, 2.4, 0xd9363e); A.into(null);
+    var g = K.group(); ['cable'].forEach(function () { K.cable(g, [[45, -46, 14], [52, -62, 6], [96, -56, 5], [150, -46, 5], [178, -10, 8], [168, 4, 12], [160, 6, 12]], 2.6); K.cable(g, [[-37, -46, 14], [-42, -66, 6], [-74, -72, 4], [-104, -66, 4]], 2); K.cable(g, [[28, -46, 14], [26, -60, 5], [-10, -52, 4], [-60, -54, 4], [-104, -46, 4]], 2.2, 0xa8322a); }); A.adopt(K.done(g));
+    A.tag('Signals from the controller', [-37, -44, 20], [-80, -60, 62]); A.tag('Power in and motor out', [40, -44, 20], [66, -60, 62]); A.tag('Table on the lid', [-20, 14, 35], [-40, 30, 84]); A.tag('The same switches, enlarged', [0, -86, 10], [-10, -96, -22]); A.tag('Pointer on the motor shaft', [128, 20, 88], [118, 30, 122]);
+  }, { yaw: -0.16, pitch: 0.56, spin: false, pad: 0.72, aspect: '16 / 11', tick: function (dt) {
+    knobs.forEach(function (q) { q.m.position.y = lerp(q.m.position.y, (q.z + (sw[q.i] ? 1.7 : -1.7) * q.k) * S, RM ? 1 : Math.min(1, dt * 14)); });
+    var d = want - at, v = dt * 0.5; at = RM || Math.abs(d) < v ? want : at + Math.sign(d) * v; hand.rotation.y = -at * 2 * Math.PI; flash = Math.max(0, flash - dt * 2); led.scale.setScalar(1 + flash * 0.6);
+  } });
+  show();
+});
+
+/* ---------- setting Z zero ---------- */
+W('zero3d', function (host) {
+  var U = stage3d(host, 'Set Z zero', 'Lower the bit until it touches, tell the controller, then check with a 4 mm deep pocket'), pan = U.pan, S = 0.001, PL = 15, how = 'plate', known = true, z0 = null, job = 0, auto = false, tip = 34, G, plate, paper, plane, pocket, last = '', spin = 0;
+  seg(pan, [['plate', 'Touch plate'], ['paper', 'Sheet of paper']], how, function (v) { how = v; s._set('h', 34); reset(); }, 'Touch with');
+  var s = sliders(pan, [{ k: 'h', label: 'Bit above the wood', min: 0, max: 40, step: 0.1, val: 34, unit: 'mm', dp: 1 }], function () { auto = false; if (job) reset(); s._set('h', Math.max(s.h, floor())); show(); });
+  var lab = el('<label style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" checked> <span>The controller knows the plate is 15 mm thick</span></label>'); pan.appendChild(lab); lab.firstChild.addEventListener('change', function (e) { known = e.target.checked; reset(); });
+  var bs = el('<div class="btns"></div>'); pan.appendChild(bs);
+  button(bs, 'Lower until it touches', function () { reset(); auto = true; }, true); button(bs, 'Set Z zero here', function () { auto = false; if (job) return; z0 = s.h - (how === 'paper' ? 0.1 : known ? PL : 0); show(); }, true);
+  var go = button(bs, 'Cut the 4 mm pocket', function () { if (z0 !== null && !job) job = 0.001; });
+  var read = el('<div class="read" aria-live="polite"></div>'); pan.appendChild(read);
+  function floor() { return how === 'paper' ? 0.1 : PL; }
+  function touch() { return s.h <= floor() + 0.05; }
+  function reset() { z0 = null; job = 0; auto = false; show(); }
+  function show() {
+    var h; lab.style.display = how === 'plate' ? 'flex' : 'none'; go.disabled = z0 === null;
+    if (job >= 1) { var d = 4 - z0, ok = Math.abs(d - 4) < 0.15; h = '<span class="big ' + (ok ? 'ok' : 'no') + '">' + (d > 0.05 ? fx(d, 1) + ' mm deep' : 'No cut at all') + '</span><p style="margin:6px 0 0">' + (ok ? 'You asked for 4 mm and got it. Z zero sits on top of the wood.' : how === 'plate' && !known && Math.abs(z0 - PL) < 0.1 ? 'The controller thinks the top of the plate is the top of the wood, so everything runs 15 mm too high. Enter the plate thickness once in the sender and it subtracts it every time.' : 'Zero was set before the bit touched anything, so the whole job runs ' + fx(z0, 1) + ' mm too high.') + '</p>'; }
+    else if (z0 !== null) h = '<span class="big">Z zero is set</span><p style="margin:6px 0 0">The teal sheet shows where the controller now believes the top of the wood is' + (Math.abs(z0) < 0.05 ? ': exactly on the wood.' : ': ' + fx(z0, 1) + ' mm above it.') + ' Now cut the pocket.</p>';
+    else if (touch()) h = how === 'paper' ? '<span class="big ok">The paper drags</span><p style="margin:6px 0 0">The bit just pinches the sheet, so it is about 0.1 mm above the wood. Set zero here.</p>' : '<span class="big ok">Contact</span><p style="margin:6px 0 0">The clip on the bit and the plate are the two ends of a wire. Touching closes the circuit, and the controller stops at that instant.</p>';
+    else h = '<span class="big">Not touching yet</span><p style="margin:6px 0 0">' + (how === 'paper' ? 'Slide the paper to and fro while you lower the bit in small steps. Keep the spindle off.' : 'Lay the plate flat on the wood and put the clip on the bit. Keep the spindle off.') + '</p>';
+    if (h !== last) { read.innerHTML = h; last = h; }
+  }
+  mini3d(U.st, function (A) {
+    var C = A.COL, K = A.K, T = A.T;
+    A.box(0, 0, -27.2, 210, 150, 18, C.mdf2); A.box(0, 0, -9, 150, 104, 18, 0xd9b98a);
+    pocket = A.group(); A.into(pocket); A.cyl('z', 0, 0, 0.1, 14, 0.2, 0x8a6636); A.cyl('z', 0, 0, 0.15, 12.6, 0.24, 0xa87f48); A.into(null);
+    paper = A.group(); A.into(paper); A.box(18, -14, 0.25, 74, 52, 0.4, 0xf7f8fa); A.into(null);
+    plate = A.group(); A.into(plate); A.box(0, 0, PL / 2, 46, 40, PL, C.alu); A.box(0, 0, PL + 0.1, 36, 30, 0.2, C.alu2); var g = K.group(); K.cable(g, [[23, 6, 7], [40, 4, 6], [62, -20, 2.5], [84, -44, 2], [96, -60, -14]], 1.4, 0xa8322a); A.adopt(K.done(g)); A.into(null);
+    plane = A.plain(new T.PlaneGeometry(132 * S, 92 * S), 0x0f8a7e, { transparent: true, opacity: 0.42, side: T.DoubleSide, depthWrite: false }); plane.rotation.x = -Math.PI / 2;
+    G = A.group(); G.position.y = 34 * S; A.into(G); A.box(0, 50, 118, 127, 20, 120, C.part); A.put(K.clamp(60), [0, 0, 120]); A.put(K.router({ bit: false }), [0, 0, 0]); A.into(null);
+    var b = A.group(G); A.into(b); A.put(K.bit(48, 3), [0, 0, 0]); A.into(null); G.userData.bit = b;
+    var clip = A.group(G); A.into(clip); A.box(9, -1, 31, 17, 4, 3, 0xa8322a); A.box(9, 3, 31, 17, 2, 3, 0xa8322a); g = K.group(); K.cable(g, [[17, 1, 31], [34, -8, 22], [56, -26, 6], [80, -52, -26]], 1.4, 0x15191d); A.adopt(K.done(g)); A.into(null); G.userData.clip = clip;
+    A.tag('Clip on the bit', [12, -3, 31], [52, -30, 46], clip); A.tag('Touch plate', [-20, -20, 8], [-62, -50, 26], plate); A.tag('Wood', [60, -52, -9], [92, -66, 4]); A.tag('Bit', [-2, -2, 22], [-40, -14, 40], G);
+  }, { yaw: -0.5, pitch: 0.24, spin: false, pad: 0.82, aspect: '16 / 13', tick: function (dt) {
+    if (auto) { s._set('h', Math.max(floor(), s.h - dt * (s.h < floor() + 4 ? 3 : 14))); show(); if (touch()) auto = false; }
+    var x = 0, y = 0, to = s.h;
+    if (job > 0 && job < 1) { job = Math.min(1, job + (RM ? 1 : dt / 4.5)); if (job >= 1) show(); }
+    if (job > 0) { var a = clamp((job - 0.35) / 0.5, 0, 1); to = job < 0.35 ? lerp(34, z0 - 4, clamp((job - 0.12) / 0.2, 0, 1)) : job < 0.9 ? z0 - 4 : 34; if (job > 0.35 && job < 0.9) { x = 11 * Math.cos(a * 12.57) * Math.min(1, a * 4); y = 11 * Math.sin(a * 12.57) * Math.min(1, a * 4); } if (!RM && job < 0.95) spin -= dt * 20; }
+    tip = RM ? to : lerp(tip, to, Math.min(1, dt * 12)); G.position.set(x * S, tip * S, -y * S); G.userData.bit.rotation.y = spin; G.userData.clip.visible = how === 'plate' && !job;
+    plate.visible = how === 'plate' && !job; paper.visible = how === 'paper' && !job; paper.position.x = how === 'paper' && !RM && !touch() ? Math.sin(performance.now() / 300) * 5 * S : 0;
+    plane.visible = z0 !== null; plane.position.y = ((z0 || 0) + 0.6) * S; pocket.visible = job > 0.4 && z0 !== null && z0 < 4;
   } });
   show();
 });

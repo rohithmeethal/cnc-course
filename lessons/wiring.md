@@ -62,7 +62,7 @@ Each signal has a plus and a minus because it drives a tiny light inside the dri
 
 Each driver has a row of small switches. They set the motor current and the microstepping. The table for decoding them is printed on the driver's case.
 
-> On the web page: Interactive: Driver DIP switches. Set motor current and microstepping. Example table from a common DM542.
+> On the web page: Interactive: Driver switches and what they do. Set the motor current and the microstepping, then send pulses. The table is from a common DM542.
 
 For your 3 A motors, pick the setting whose RMS value is at or just under 3 A. The table on the driver shows two columns, peak and RMS. RMS is the steady, heating value of the current and is the one to match to the motor's rating. On a DM542 that is the 4.2 A peak, 3.0 A RMS row. If the motors are too hot to keep a hand on after an hour, go one setting lower. For microstepping, 1600 pulses per turn (1/8) is a good balance.
 

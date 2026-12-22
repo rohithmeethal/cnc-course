@@ -1,28 +1,5 @@
 /* Widgets for the software and cutting lessons. */
 
-W('offset', function (host) {
-  var body = frame(host, 'Which side of the line?', 'You drew a 100 × 60 mm rectangle and want to cut it out as a part');
-  var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
-  var c = canvas(row.firstChild, 560, 350), ctx = c.ctx, pan = row.lastChild, side = 'out', read = el('<div class="read"></div>');
-  seg(pan, [['out', 'Outside'], ['on', 'On the line'], ['in', 'Inside']], 'out', function (v) { side = v; lp.kick(); }, 'Toolpath side');
-  var s = sliders(pan, [{ k: 'd', label: 'Bit diameter', min: 2, max: 12, step: 0.5, val: 6, unit: 'mm', dp: 1 }], function () { lp.kick(); }); pan.appendChild(read);
-  var lp = loop(function (t) {
-    var C = cols(), k = 3.6, x0 = 100, y0 = 70, w = 100 * k, h = 60 * k, o = (side === 'out' ? 1 : side === 'in' ? -1 : 0) * s.d / 2 * k, r = Math.max(0, o);
-    ctx.clearRect(0, 0, c.w, c.h); ctx.fillStyle = C.mdf; ctx.globalAlpha = 0.45; ctx.fillRect(20, 20, 520, 310); ctx.globalAlpha = 1;
-    // kerf
-    ctx.strokeStyle = C.panel2; ctx.lineWidth = s.d * k; ctx.lineJoin = side === 'out' ? 'round' : 'miter'; rrect(ctx, x0 - o, y0 - o, w + 2 * o, h + 2 * o, r); ctx.stroke(); ctx.lineJoin = 'round';
-    ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5; rrect(ctx, x0 - o, y0 - o, w + 2 * o, h + 2 * o, r); ctx.stroke();
-    ctx.setLineDash([6, 4]); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, w, h); ctx.setLineDash([]);
-    // moving bit along path (approximate along rectangle perimeter)
-    var W2 = w + 2 * o, H2 = h + 2 * o, per = 2 * (W2 + H2), d = (t * 90) % per, bx, by;
-    if (d < W2) { bx = x0 - o + d; by = y0 - o; } else if (d < W2 + H2) { bx = x0 - o + W2; by = y0 - o + d - W2; } else if (d < 2 * W2 + H2) { bx = x0 - o + W2 - (d - W2 - H2); by = y0 - o + H2; } else { bx = x0 - o; by = y0 - o + H2 - (d - 2 * W2 - H2); }
-    ctx.fillStyle = C.x; ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(bx, by, s.d * k / 2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; ctx.fillStyle = C.panel; ctx.beginPath(); ctx.arc(bx, by, 2, 0, 7); ctx.fill();
-    label(ctx, 'dashed: your drawing', 30, 318, C.ink, 'left', 12); label(ctx, 'teal: path of the bit centre', 190, 318, C.accent, 'left', 12); label(ctx, 'pale band: material removed', 380, 318, C.ink2, 'left', 12);
-    var pw = side === 'out' ? 100 : side === 'on' ? 100 - s.d : 100 - 2 * s.d, phh = pw - 40, ok = side === 'out';
-    read.innerHTML = 'Part you get<span class="big ' + (ok ? 'ok' : 'no') + '">' + fx(pw, 1) + ' × ' + fx(phh, 1) + ' mm</span>' + (ok ? 'Correct. The bit runs half its diameter outside the line, so its edge just touches the line.' : 'Too small by ' + fx(100 - pw, 1) + ' mm. The bit has width, and here it eats into the part.') + '<p class="cap">For a hole or pocket it is the reverse: cut inside the line. Note the inside corners of any pocket come out rounded, with a radius of half the bit.</p>';
-  });
-});
-
 /* ---------- G-code simulator ---------- */
 W('gcode', function (host) {
   var SAMPLES = {
