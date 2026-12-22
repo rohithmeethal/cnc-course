@@ -25,16 +25,18 @@ L({ id: 'welcome', title: 'How this course works', level: 'basic', mins: 4,
 <h2>The original design and its maker</h2>
 <p>The HTMCNC was designed by Dejan of How To Mechatronics, who published the full build and sells the kit through HT Mechatronics. This course is an independent learning companion to that design, not an official guide. For exact geometry, part counts and the build order of the printed parts, the maker's own pages are the authority. These links open in a new tab.</p>
 <div class="cards">
-<a class="card" href="https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Build page</span></div><h3>Complete build article ↗</h3><p>The maker's written build guide for the HTMCNC, with the parts list, wiring, and the link to the Onshape 3D model.</p></a>
-<a class="card" href="https://www.youtube.com/watch?v=iPNxT2wwccg" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>YouTube</span></div><h3>Build video ↗</h3><p>The assembly video that goes with the build article. Watch it once before you start and again at each stage.</p></a>
+<a class="card" href="https://howtomechatronics.com/cnc/large-4x4-diy-cnc-router-complete-guide-htmcnc-3dp-mk2/" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Build page</span></div><h3>MK2 build guide ↗</h3><p>The maker's own guide to this machine, with the full parts list for each size. Some sections were still being written in December 2026.</p></a>
+<a class="card" href="https://www.youtube.com/watch?v=hEhhxfRWKd8" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>YouTube</span></div><h3>MK2 video ↗</h3><p>The video that goes with the build guide. Watch it once before you start and again at each stage.</p></a>
+<a class="card" href="https://cad.onshape.com/documents/0a200ad4afe7b4dac73ba2a1/w/39c92c04e84bc3af4fbaf6f8/e/bb461ba6f6f22cd3d5868cdc" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Onshape</span></div><h3>MK2 CAD model ↗</h3><p>The full design in 3D, in your browser. Measure any part or hide the ones in front of it. The machine model in this course was drawn from its dimensions.</p></a>
+<a class="card" href="https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Build page</span></div><h3>The smaller first version ↗</h3><p>The complete write-up of the first HTMCNC. The size is different, but the wiring, the controller setup and the way the parts work are the same, and it shows measured stiffness and accuracy.</p></a>
 <a class="card" href="https://www.youtube.com/channel/UCmkP178NasnhR3TWQyyP4Gw" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>YouTube</span></div><h3>How To Mechatronics channel ↗</h3><p>The maker's channel, with the follow-up videos on upgrades and other CNC projects.</p></a>
 <a class="card" href="https://ht-mechatronics.com/" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Maker's shop</span></div><h3>HT Mechatronics ↗</h3><p>The maker's shop website.</p></a>
-<a class="card" href="https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-3d-printed-cnc-router" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Maker's shop</span></div><h3>HTMCNC build kit ↗</h3><p>The kit page, with the list of what the kit contains.</p></a>
+<a class="card" href="https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-mk2-cnc-router" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Maker's shop</span></div><h3>MK2 build kit ↗</h3><p>The kit page, with the list of what the kit contains for each size.</p></a>
 <a class="card" href="https://howtomechatronics.com/cnc/upgrading-my-diy-cnc-machine-from-3d-printed-to-all-aluminum-parts/" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>Upgrade article</span></div><h3>All-aluminium version ↗</h3><p>How the maker replaced the printed parts with aluminium ones. Useful when you plan upgrades.</p></a>
-<a class="card" href="https://cults3d.com/en/3d-model/tool/diy-3d-printed-cnc-machine-htmcnc" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>3D files</span></div><h3>Model and print files ↗</h3><p>The maker's listing for the 3D model and the files for the printed parts.</p></a>
+<a class="card" href="https://cults3d.com/en/3d-model/tool/4x4-diy-cnc-router-htmcnc-3dp-mk2" target="_blank" rel="noopener noreferrer"><div class="eyebrow"><span>3D files</span></div><h3>MK2 print files ↗</h3><p>The maker's listing with the files for the 3D-printed parts.</p></a>
 </div>
 <div class="note"><b>About your machine</b><p>The numbers in this course are the ones from your kit list: 2080, 2060 and 2040 aluminium extrusion, HGR15 linear rails, SFU1605 ball screws and four NEMA 23 motors. The kit does not include a controller, drivers, power supply or spindle. Those lessons explain the choices so you can decide.</p></div>
-<div class="note warn"><b>What the 3D model is</b><p>The model on this page is a simplified teaching model with the real layout and proportions. It leaves out the fine detail of the printed parts. For exact geometry use the designer's Onshape model and build video.</p></div>
+<div class="note warn"><b>What the 3D model is</b><p>The machine in this course follows the maker's MK2 CAD model for the 1220 × 1220 mm size: the beams, rails, screws, motors and printed parts sit where they do in the real design, to within a few millimetres. Small details of the printed parts are simplified, and the cables and the table holes are only typical. When you cut, drill or print something, take the size from the maker's own files.</p></div>
 ` });
 
 L({ id: 'what-is-cnc', title: 'What a CNC router is', level: 'basic', mins: 8,
@@ -115,13 +117,13 @@ L({ id: 'axes', title: 'The three axes: X, Y and Z', level: 'basic', mins: 8,
   ] });
 
 L({ id: 'tour', title: 'A tour of your machine', level: 'basic', mins: 10,
-  lede: 'Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.',
+  lede: 'Eighteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.',
   html: `
 <p>Click the parts. For each one, read what it does and why it is there. You do not need to memorise anything yet. The aim is that no word in the later lessons is new.</p>
 <div data-w="m3d-parts"></div>
 <h2>Three groups of parts</h2>
 <h3>Structure: holds everything still</h3>
-<p>The base beams, cross members, gantry beam and side plates. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.</p>
+<p>The base beams, cross members, gantry beam and the brackets at its ends. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.</p>
 <h3>Motion: moves the tool</h3>
 <p>Rails and blocks decide <i>where</i> an axis is allowed to go: in one straight line. Motors, couplers and ball screws decide <i>how far</i> along that line it goes. Keep those two jobs separate in your head. A rail never pushes anything and a screw never guides anything.</p>
 <h3>Control: decides what happens</h3>
@@ -142,22 +144,29 @@ L({ id: 'tour', title: 'A tour of your machine', level: 'basic', mins: 10,
 <tbody>
 <tr><td>2080 extrusion</td><td class="num">1400 mm</td><td class="num">2</td><td>Y base beams, on edge</td></tr>
 <tr><td>2080 extrusion</td><td class="num">1500 mm</td><td class="num">1</td><td>Gantry web (upright)</td></tr>
-<tr><td>2060 extrusion</td><td class="num">1500 mm</td><td class="num">4</td><td>Two form the gantry flanges; two more are used in the frame</td></tr>
-<tr><td>2040 extrusion</td><td class="num">1400 mm</td><td class="num">4</td><td>Cross members under the spoilboard</td></tr>
+<tr><td>2060 extrusion</td><td class="num">1500 mm</td><td class="num">2</td><td>Gantry flanges (flat, top and bottom)</td></tr>
+<tr><td>2060 extrusion</td><td class="num">200 mm</td><td class="num">2</td><td>Uprights that close the two ends of the gantry</td></tr>
+<tr><td>2040 extrusion</td><td class="num">1400 mm</td><td class="num">4</td><td>Cross members under the table</td></tr>
+<tr><td>2040 extrusion</td><td class="num">100 mm</td><td class="num">2</td><td>Short bars that tie each upright to its Y ball nut plate</td></tr>
+<tr><td>Corner brackets, 20 × 28</td><td></td><td class="num">30</td><td>Inside corners of the base and the gantry beam</td></tr>
+<tr><td>Flat triangular plates</td><td></td><td class="num">40</td><td>Across the faces of the joints</td></tr>
 <tr><td>HGR15 rail</td><td class="num">1400 mm</td><td class="num">4</td><td>Two on Y, two on X</td></tr>
 <tr><td>HGR15 rail</td><td class="num">300 mm</td><td class="num">2</td><td>Z axis</td></tr>
 <tr><td>Rail blocks</td><td>HGH15</td><td class="num">12</td><td>Two per rail</td></tr>
 <tr><td>SFU1605 ball screw</td><td class="num">1400 mm</td><td class="num">3</td><td>Two on Y, one on X</td></tr>
 <tr><td>SFU1605 ball screw</td><td class="num">300 mm</td><td class="num">1</td><td>Z axis</td></tr>
-<tr><td>NEMA 23 stepper, 3 A</td><td></td><td class="num">4</td><td>Two on Y, one on X, one on Z</td></tr>
+<tr><td>NEMA 23 stepper, 3 A</td><td>57HS76</td><td class="num">4</td><td>Two on Y, one on X, one on Z</td></tr>
 <tr><td>Coupler D20 × L30</td><td>8 to 10 mm</td><td class="num">4</td><td>Motor to screw</td></tr>
 <tr><td>7001 angular contact bearings</td><td>pairs</td><td class="num">4</td><td>Fixed end of each screw</td></tr>
 <tr><td>6000 ball bearings</td><td></td><td class="num">4</td><td>Floating end of each screw</td></tr>
 <tr><td>FM12 lock nuts</td><td>M12 × 1</td><td class="num">4</td><td>Clamp each screw into its fixed bearings</td></tr>
-<tr><td>Limit switches</td><td></td><td class="num">3</td><td>One per axis</td></tr>
-<tr><td>Cable chain</td><td>3 m total</td><td class="num">3</td><td>Y, X and Z cable runs</td></tr>
+<tr><td>Limit switches</td><td>lever type</td><td class="num">3</td><td>One per axis</td></tr>
+<tr><td>Cable chain, 15 × 30 mm inside</td><td class="num">1 m</td><td class="num">3</td><td>Clipped together into two runs: beside the left Y beam, and along the top of the gantry</td></tr>
+<tr><td>Shielded cable</td><td class="num">20 m each</td><td class="num">2</td><td>4-core 18 AWG for the motors, 2-core 22 AWG for the switches</td></tr>
+<tr><td>Bolts and T-nuts</td><td>M3 to M6</td><td class="num">bags</td><td>Including 120 M4 and 250 M5 T-nuts</td></tr>
 </tbody></table></div>
-<div class="note"><b>Not in the kit, and yours to choose</b><p>Controller, four stepper drivers, power supply, spindle or router, spoilboard sheet, wiring enclosure and E-stop. The lessons on <a href="#controllers">the controller, drivers and power supply</a>, <a href="#wiring">wiring</a> and <a href="#spindles">the spindle</a> walk through the options and rough prices in rupees.</p></div>
+<p class="cap">Counts are for the 1220 × 1220 mm size, from the maker's kit page and parts list in December 2026. The two pages do not agree on everything: the bearings, for example, are in the build guide's parts list and not on the kit page. Check your own order before you start.</p>
+<div class="note"><b>Not in the kit, and yours to choose</b><p>The 3D-printed parts, controller, four stepper drivers, power supply, spindle or router, MDF for the table, wiring enclosure and E-stop. The lessons on <a href="#controllers">the controller, drivers and power supply</a>, <a href="#wiring">wiring</a> and <a href="#spindles">the spindle</a> walk through the options and rough prices in rupees.</p></div>
 <div class="take"><h3>Remember</h3><ul>
 <li>Structure holds still, motion parts move the tool, control decides.</li>
 <li>Rails guide. Screws push. They are different jobs.</li>

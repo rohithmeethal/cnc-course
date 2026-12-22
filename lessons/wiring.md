@@ -86,7 +86,7 @@ Motor cables carry current that is switched on and off tens of thousands of time
 
 ## Cable chains
 
-Your machine has three: one along Y, one along the gantry for X, one for Z. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.
+Your machine has two runs, made by clipping the kit's three one-metre lengths together. The Y run lies beside the left beam and carries every cable from the gantry back to the electronics box. The X run rides on top of the gantry and carries the cables of the Z axis and the spindle. The Z axis moves so little that its cable just hangs in a free loop. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.
 
 ## The E-stop
 

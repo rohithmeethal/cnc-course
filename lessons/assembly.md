@@ -4,7 +4,7 @@ Part of [CNC router course for the HTMCNC MK2](https://cnc.rohu.in/llms.txt). Bu
 
 A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.
 
-The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.
+The designer's [build guide, video and CAD model](https://cnc.rohu.in/lessons/welcome.md) show the exact order and place of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.
 
 > **Before this lesson**
 >

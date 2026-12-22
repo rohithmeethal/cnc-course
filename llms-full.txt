@@ -39,13 +39,15 @@ You do not need to know anything about CNC to start. Each lesson explains one pa
 
 The HTMCNC was designed by Dejan of How To Mechatronics, who published the full build and sells the kit through HT Mechatronics. This course is an independent learning companion to that design, not an official guide. For exact geometry, part counts and the build order of the printed parts, the maker's own pages are the authority. These links open in a new tab.
 
-- [Complete build article ↗](https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/): The maker's written build guide for the HTMCNC, with the parts list, wiring, and the link to the Onshape 3D model.
-- [Build video ↗](https://www.youtube.com/watch?v=iPNxT2wwccg): The assembly video that goes with the build article. Watch it once before you start and again at each stage.
+- [MK2 build guide ↗](https://howtomechatronics.com/cnc/large-4x4-diy-cnc-router-complete-guide-htmcnc-3dp-mk2/): The maker's own guide to this machine, with the full parts list for each size. Some sections were still being written in December 2026.
+- [MK2 video ↗](https://www.youtube.com/watch?v=hEhhxfRWKd8): The video that goes with the build guide. Watch it once before you start and again at each stage.
+- [MK2 CAD model ↗](https://cad.onshape.com/documents/0a200ad4afe7b4dac73ba2a1/w/39c92c04e84bc3af4fbaf6f8/e/bb461ba6f6f22cd3d5868cdc): The full design in 3D, in your browser. Measure any part or hide the ones in front of it. The machine model in this course was drawn from its dimensions.
+- [The smaller first version ↗](https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/): The complete write-up of the first HTMCNC. The size is different, but the wiring, the controller setup and the way the parts work are the same, and it shows measured stiffness and accuracy.
 - [How To Mechatronics channel ↗](https://www.youtube.com/channel/UCmkP178NasnhR3TWQyyP4Gw): The maker's channel, with the follow-up videos on upgrades and other CNC projects.
 - [HT Mechatronics ↗](https://ht-mechatronics.com/): The maker's shop website.
-- [HTMCNC build kit ↗](https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-3d-printed-cnc-router): The kit page, with the list of what the kit contains.
+- [MK2 build kit ↗](https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-mk2-cnc-router): The kit page, with the list of what the kit contains for each size.
 - [All-aluminium version ↗](https://howtomechatronics.com/cnc/upgrading-my-diy-cnc-machine-from-3d-printed-to-all-aluminum-parts/): How the maker replaced the printed parts with aluminium ones. Useful when you plan upgrades.
-- [Model and print files ↗](https://cults3d.com/en/3d-model/tool/diy-3d-printed-cnc-machine-htmcnc): The maker's listing for the 3D model and the files for the printed parts.
+- [MK2 print files ↗](https://cults3d.com/en/3d-model/tool/4x4-diy-cnc-router-htmcnc-3dp-mk2): The maker's listing with the files for the 3D-printed parts.
 
 > **About your machine**
 >
@@ -53,7 +55,7 @@ The HTMCNC was designed by Dejan of How To Mechatronics, who published the full 
 
 > **What the 3D model is**
 >
-> The model on this page is a simplified teaching model with the real layout and proportions. It leaves out the fine detail of the printed parts. For exact geometry use the designer's Onshape model and build video.
+> The machine in this course follows the maker's MK2 CAD model for the 1220 × 1220 mm size: the beams, rails, screws, motors and printed parts sit where they do in the real design, to within a few millimetres. Small details of the printed parts are simplified, and the cables and the table holes are only typical. When you cut, drill or print something, take the size from the maker's own files.
 
 ## What a CNC router is
 
@@ -203,7 +205,7 @@ A position is written as three numbers, for example `X610 Y300 Z-5`: 610 mm to t
 
 Start here, lesson 4 of 32. Level: basics. About 10 minutes. Interactive version: https://cnc.rohu.in/lessons/tour/
 
-Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
+Eighteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
 
 Click the parts. For each one, read what it does and why it is there. You do not need to memorise anything yet. The aim is that no word in the later lessons is new.
 
@@ -213,7 +215,7 @@ Click the parts. For each one, read what it does and why it is there. You do not
 
 #### Structure: holds everything still
 
-The base beams, cross members, gantry beam and side plates. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.
+The base beams, cross members, gantry beam and the brackets at its ends. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.
 
 #### Motion: moves the tool
 
@@ -242,24 +244,32 @@ Part names look like codes, and they are. Each one packs a size into a few chara
 | --- | --- | --- | --- |
 | 2080 extrusion | 1400 mm | 2 | Y base beams, on edge |
 | 2080 extrusion | 1500 mm | 1 | Gantry web (upright) |
-| 2060 extrusion | 1500 mm | 4 | Two form the gantry flanges; two more are used in the frame |
-| 2040 extrusion | 1400 mm | 4 | Cross members under the spoilboard |
+| 2060 extrusion | 1500 mm | 2 | Gantry flanges (flat, top and bottom) |
+| 2060 extrusion | 200 mm | 2 | Uprights that close the two ends of the gantry |
+| 2040 extrusion | 1400 mm | 4 | Cross members under the table |
+| 2040 extrusion | 100 mm | 2 | Short bars that tie each upright to its Y ball nut plate |
+| Corner brackets, 20 × 28 |  | 30 | Inside corners of the base and the gantry beam |
+| Flat triangular plates |  | 40 | Across the faces of the joints |
 | HGR15 rail | 1400 mm | 4 | Two on Y, two on X |
 | HGR15 rail | 300 mm | 2 | Z axis |
 | Rail blocks | HGH15 | 12 | Two per rail |
 | SFU1605 ball screw | 1400 mm | 3 | Two on Y, one on X |
 | SFU1605 ball screw | 300 mm | 1 | Z axis |
-| NEMA 23 stepper, 3 A |  | 4 | Two on Y, one on X, one on Z |
+| NEMA 23 stepper, 3 A | 57HS76 | 4 | Two on Y, one on X, one on Z |
 | Coupler D20 × L30 | 8 to 10 mm | 4 | Motor to screw |
 | 7001 angular contact bearings | pairs | 4 | Fixed end of each screw |
 | 6000 ball bearings |  | 4 | Floating end of each screw |
 | FM12 lock nuts | M12 × 1 | 4 | Clamp each screw into its fixed bearings |
-| Limit switches |  | 3 | One per axis |
-| Cable chain | 3 m total | 3 | Y, X and Z cable runs |
+| Limit switches | lever type | 3 | One per axis |
+| Cable chain, 15 × 30 mm inside | 1 m | 3 | Clipped together into two runs: beside the left Y beam, and along the top of the gantry |
+| Shielded cable | 20 m each | 2 | 4-core 18 AWG for the motors, 2-core 22 AWG for the switches |
+| Bolts and T-nuts | M3 to M6 | bags | Including 120 M4 and 250 M5 T-nuts |
+
+*Counts are for the 1220 × 1220 mm size, from the maker's kit page and parts list in December 2026. The two pages do not agree on everything: the bearings, for example, are in the build guide's parts list and not on the kit page. Check your own order before you start.*
 
 > **Not in the kit, and yours to choose**
 >
-> Controller, four stepper drivers, power supply, spindle or router, spoilboard sheet, wiring enclosure and E-stop. The lessons on [the controller, drivers and power supply](https://cnc.rohu.in/lessons/controllers.md), [wiring](https://cnc.rohu.in/lessons/wiring.md) and [the spindle](https://cnc.rohu.in/lessons/spindles.md) walk through the options and rough prices in rupees.
+> The 3D-printed parts, controller, four stepper drivers, power supply, spindle or router, MDF for the table, wiring enclosure and E-stop. The lessons on [the controller, drivers and power supply](https://cnc.rohu.in/lessons/controllers.md), [wiring](https://cnc.rohu.in/lessons/wiring.md) and [the spindle](https://cnc.rohu.in/lessons/spindles.md) walk through the options and rough prices in rupees.
 
 > ### Remember
 >
@@ -302,7 +312,7 @@ The frame has one job: stay exactly the same shape while the cutter pushes on it
 
 ### The cutter pushes back
 
-When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the side plates, the Y beams and back through the table to the workpiece. Engineers call this the **force loop**.
+When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the brackets at its ends, the Y beams and back through the table to the workpiece. Engineers call this the **force loop**.
 
 > On the web page: Interactive: The force loop. The bit pushes the wood, the wood pushes the bit, and the frame has to carry that push all the way round.
 
@@ -328,31 +338,31 @@ Two things to notice. Standing a 2080 on edge makes it 16 times stiffer against 
 
 > On the web page: Interactive: One Y base beam in 3D. A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it.
 
-Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the spoilboard screwed on top turns the base into a wide, shallow box. A box is very hard to rack out of square.
+Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the base board screwed on top of them works like one big flat bracket. A flat sheet is very hard to push out of square. A second sheet, the spoilboard, sits on top of that and takes the cuts.
 
 ### Your gantry
 
 > On the web page: Diagram: Cross-section of the gantry I-beam, to scale.
 
-> On the web page: Interactive: The gantry I-beam in 3D. A short slice of the gantry, seen from the front of the machine.
+> On the web page: Interactive: The gantry I-beam in 3D. A short slice of the gantry with the X carriage on it, seen from the front of the machine.
 
 The gantry is the hardest part of any router to make stiff, because it is a long bridge supported only at its ends, with the cutting force applied on a lever arm hanging off its front. Three things in this design fight that:
 
-- **The I-beam.** Stiff in bending both ways, as you saw.
+- **The I-beam.** Stiff in bending both ways, as you saw. Corner brackets inside the beam, front and back, keep the three bars from sliding against each other.
 - **Two X rails spaced 100 mm apart vertically.** The cutter sits well below the gantry and tries to twist it. A wide rail spacing gives a long lever to resist that twist.
 - **Short overhang.** The further the spindle hangs in front of and below the gantry, the more every small flex is magnified at the tip. Keep the bit stick-out and Z extension as short as the job allows.
 
 > **On your machine: the printed parts**
 >
-> The side plates, motor mounts and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.
+> The gantry brackets, nut plates, motor mounts, bearing blocks and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.
 
 ### Joints matter as much as beams
 
-A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat plates: joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) shows how a T-nut grips and how to tell when one has not turned.
+A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat triangular plates. Joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) shows how a T-nut grips and how to tell when one has not turned.
 
 > On the web page: Interactive: Corner bracket. Holds two extrusions at a right angle.
 
-> On the web page: Interactive: Flat plate. Ties two extrusions together across their faces.
+> On the web page: Interactive: Triangular plate. Ties two extrusions together across their faces.
 
 > ### Remember
 >
@@ -790,7 +800,7 @@ On your machine each side has its own motor and screw. Mechanically that is very
 
 #### By hand, with hard stops
 
-With the drivers switched off, push the gantry toward one end until both side plates touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.
+With the drivers switched off, push the gantry toward one end until both ends touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.
 
 #### Automatically, with a switch on each side
 
@@ -798,7 +808,7 @@ Give each Y motor its own driver output on the controller and its own limit swit
 
 > **On your machine**
 >
-> The kit has three limit switches: one each for X, Y and Z. For automatic squaring you need a fourth so that each Y side has its own, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.
+> The kit has three limit switches: one each for X, Y and Z. The Y one sits at the back of the left beam. For automatic squaring you need a fourth at the back of the right beam, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.
 
 ### Setting the switches so "square" is truly square
 
@@ -1035,7 +1045,7 @@ Motor cables carry current that is switched on and off tens of thousands of time
 
 ### Cable chains
 
-Your machine has three: one along Y, one along the gantry for X, one for Z. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.
+Your machine has two runs, made by clipping the kit's three one-metre lengths together. The Y run lies beside the left beam and carries every cable from the gantry back to the electronics box. The X run rides on top of the gantry and carries the cables of the Z axis and the spindle. The Z axis moves so little that its cable just hangs in a free loop. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.
 
 ### The E-stop
 
@@ -1079,11 +1089,15 @@ When you switch on, the controller has no idea where the axes are. Homing gives 
 
 ### Why homing exists
 
-Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks is declared machine zero. From then on the controller knows the true position of everything.
+Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks becomes the reference for everything else, called machine zero. On your machine the switches are at the left end of the gantry (X), at the back of the left beam (Y) and beside the top of the Z slide (Z). From then on the controller knows the true position of everything.
 
 > On the web page: Interactive: Homing and work zero. Run a homing cycle, then jog and set a work zero.
 
 Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and press "Set work zero here". Watch the two sets of coordinates: machine position is always measured from the switches, work position from the zero you chose.
+
+> **Why are the machine numbers negative?**
+>
+> Y homes at the back and Z homes at the top, so every place you can cut is in front of and below the switches. Counting from there, Y and Z are always zero or less. That is normal and nothing is wrong. Some controllers count X from its far end too, and show about −1217 at the left switch where the bench above shows 3. You rarely need these numbers. Your own work zero is the one you read all day.
 
 ### What homing gives you
 
@@ -1097,7 +1111,7 @@ Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and pr
 |  | Machine zero | Work zero |
 | --- | --- | --- |
 | Set by | The homing cycle and the switch positions | You, for each job |
-| Where | A fixed corner of the machine | Usually the front-left corner and top surface of your material |
+| Where | A fixed corner of the machine: back left, bit raised | Usually the front-left corner and top surface of your material |
 | Changes? | Never | Every time you load new stock |
 | Stored as | Built into the machine | An offset called G54 (and G55 to G59 for more) |
 
@@ -1746,7 +1760,7 @@ The table under your work is a consumable part of the machine, and holding the w
 - **To be flat relative to the machine.** More on this below. It is the important one.
 - **To hold things down.** You can drive screws into it, bolt clamps to it or stick things to it.
 
-MDF is the standard material: cheap, flat, the same all the way through, and easy to machine. On your machine a sheet of about 18 mm MDF is screwed to the four 2040 cross members.
+MDF is the standard material: cheap, flat, the same all the way through, and easy to machine. On your machine there are two sheets of about 18 mm. The lower one, the base board, is screwed to the four 2040 cross members and stays for good. The upper one is the spoilboard proper. When it is worn thin you replace only that. The maker's drawing has a grid of holes 75 mm apart in it for clamps.
 
 ### Surfacing: making the table true
 
@@ -1880,12 +1894,13 @@ A bolt name such as M5 × 10 means 5 mm thread diameter and 10 mm length under t
 
 | Bolt | Where it is used | Screws into |
 | --- | --- | --- |
-| M5, 8 to 12 mm long | Corner brackets and flat joining plates on the extrusions | A T-nut in the slot |
-| M4, about 16 to 20 mm long | Every hole of every HGR15 rail, one about every 60 mm | A T-nut in the slot |
-| M4 | The four holes in the top of each HGH15 rail block | The block itself, which is threaded |
-| M5 | The six holes in the flange of each ball nut | The nut bracket |
+| M5 × 8, round head | Corner brackets and flat triangular plates on the extrusions. The kit has 150 of them | A T-nut in the slot |
+| M4, 14 to 20 mm long | Every hole of every HGR15 rail, one about every 60 mm | A T-nut in the slot |
+| M4, 14 to 30 mm long | The four holes in the top of each HGH15 rail block | The block itself, which is threaded |
+| M5 | The six holes in the flange of each ball nut | The printed nut housing |
 | M5 | The four corners of each NEMA 23 motor | The motor mount |
-| M3 or smaller | Limit switches and cable chain ends | Printed parts |
+| M5, up to 60 mm, and M6 × 60 | Through thick printed parts: bearing blocks, gantry brackets and the router clamp | T-nuts, or a lock nut on the far side |
+| M3 × 20 | Limit switches | Printed parts |
 
 > **The designer's list is the authority**
 >
@@ -1915,7 +1930,7 @@ Try the second setting, "Nut fails to turn". This is the most common hidden faul
 
 ### Printing the plastic parts
 
-The side plates, motor mounts, bearing holders and Z parts are printed. They are structural: they sit in the force loop you met in [the frame lesson](https://cnc.rohu.in/lessons/frame.md). Print them to be stiff, not to be quick.
+The gantry brackets, nut plates, motor mounts, bearing blocks and Z parts are printed. They are structural: they sit in the force loop you met in [the frame lesson](https://cnc.rohu.in/lessons/frame.md). Print them to be stiff, not to be quick.
 
 | Material | Stiffness | Heat | Verdict for this machine |
 | --- | --- | --- | --- |
@@ -1966,7 +1981,7 @@ Build and run, lesson 23 of 32. Level: core. About 14 minutes. Interactive versi
 
 A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.
 
-The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.
+The designer's [build guide, video and CAD model](https://cnc.rohu.in/lessons/welcome.md) show the exact order and place of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.
 
 > **Before this lesson**
 >
@@ -2994,7 +3009,7 @@ If you started with a trim router, a 1.5 kW 65 mm spindle is the largest single 
 
 #### Aluminium in place of printed parts
 
-The designer offers an all-aluminium version of the gantry plates and mounts. You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: gantry side plates, then the Z axis plates, then motor mounts.
+The designer rebuilt the smaller first HTMCNC with aluminium in place of the printed parts, and [wrote it up](https://cnc.rohu.in/lessons/welcome.md). You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: the gantry brackets and nut plates, then the Z axis plates, then the motor mounts.
 
 #### Closed-loop motors
 
@@ -3039,7 +3054,9 @@ Every term used in the course in one place, plus the handful of numbers worth kn
 
 |  |  |
 | --- | --- |
-| Work area | 1220 × 1220 mm, Z about 130 mm |
+| Work area | 1220 × 1220 mm, Z travel about 130 mm |
+| Free height under a raised bit | about 105 mm with a normal bit fitted |
+| Home corner | back left, bit raised |
 | Screw lead | 5 mm per turn (SFU1605) |
 | Motor | 200 steps per turn, 3 A per phase |
 | Travel per full step | 0.025 mm |

@@ -10,7 +10,7 @@ The table under your work is a consumable part of the machine, and holding the w
 - **To be flat relative to the machine.** More on this below. It is the important one.
 - **To hold things down.** You can drive screws into it, bolt clamps to it or stick things to it.
 
-MDF is the standard material: cheap, flat, the same all the way through, and easy to machine. On your machine a sheet of about 18 mm MDF is screwed to the four 2040 cross members.
+MDF is the standard material: cheap, flat, the same all the way through, and easy to machine. On your machine there are two sheets of about 18 mm. The lower one, the base board, is screwed to the four 2040 cross members and stays for good. The upper one is the spoilboard proper. When it is worn thin you replace only that. The maker's drawing has a grid of holes 75 mm apart in it for clamps.
 
 ## Surfacing: making the table true
 

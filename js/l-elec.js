@@ -113,7 +113,7 @@ L({ id: 'wiring', title: 'Wiring it up', level: 'core', mins: 13,
 <li><b>Earth the frame.</b> Anodised extrusions do not conduct reliably to each other through the coating. Run an earth wire to each major part: both Y beams, the gantry and the Z axis.</li>
 </ul>
 <h2>Cable chains</h2>
-<p>Your machine has three: one along Y, one along the gantry for X, one for Z. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.</p>
+<p>Your machine has two runs, made by clipping the kit's three one-metre lengths together. The Y run lies beside the left beam and carries every cable from the gantry back to the electronics box. The X run rides on top of the gantry and carries the cables of the Z axis and the spindle. The Z axis moves so little that its cable just hangs in a free loop. Leave cables slightly loose inside the chain so they can slide rather than stretch, never tie them tight to the links, and leave a service loop at each end. Use flexible stranded cable. Solid-core wire work-hardens and snaps after a few thousand bends.</p>
 <h2>The E-stop</h2>
 <p>Mount a red mushroom button where your hand reaches without thinking. Wire it normally closed, like the limit switches. The simple version tells the controller to halt. The better version also drops a contactor (a heavy relay) that removes power from the drivers and spindle, so it works even if the controller has frozen.</p>
 <div class="take"><h3>Remember</h3><ul>
@@ -132,9 +132,10 @@ L({ id: 'homing', title: 'Limit switches, homing and zero', level: 'core', mins:
   lede: 'When you switch on, the controller has no idea where the axes are. Homing gives it a fixed reference. Setting work zero tells it where your material is.',
   html: `
 <h2>Why homing exists</h2>
-<p>Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks is declared machine zero. From then on the controller knows the true position of everything.</p>
+<p>Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks becomes the reference for everything else, called machine zero. On your machine the switches are at the left end of the gantry (X), at the back of the left beam (Y) and beside the top of the Z slide (Z). From then on the controller knows the true position of everything.</p>
 <div data-w="homing3d"></div>
 <p>Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and press "Set work zero here". Watch the two sets of coordinates: machine position is always measured from the switches, work position from the zero you chose.</p>
+<div class="note why"><b>Why are the machine numbers negative?</b><p>Y homes at the back and Z homes at the top, so every place you can cut is in front of and below the switches. Counting from there, Y and Z are always zero or less. That is normal and nothing is wrong. Some controllers count X from its far end too, and show about −1217 at the left switch where the bench above shows 3. You rarely need these numbers. Your own work zero is the one you read all day.</p></div>
 <h2>What homing gives you</h2>
 <ul>
 <li><b>Soft limits.</b> Knowing where the ends of travel are, the controller can refuse any move that would run past them. This prevents most crashes.</li>
@@ -147,7 +148,7 @@ L({ id: 'homing', title: 'Limit switches, homing and zero', level: 'core', mins:
 <thead><tr><th></th><th>Machine zero</th><th>Work zero</th></tr></thead>
 <tbody>
 <tr><td>Set by</td><td>The homing cycle and the switch positions</td><td>You, for each job</td></tr>
-<tr><td>Where</td><td>A fixed corner of the machine</td><td>Usually the front-left corner and top surface of your material</td></tr>
+<tr><td>Where</td><td>A fixed corner of the machine: back left, bit raised</td><td>Usually the front-left corner and top surface of your material</td></tr>
 <tr><td>Changes?</td><td>Never</td><td>Every time you load new stock</td></tr>
 <tr><td>Stored as</td><td>Built into the machine</td><td>An offset called G54 (and G55 to G59 for more)</td></tr>
 </tbody></table></div>

@@ -38,7 +38,7 @@ If you started with a trim router, a 1.5 kW 65 mm spindle is the largest single 
 
 ### Aluminium in place of printed parts
 
-The designer offers an all-aluminium version of the gantry plates and mounts. You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: gantry side plates, then the Z axis plates, then motor mounts.
+The designer rebuilt the smaller first HTMCNC with aluminium in place of the printed parts, and [wrote it up](https://cnc.rohu.in/lessons/welcome.md). You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: the gantry brackets and nut plates, then the Z axis plates, then the motor mounts.
 
 ### Closed-loop motors
 

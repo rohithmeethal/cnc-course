@@ -45,10 +45,10 @@
 </ul>
 <h2>Squaring the gantry</h2>
 <h3>By hand, with hard stops</h3>
-<p>With the drivers switched off, push the gantry toward one end until both side plates touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.</p>
+<p>With the drivers switched off, push the gantry toward one end until both ends touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.</p>
 <h3>Automatically, with a switch on each side</h3>
 <p>Give each Y motor its own driver output on the controller and its own limit switch. During homing the controller drives both sides toward the switches. When one side's switch clicks, that motor stops while the other keeps going until its own switch clicks. The gantry is pulled square on every homing cycle. Press "Home with a switch on each side" in the bench above to watch it.</p>
-<div class="note"><b>On your machine</b><p>The kit has three limit switches: one each for X, Y and Z. For automatic squaring you need a fourth so that each Y side has its own, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.</p></div>
+<div class="note"><b>On your machine</b><p>The kit has three limit switches: one each for X, Y and Z. The Y one sits at the back of the left beam. For automatic squaring you need a fourth at the back of the right beam, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.</p></div>
 <h2>Setting the switches so "square" is truly square</h2>
 <p>Auto-squaring makes the gantry line up with the two switches. If one switch sits 1 mm further back than the other, the gantry will be squared 1 mm crooked every time, very repeatably. So the switch positions have to be tuned once:</p>
 <ol>

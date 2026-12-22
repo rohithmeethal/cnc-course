@@ -332,17 +332,17 @@ W('m3d-parts', function (host) {
 
 W('m3d-build', function (host) {
   var steps = [
-    ['Base frame', 'Bolt the four 2040 cross members between the two 2080 Y beams on a flat floor or bench. Leave the bolts snug, not tight. Measure both diagonals and tap the frame until they match, then tighten.'],
+    ['Base frame', 'Bolt the four 2040 cross members between the two 2080 Y beams with corner brackets, on a flat floor or bench. Leave the bolts snug, not tight. Measure both diagonals and tap the frame until they match, then tighten.'],
     ['Y rails and blocks', 'Bolt an HGR15 rail to the top slot of each Y beam. Fully tighten one rail first as the master. The second rail gets tightened later, guided by the gantry itself.'],
-    ['Y ball screws', 'Fit the bearing supports and the two 1400 mm screws on the outer faces. The fixed end (angular contact pair, FM12 lock nut) goes at the motor end.'],
-    ['Gantry side plates', 'Mount a printed side plate on each pair of Y blocks and connect it to the Y ball nut. Leave the nut bolts loose for now.'],
-    ['Gantry beam', 'Build the I-beam (2060, 2080, 2060) and bolt it between the side plates. Now slide the gantry end to end: the loose second Y rail settles parallel to the master. Tighten it as you go.'],
-    ['X rails and X screw', 'Two rails on the front edges of the 2060s, with the X ball screw between them. Use the same trick: tighten one rail as master, let the carriage align the other.'],
-    ['X carriage and Z axis', 'Mount the carriage plate on the four X blocks, then the 300 mm Z rails, Z screw and Z slide.'],
-    ['Motors and couplers', 'Fit the four NEMA 23 motors and the 8 to 10 mm couplers. Move each nut close to its fixed bearing before you tighten the nut bolts, so the screw centres itself.'],
-    ['Spoilboard', 'Screw the MDF down to the cross members with countersunk screws well below the surface, so a bit can never reach them.'],
-    ['Spindle and bit', 'Clamp the router or spindle in the Z slide. You will tram it (make it exactly vertical) later.'],
-    ['Switches, chains and wiring', 'Limit switches, three cable chains, then the shielded motor and switch cables back to the electronics box.']
+    ['Y ball screws', 'Fit the bearing blocks and the two 1400 mm screws on the outer faces. The fixed end (angular contact pair, FM12 lock nut) goes at the back, where the motors will be.'],
+    ['Gantry ends', 'Bolt a printed bracket onto each pair of Y blocks and stand a 2060 upright beside it. The plate on the outside reaches down to the Y ball nut. Leave the nut bolts loose for now.'],
+    ['Gantry beam', 'Bolt the 2060, 2080 and 2060 into an I-beam with corner brackets inside, front and back, and set it on the two brackets between the uprights. Now slide the gantry end to end: the loose second Y rail settles parallel to the master. Tighten it as you go.'],
+    ['X rails and X screw', 'Two rails on the front edges of the 2060s, with the X ball screw between them. Its fixed end is on the left. Use the same trick: tighten one rail as master, let the carriage align the other.'],
+    ['X carriage and Z axis', 'Mount the carriage plate on the four X blocks and bolt the X ball nut into the housing behind it. Then fit the 300 mm Z rails, the Z screw, the slide plate and the 65 mm clamp.'],
+    ['Motors and couplers', 'Fit the four printed motor mounts, the NEMA 23 motors and the 8 to 10 mm couplers. Move each nut close to its fixed bearing before you tighten the nut bolts, so the screw centres itself.'],
+    ['Table', 'Screw the base board down to the cross members, then the spoilboard on top of it. Sink the screws well below the surface, so a bit can never reach them.'],
+    ['Router or spindle, and bit', 'Clamp the router or spindle in the Z slide. You will tram it (make it exactly vertical) later.'],
+    ['Switches, chains and wiring', 'Three limit switches, two cable chain runs, then the shielded motor and switch cables back to the electronics box.']
   ];
   var body = frame(host, 'Assembly sequence', 'Step through the build. New parts in each step are highlighted');
   var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);

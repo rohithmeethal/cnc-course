@@ -4,7 +4,7 @@ L({ id: 'frame', title: 'The frame and why stiffness matters', level: 'core', mi
   lede: 'The frame has one job: stay exactly the same shape while the cutter pushes on it. How well it does that sets the limit for everything else.',
   html: `
 <h2>The cutter pushes back</h2>
-<p>When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the side plates, the Y beams and back through the table to the workpiece. Engineers call this the <b>force loop</b>.</p>
+<p>When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the brackets at its ends, the Y beams and back through the table to the workpiece. Engineers call this the <b>force loop</b>.</p>
 <div data-w="forceloop3d"></div>
 <p>Every part in the loop bends a little under that force. If the total bend is 0.3 mm, the bit is 0.3 mm away from where the controller believes it is, and your part is wrong by that much. Worse, the force changes thousands of times a second as each cutting edge bites, so a flexible frame vibrates. That vibration is <b>chatter</b>: a screaming noise, a rippled surface and broken bits.</p>
 <div class="note why"><b>Stiffness and strength are different things</b><p>Strength is about not breaking. Stiffness is about not bending. Your frame is hundreds of times stronger than it needs to be. It will never break. The question is only how many hundredths of a millimetre it bends.</p></div>
@@ -16,19 +16,19 @@ L({ id: 'frame', title: 'The frame and why stiffness matters', level: 'core', mi
 <h2>Your Y base</h2>
 <div data-w="xsec" data-mode="ybase"></div>
 <div data-w="m3d-detail" data-mode="ybeam"></div>
-<p>Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the spoilboard screwed on top turns the base into a wide, shallow box. A box is very hard to rack out of square.</p>
+<p>Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the base board screwed on top of them works like one big flat bracket. A flat sheet is very hard to push out of square. A second sheet, the spoilboard, sits on top of that and takes the cuts.</p>
 <h2>Your gantry</h2>
 <div data-w="xsec" data-mode="gantry"></div>
 <div data-w="m3d-detail" data-mode="gantry"></div>
 <p>The gantry is the hardest part of any router to make stiff, because it is a long bridge supported only at its ends, with the cutting force applied on a lever arm hanging off its front. Three things in this design fight that:</p>
 <ul>
-<li><b>The I-beam.</b> Stiff in bending both ways, as you saw.</li>
+<li><b>The I-beam.</b> Stiff in bending both ways, as you saw. Corner brackets inside the beam, front and back, keep the three bars from sliding against each other.</li>
 <li><b>Two X rails spaced 100 mm apart vertically.</b> The cutter sits well below the gantry and tries to twist it. A wide rail spacing gives a long lever to resist that twist.</li>
 <li><b>Short overhang.</b> The further the spindle hangs in front of and below the gantry, the more every small flex is magnified at the tip. Keep the bit stick-out and Z extension as short as the job allows.</li>
 </ul>
-<div class="note"><b>On your machine: the printed parts</b><p>The side plates, motor mounts and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.</p></div>
+<div class="note"><b>On your machine: the printed parts</b><p>The gantry brackets, nut plates, motor mounts, bearing blocks and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.</p></div>
 <h2>Joints matter as much as beams</h2>
-<p>A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat plates: joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on <a href="#toolkit">tools, bolts and printed parts</a> shows how a T-nut grips and how to tell when one has not turned.</p>
+<p>A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat triangular plates. Joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on <a href="#toolkit">tools, bolts and printed parts</a> shows how a T-nut grips and how to tell when one has not turned.</p>
 <div class="duo"><div data-w="m3d-detail" data-mode="bracket"></div><div data-w="m3d-detail" data-mode="plate"></div></div>
 <div class="take"><h3>Remember</h3><ul>
 <li>Cutting force flows in a loop through every part. Any flex in the loop becomes error at the bit.</li>
@@ -287,10 +287,10 @@ L({ id: 'squaring', title: 'Dual Y motors, squaring and racking', level: 'core',
 </ul>
 <h2>Squaring the gantry</h2>
 <h3>By hand, with hard stops</h3>
-<p>With the drivers switched off, push the gantry toward one end until both side plates touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.</p>
+<p>With the drivers switched off, push the gantry toward one end until both ends touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.</p>
 <h3>Automatically, with a switch on each side</h3>
 <p>Give each Y motor its own driver output on the controller and its own limit switch. During homing the controller drives both sides toward the switches. When one side's switch clicks, that motor stops while the other keeps going until its own switch clicks. The gantry is pulled square on every homing cycle. Press "Home with a switch on each side" in the bench above to watch it.</p>
-<div class="note"><b>On your machine</b><p>The kit has three limit switches: one each for X, Y and Z. For automatic squaring you need a fourth so that each Y side has its own, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.</p></div>
+<div class="note"><b>On your machine</b><p>The kit has three limit switches: one each for X, Y and Z. The Y one sits at the back of the left beam. For automatic squaring you need a fourth at the back of the right beam, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.</p></div>
 <h2>Setting the switches so "square" is truly square</h2>
 <p>Auto-squaring makes the gantry line up with the two switches. If one switch sits 1 mm further back than the other, the gantry will be squared 1 mm crooked every time, very repeatably. So the switch positions have to be tuned once:</p>
 <ol>

@@ -29,13 +29,15 @@ You do not need to know anything about CNC to start. Each lesson explains one pa
 
 The HTMCNC was designed by Dejan of How To Mechatronics, who published the full build and sells the kit through HT Mechatronics. This course is an independent learning companion to that design, not an official guide. For exact geometry, part counts and the build order of the printed parts, the maker's own pages are the authority. These links open in a new tab.
 
-- [Complete build article ↗](https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/): The maker's written build guide for the HTMCNC, with the parts list, wiring, and the link to the Onshape 3D model.
-- [Build video ↗](https://www.youtube.com/watch?v=iPNxT2wwccg): The assembly video that goes with the build article. Watch it once before you start and again at each stage.
+- [MK2 build guide ↗](https://howtomechatronics.com/cnc/large-4x4-diy-cnc-router-complete-guide-htmcnc-3dp-mk2/): The maker's own guide to this machine, with the full parts list for each size. Some sections were still being written in December 2026.
+- [MK2 video ↗](https://www.youtube.com/watch?v=hEhhxfRWKd8): The video that goes with the build guide. Watch it once before you start and again at each stage.
+- [MK2 CAD model ↗](https://cad.onshape.com/documents/0a200ad4afe7b4dac73ba2a1/w/39c92c04e84bc3af4fbaf6f8/e/bb461ba6f6f22cd3d5868cdc): The full design in 3D, in your browser. Measure any part or hide the ones in front of it. The machine model in this course was drawn from its dimensions.
+- [The smaller first version ↗](https://howtomechatronics.com/cnc/diy-3d-printed-cnc-machine-can-cut-metal-complete-build-htmcnc/): The complete write-up of the first HTMCNC. The size is different, but the wiring, the controller setup and the way the parts work are the same, and it shows measured stiffness and accuracy.
 - [How To Mechatronics channel ↗](https://www.youtube.com/channel/UCmkP178NasnhR3TWQyyP4Gw): The maker's channel, with the follow-up videos on upgrades and other CNC projects.
 - [HT Mechatronics ↗](https://ht-mechatronics.com/): The maker's shop website.
-- [HTMCNC build kit ↗](https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-3d-printed-cnc-router): The kit page, with the list of what the kit contains.
+- [MK2 build kit ↗](https://ht-mechatronics.com/products/diy-cnc-build-kit-for-htmcnc-mk2-cnc-router): The kit page, with the list of what the kit contains for each size.
 - [All-aluminium version ↗](https://howtomechatronics.com/cnc/upgrading-my-diy-cnc-machine-from-3d-printed-to-all-aluminum-parts/): How the maker replaced the printed parts with aluminium ones. Useful when you plan upgrades.
-- [Model and print files ↗](https://cults3d.com/en/3d-model/tool/diy-3d-printed-cnc-machine-htmcnc): The maker's listing for the 3D model and the files for the printed parts.
+- [MK2 print files ↗](https://cults3d.com/en/3d-model/tool/4x4-diy-cnc-router-htmcnc-3dp-mk2): The maker's listing with the files for the 3D-printed parts.
 
 > **About your machine**
 >
@@ -43,7 +45,7 @@ The HTMCNC was designed by Dejan of How To Mechatronics, who published the full 
 
 > **What the 3D model is**
 >
-> The model on this page is a simplified teaching model with the real layout and proportions. It leaves out the fine detail of the printed parts. For exact geometry use the designer's Onshape model and build video.
+> The machine in this course follows the maker's MK2 CAD model for the 1220 × 1220 mm size: the beams, rails, screws, motors and printed parts sit where they do in the real design, to within a few millimetres. Small details of the printed parts are simplified, and the cables and the table holes are only typical. When you cut, drill or print something, take the size from the maker's own files.
 
 ---
 

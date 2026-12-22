@@ -41,12 +41,13 @@ A bolt name such as M5 × 10 means 5 mm thread diameter and 10 mm length under t
 
 | Bolt | Where it is used | Screws into |
 | --- | --- | --- |
-| M5, 8 to 12 mm long | Corner brackets and flat joining plates on the extrusions | A T-nut in the slot |
-| M4, about 16 to 20 mm long | Every hole of every HGR15 rail, one about every 60 mm | A T-nut in the slot |
-| M4 | The four holes in the top of each HGH15 rail block | The block itself, which is threaded |
-| M5 | The six holes in the flange of each ball nut | The nut bracket |
+| M5 × 8, round head | Corner brackets and flat triangular plates on the extrusions. The kit has 150 of them | A T-nut in the slot |
+| M4, 14 to 20 mm long | Every hole of every HGR15 rail, one about every 60 mm | A T-nut in the slot |
+| M4, 14 to 30 mm long | The four holes in the top of each HGH15 rail block | The block itself, which is threaded |
+| M5 | The six holes in the flange of each ball nut | The printed nut housing |
 | M5 | The four corners of each NEMA 23 motor | The motor mount |
-| M3 or smaller | Limit switches and cable chain ends | Printed parts |
+| M5, up to 60 mm, and M6 × 60 | Through thick printed parts: bearing blocks, gantry brackets and the router clamp | T-nuts, or a lock nut on the far side |
+| M3 × 20 | Limit switches | Printed parts |
 
 > **The designer's list is the authority**
 >
@@ -76,7 +77,7 @@ Try the second setting, "Nut fails to turn". This is the most common hidden faul
 
 ## Printing the plastic parts
 
-The side plates, motor mounts, bearing holders and Z parts are printed. They are structural: they sit in the force loop you met in [the frame lesson](https://cnc.rohu.in/lessons/frame.md). Print them to be stiff, not to be quick.
+The gantry brackets, nut plates, motor mounts, bearing blocks and Z parts are printed. They are structural: they sit in the force loop you met in [the frame lesson](https://cnc.rohu.in/lessons/frame.md). Print them to be stiff, not to be quick.
 
 | Material | Stiffness | Heat | Verdict for this machine |
 | --- | --- | --- | --- |

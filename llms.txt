@@ -11,7 +11,7 @@ Machine assumptions used throughout: SFU1605 ball screws (5 mm per turn), HGR15 
 - [How this course works](https://cnc.rohu.in/lessons/welcome.md): A complete path from "what is a CNC?" to tool changers, built around the machine you are making: the HTMCNC 3DP MK2 with a 1220 × 1220 mm work area.
 - [What a CNC router is](https://cnc.rohu.in/lessons/what-is-cnc.md): A CNC router is a machine that moves a spinning cutter along a path a computer gives it. That is the whole idea. Everything else is detail about doing it accurately.
 - [The three axes: X, Y and Z](https://cnc.rohu.in/lessons/axes.md): Every position the machine can reach is described by three numbers. Learn which direction is which and the rest of CNC reads like a map.
-- [A tour of your machine](https://cnc.rohu.in/lessons/tour.md): Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
+- [A tour of your machine](https://cnc.rohu.in/lessons/tour.md): Eighteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
 
 ## Mechanics
 

@@ -6,7 +6,7 @@ The frame has one job: stay exactly the same shape while the cutter pushes on it
 
 ## The cutter pushes back
 
-When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the side plates, the Y beams and back through the table to the workpiece. Engineers call this the **force loop**.
+When a 6 mm bit cuts plywood it pushes on the wood with a force of a few kilograms, about the push you would use to slide a full bucket of water across the floor, and the wood pushes back just as hard. (Engineers measure force in newtons. One kilogram of push is about 10 newtons. This course uses kilograms because you can feel them.) That force travels up the bit, through the spindle, the Z axis, the gantry, the brackets at its ends, the Y beams and back through the table to the workpiece. Engineers call this the **force loop**.
 
 > On the web page: Interactive: The force loop. The bit pushes the wood, the wood pushes the bit, and the frame has to carry that push all the way round.
 
@@ -32,31 +32,31 @@ Two things to notice. Standing a 2080 on edge makes it 16 times stiffer against 
 
 > On the web page: Interactive: One Y base beam in 3D. A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it.
 
-Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the spoilboard screwed on top turns the base into a wide, shallow box. A box is very hard to rack out of square.
+Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the base board screwed on top of them works like one big flat bracket. A flat sheet is very hard to push out of square. A second sheet, the spoilboard, sits on top of that and takes the cuts.
 
 ## Your gantry
 
 > On the web page: Diagram: Cross-section of the gantry I-beam, to scale.
 
-> On the web page: Interactive: The gantry I-beam in 3D. A short slice of the gantry, seen from the front of the machine.
+> On the web page: Interactive: The gantry I-beam in 3D. A short slice of the gantry with the X carriage on it, seen from the front of the machine.
 
 The gantry is the hardest part of any router to make stiff, because it is a long bridge supported only at its ends, with the cutting force applied on a lever arm hanging off its front. Three things in this design fight that:
 
-- **The I-beam.** Stiff in bending both ways, as you saw.
+- **The I-beam.** Stiff in bending both ways, as you saw. Corner brackets inside the beam, front and back, keep the three bars from sliding against each other.
 - **Two X rails spaced 100 mm apart vertically.** The cutter sits well below the gantry and tries to twist it. A wide rail spacing gives a long lever to resist that twist.
 - **Short overhang.** The further the spindle hangs in front of and below the gantry, the more every small flex is magnified at the tip. Keep the bit stick-out and Z extension as short as the job allows.
 
 > **On your machine: the printed parts**
 >
-> The side plates, motor mounts and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.
+> The gantry brackets, nut plates, motor mounts, bearing blocks and Z plates are 3D printed. Plastic is around 30 times more flexible than aluminium for the same shape, so these parts are thick and ribbed to compensate, and they are the first thing to upgrade later. Print them with plenty of perimeters and high infill. In Kerala's heat, PETG, ABS or ASA are safer than PLA for anything bolted to a motor: a hard-working stepper reaches 60 to 70 °C, which is where PLA starts to creep.
 
 ## Joints matter as much as beams
 
-A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat plates: joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) shows how a T-nut grips and how to tell when one has not turned.
+A frame of very stiff beams joined by loose brackets is a floppy frame. Every bolted joint is a possible hinge. That is why the kit has 30 corner brackets and 40 flat triangular plates. Joints are held in two planes, and every T-nut must be fully turned in its slot and tightened hard. The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) shows how a T-nut grips and how to tell when one has not turned.
 
 > On the web page: Interactive: Corner bracket. Holds two extrusions at a right angle.
 
-> On the web page: Interactive: Flat plate. Ties two extrusions together across their faces.
+> On the web page: Interactive: Triangular plate. Ties two extrusions together across their faces.
 
 > ### Remember
 >

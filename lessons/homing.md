@@ -6,11 +6,15 @@ When you switch on, the controller has no idea where the axes are. Homing gives 
 
 ## Why homing exists
 
-Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks is declared machine zero. From then on the controller knows the true position of everything.
+Steppers have no memory of position. At power-on the controller's counters all read zero, wherever the gantry happens to be standing. Homing fixes this: each axis drives to its limit switch, and the spot where the switch clicks becomes the reference for everything else, called machine zero. On your machine the switches are at the left end of the gantry (X), at the back of the left beam (Y) and beside the top of the Z slide (Z). From then on the controller knows the true position of everything.
 
 > On the web page: Interactive: Homing and work zero. Run a homing cycle, then jog and set a work zero.
 
 Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and press "Set work zero here". Watch the two sets of coordinates: machine position is always measured from the switches, work position from the zero you chose.
+
+> **Why are the machine numbers negative?**
+>
+> Y homes at the back and Z homes at the top, so every place you can cut is in front of and below the switches. Counting from there, Y and Z are always zero or less. That is normal and nothing is wrong. Some controllers count X from its far end too, and show about −1217 at the left switch where the bench above shows 3. You rarely need these numbers. Your own work zero is the one you read all day.
 
 ## What homing gives you
 
@@ -24,7 +28,7 @@ Run the homing cycle, then move the bit with the Jog X and Jog Y sliders, and pr
 |  | Machine zero | Work zero |
 | --- | --- | --- |
 | Set by | The homing cycle and the switch positions | You, for each job |
-| Where | A fixed corner of the machine | Usually the front-left corner and top surface of your material |
+| Where | A fixed corner of the machine: back left, bit raised | Usually the front-left corner and top surface of your material |
 | Changes? | Never | Every time you load new stock |
 | Stored as | Built into the machine | An offset called G54 (and G55 to G59 for more) |
 

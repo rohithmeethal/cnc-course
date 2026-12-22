@@ -31,12 +31,13 @@ L({ id: 'toolkit', title: 'Tools, bolts and printed parts', level: 'core', mins:
 <h2>Which bolt goes where</h2>
 <p>A bolt name such as M5 × 10 means 5 mm thread diameter and 10 mm length under the head. Almost everything on this machine uses socket-head or button-head bolts turned with a hex key.</p>
 <div class="tbl"><table><thead><tr><th>Bolt</th><th>Where it is used</th><th>Screws into</th></tr></thead><tbody>
-<tr><td>M5, 8 to 12 mm long</td><td>Corner brackets and flat joining plates on the extrusions</td><td>A T-nut in the slot</td></tr>
-<tr><td>M4, about 16 to 20 mm long</td><td>Every hole of every HGR15 rail, one about every 60 mm</td><td>A T-nut in the slot</td></tr>
-<tr><td>M4</td><td>The four holes in the top of each HGH15 rail block</td><td>The block itself, which is threaded</td></tr>
-<tr><td>M5</td><td>The six holes in the flange of each ball nut</td><td>The nut bracket</td></tr>
+<tr><td>M5 × 8, round head</td><td>Corner brackets and flat triangular plates on the extrusions. The kit has 150 of them</td><td>A T-nut in the slot</td></tr>
+<tr><td>M4, 14 to 20 mm long</td><td>Every hole of every HGR15 rail, one about every 60 mm</td><td>A T-nut in the slot</td></tr>
+<tr><td>M4, 14 to 30 mm long</td><td>The four holes in the top of each HGH15 rail block</td><td>The block itself, which is threaded</td></tr>
+<tr><td>M5</td><td>The six holes in the flange of each ball nut</td><td>The printed nut housing</td></tr>
 <tr><td>M5</td><td>The four corners of each NEMA 23 motor</td><td>The motor mount</td></tr>
-<tr><td>M3 or smaller</td><td>Limit switches and cable chain ends</td><td>Printed parts</td></tr>
+<tr><td>M5, up to 60 mm, and M6 × 60</td><td>Through thick printed parts: bearing blocks, gantry brackets and the router clamp</td><td>T-nuts, or a lock nut on the far side</td></tr>
+<tr><td>M3 × 20</td><td>Limit switches</td><td>Printed parts</td></tr>
 </tbody></table></div><div class="note warn"><b>The designer's list is the authority</b><p>This table shows what to expect. Exact lengths and counts depend on the version of the printed parts, so follow the bill of materials that comes with the design files. A bolt that is 3 mm too long bottoms out in a T-slot and feels tight while clamping nothing.</p></div>
 <h2>How a T-slot joint holds</h2>
 <p>Every structural joint on the frame works the same way. A T-nut sits in the slot of the bar. A bolt passes through a bracket or plate into that nut. Tightening the bolt squeezes the lips of the slot between the nut and the bracket. Only friction holds the joint, so a nut that is not gripping the lips holds nothing at all.</p>
@@ -56,7 +57,7 @@ L({ id: 'toolkit', title: 'Tools, bolts and printed parts', level: 'core', mins:
 <li><b>Mark what is done.</b> A paint-marker stripe across each tightened bolt head shows at a glance which ones you have finished, and later shows if one has turned.</li>
 </ul>
 <h2>Printing the plastic parts</h2>
-<p>The side plates, motor mounts, bearing holders and Z parts are printed. They are structural: they sit in the force loop you met in <a href="#frame">the frame lesson</a>. Print them to be stiff, not to be quick.</p>
+<p>The gantry brackets, nut plates, motor mounts, bearing blocks and Z parts are printed. They are structural: they sit in the force loop you met in <a href="#frame">the frame lesson</a>. Print them to be stiff, not to be quick.</p>
 <div class="tbl"><table><thead><tr><th>Material</th><th>Stiffness</th><th>Heat</th><th>Verdict for this machine</th></tr></thead><tbody>
 <tr><td>PLA</td><td>Stiffest of the three</td><td>Softens near 55 to 60 °C and slowly creeps under a constant load</td><td>Fine for parts away from motors in a cool room. Risky near motors and in a hot shed.</td></tr>
 <tr><td>PETG</td><td>A little more flexible</td><td>Good to about 75 °C</td><td>A safe all-round choice. Easy to print.</td></tr>
@@ -84,7 +85,7 @@ L({ id: 'toolkit', title: 'Tools, bolts and printed parts', level: 'core', mins:
 L({ id: 'assembly', title: 'Assembly and squaring', level: 'core', mins: 14,
   lede: 'A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.',
   html: `
-<p>The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.</p>
+<p>The designer's <a href="#welcome">build guide, video and CAD model</a> show the exact order and place of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.</p>
 <div class="note"><b>Before this lesson</b><p>The lesson on <a href="#toolkit">tools, bolts and printed parts</a> covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.</p></div>
 <div data-w="m3d-build"></div>
 <h2>Three principles</h2>

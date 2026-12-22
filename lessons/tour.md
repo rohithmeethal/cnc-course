@@ -2,7 +2,7 @@
 
 Part of [CNC router course for the HTMCNC MK2](https://cnc.rohu.in/llms.txt). Start here, lesson 4 of 32. Level: basics. About 10 minutes. Interactive version: https://cnc.rohu.in/lessons/tour/
 
-Sixteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
+Eighteen kinds of part make up the whole machine. Meet each one before the lessons take them apart.
 
 Click the parts. For each one, read what it does and why it is there. You do not need to memorise anything yet. The aim is that no word in the later lessons is new.
 
@@ -12,7 +12,7 @@ Click the parts. For each one, read what it does and why it is there. You do not
 
 ### Structure: holds everything still
 
-The base beams, cross members, gantry beam and side plates. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.
+The base beams, cross members, gantry beam and the brackets at its ends. Their only job is to not move, bend or vibrate. A cutter that is held rigidly cuts where it is told.
 
 ### Motion: moves the tool
 
@@ -41,24 +41,32 @@ Part names look like codes, and they are. Each one packs a size into a few chara
 | --- | --- | --- | --- |
 | 2080 extrusion | 1400 mm | 2 | Y base beams, on edge |
 | 2080 extrusion | 1500 mm | 1 | Gantry web (upright) |
-| 2060 extrusion | 1500 mm | 4 | Two form the gantry flanges; two more are used in the frame |
-| 2040 extrusion | 1400 mm | 4 | Cross members under the spoilboard |
+| 2060 extrusion | 1500 mm | 2 | Gantry flanges (flat, top and bottom) |
+| 2060 extrusion | 200 mm | 2 | Uprights that close the two ends of the gantry |
+| 2040 extrusion | 1400 mm | 4 | Cross members under the table |
+| 2040 extrusion | 100 mm | 2 | Short bars that tie each upright to its Y ball nut plate |
+| Corner brackets, 20 × 28 |  | 30 | Inside corners of the base and the gantry beam |
+| Flat triangular plates |  | 40 | Across the faces of the joints |
 | HGR15 rail | 1400 mm | 4 | Two on Y, two on X |
 | HGR15 rail | 300 mm | 2 | Z axis |
 | Rail blocks | HGH15 | 12 | Two per rail |
 | SFU1605 ball screw | 1400 mm | 3 | Two on Y, one on X |
 | SFU1605 ball screw | 300 mm | 1 | Z axis |
-| NEMA 23 stepper, 3 A |  | 4 | Two on Y, one on X, one on Z |
+| NEMA 23 stepper, 3 A | 57HS76 | 4 | Two on Y, one on X, one on Z |
 | Coupler D20 × L30 | 8 to 10 mm | 4 | Motor to screw |
 | 7001 angular contact bearings | pairs | 4 | Fixed end of each screw |
 | 6000 ball bearings |  | 4 | Floating end of each screw |
 | FM12 lock nuts | M12 × 1 | 4 | Clamp each screw into its fixed bearings |
-| Limit switches |  | 3 | One per axis |
-| Cable chain | 3 m total | 3 | Y, X and Z cable runs |
+| Limit switches | lever type | 3 | One per axis |
+| Cable chain, 15 × 30 mm inside | 1 m | 3 | Clipped together into two runs: beside the left Y beam, and along the top of the gantry |
+| Shielded cable | 20 m each | 2 | 4-core 18 AWG for the motors, 2-core 22 AWG for the switches |
+| Bolts and T-nuts | M3 to M6 | bags | Including 120 M4 and 250 M5 T-nuts |
+
+*Counts are for the 1220 × 1220 mm size, from the maker's kit page and parts list in December 2026. The two pages do not agree on everything: the bearings, for example, are in the build guide's parts list and not on the kit page. Check your own order before you start.*
 
 > **Not in the kit, and yours to choose**
 >
-> Controller, four stepper drivers, power supply, spindle or router, spoilboard sheet, wiring enclosure and E-stop. The lessons on [the controller, drivers and power supply](https://cnc.rohu.in/lessons/controllers.md), [wiring](https://cnc.rohu.in/lessons/wiring.md) and [the spindle](https://cnc.rohu.in/lessons/spindles.md) walk through the options and rough prices in rupees.
+> The 3D-printed parts, controller, four stepper drivers, power supply, spindle or router, MDF for the table, wiring enclosure and E-stop. The lessons on [the controller, drivers and power supply](https://cnc.rohu.in/lessons/controllers.md), [wiring](https://cnc.rohu.in/lessons/wiring.md) and [the spindle](https://cnc.rohu.in/lessons/spindles.md) walk through the options and rough prices in rupees.
 
 > ### Remember
 >

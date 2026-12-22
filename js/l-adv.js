@@ -85,7 +85,7 @@ L({ id: 'going-further', title: 'Upgrades and going further', level: 'adv', mins
 <h3>VFD spindle</h3>
 <p>If you started with a trim router, a 1.5 kW 65 mm spindle is the largest single improvement in cut quality, noise and endurance. See <a href="#spindles">the spindle lesson</a>.</p>
 <h3>Aluminium in place of printed parts</h3>
-<p>The designer offers an all-aluminium version of the gantry plates and mounts. You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: gantry side plates, then the Z axis plates, then motor mounts.</p>
+<p>The designer rebuilt the smaller first HTMCNC with aluminium in place of the printed parts, and <a href="#welcome">wrote it up</a>. You can also use the machine to make its own replacements: cut the plates from 10 to 12 mm aluminium with a single-flute bit, shallow passes and a little cutting fluid. Start with the parts that carry the most load: the gantry brackets and nut plates, then the Z axis plates, then the motor mounts.</p>
 <h3>Closed-loop motors</h3>
 <p>A stepper with an encoder and a matching driver that corrects position errors and raises an alarm if it cannot keep up. No more silent lost steps, and usually higher usable speed. Worth it on Y first, where a lost step also racks the gantry.</p>
 <h3>Rotary (fourth) axis</h3>
@@ -119,7 +119,9 @@ L({ id: 'glossary', title: 'Glossary and quick reference', level: 'basic', mins:
 <h2>Your machine in numbers</h2>
 <div class="tbl"><table>
 <tbody>
-<tr><th>Work area</th><td class="num">1220 × 1220 mm, Z about 130 mm</td></tr>
+<tr><th>Work area</th><td class="num">1220 × 1220 mm, Z travel about 130 mm</td></tr>
+<tr><th>Free height under a raised bit</th><td class="num">about 105 mm with a normal bit fitted</td></tr>
+<tr><th>Home corner</th><td class="num">back left, bit raised</td></tr>
 <tr><th>Screw lead</th><td class="num">5 mm per turn (SFU1605)</td></tr>
 <tr><th>Motor</th><td class="num">200 steps per turn, 3 A per phase</td></tr>
 <tr><th>Travel per full step</th><td class="num">0.025 mm</td></tr>

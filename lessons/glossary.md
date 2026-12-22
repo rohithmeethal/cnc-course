@@ -8,7 +8,9 @@ Every term used in the course in one place, plus the handful of numbers worth kn
 
 |  |  |
 | --- | --- |
-| Work area | 1220 × 1220 mm, Z about 130 mm |
+| Work area | 1220 × 1220 mm, Z travel about 130 mm |
+| Free height under a raised bit | about 105 mm with a normal bit fitted |
+| Home corner | back left, bit raised |
 | Screw lead | 5 mm per turn (SFU1605) |
 | Motor | 200 steps per turn, 3 A per phase |
 | Travel per full step | 0.025 mm |

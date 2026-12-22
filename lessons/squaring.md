@@ -22,7 +22,7 @@ On your machine each side has its own motor and screw. Mechanically that is very
 
 ### By hand, with hard stops
 
-With the drivers switched off, push the gantry toward one end until both side plates touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.
+With the drivers switched off, push the gantry toward one end until both ends touch fixed stops that you have set at exactly the same position on each beam. Power up while holding it there. The gantry now starts square. This is simple and works with any controller, but you have to remember to do it.
 
 ### Automatically, with a switch on each side
 
@@ -30,7 +30,7 @@ Give each Y motor its own driver output on the controller and its own limit swit
 
 > **On your machine**
 >
-> The kit has three limit switches: one each for X, Y and Z. For automatic squaring you need a fourth so that each Y side has its own, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.
+> The kit has three limit switches: one each for X, Y and Z. The Y one sits at the back of the left beam. For automatic squaring you need a fourth at the back of the right beam, and a controller that can drive the two Y motors independently. grblHAL, FluidNC and LinuxCNC all can. Classic 3-axis GRBL cannot: it sends one signal to both Y drivers. A switch costs under ₹100, so plan for four.
 
 ## Setting the switches so "square" is truly square
 
