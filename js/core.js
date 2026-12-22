@@ -108,14 +108,17 @@ function markDone(id, v) { if (v === false) delete CNC.state.done[id]; else CNC.
    Every lesson has its own page: the first lesson is the site root, the rest are lessons/<id>/.
    Those pages are written by tools/build-pages.js so that search engines and AI agents can read them
    without running JavaScript. In the browser the course still switches lessons without a reload.
-   Old links of the form #<id> keep working. */
+   Old links of the form #<id> keep working.
+   A host that cannot serve those paths (a single embedded page, say) sets window.CNC_HASH_ROUTES = true
+   before this file loads, and the course then keeps every lesson at #<id> instead. */
 CNC.site = { name: 'CNC router course for the HTMCNC MK2', tag: 'Free and interactive', short: 'CNC router course (HTMCNC MK2)' };
 (function () {
   var m = location.pathname.match(/^(.*\/)lessons\/([a-z0-9-]+)\/(?:index\.html)?$/);
   CNC.root = m ? m[1] : location.pathname.replace(/[^\/]*$/, '');
 })();
 function hasLesson(id) { return CNC.lessons.some(function (l) { return l.id === id; }); }
-function url(id) { return id === CNC.lessons[0].id ? CNC.root : CNC.root + 'lessons/' + id + '/'; }
+var HASH = !!window.CNC_HASH_ROUTES;
+function url(id) { return HASH ? '#' + id : id === CNC.lessons[0].id ? CNC.root : CNC.root + 'lessons/' + id + '/'; }
 function pageTitle(i) { return i === 0 ? CNC.site.name + ' | ' + CNC.site.tag : CNC.lessons[i].title + ' | ' + CNC.site.short; }
 /* Which lesson a link points at, or '' when it is not a lesson link. */
 function linkId(a) {
@@ -209,6 +212,7 @@ CNC.start = function () {
   function setUrl(id, replace) { try { history[replace ? 'replaceState' : 'pushState'](null, '', url(id)); } catch (e) {} }
   function route() {
     var h = (location.hash || '').replace('#', '');
+    if (HASH) { show(hasLesson(h) ? h : first); return; }
     if (h && hasLesson(h)) { setUrl(h, true); show(h); return; }   /* old #lesson links */
     show(pathNow());
   }
@@ -218,11 +222,12 @@ CNC.start = function () {
   if (brand) brand.setAttribute('href', url(first));
   if (icon) icon.setAttribute('href', CNC.root + 'favicon.svg');
   window.addEventListener('hashchange', route);
-  window.addEventListener('popstate', function () { if (!location.hash) show(pathNow()); });
+  window.addEventListener('popstate', function () { if (!HASH && !location.hash) show(pathNow()); });
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
     var id = linkId(a); if (!id) return;
+    if (HASH) { if (id === CNC.cur) { e.preventDefault(); show(id, true); } return; }   /* the browser follows #id and hashchange shows it */
     e.preventDefault();
     if (id !== CNC.cur || location.hash) setUrl(id);
     show(id, true);
