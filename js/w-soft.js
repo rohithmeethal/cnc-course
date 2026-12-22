@@ -33,7 +33,11 @@ W('gcode', function (host) {
   var body = frame(host, 'G-code simulator', 'Run a real program line by line on a 200 × 150 mm board with a 6 mm bit');
   var top = el('<div class="btns"></div>'); body.appendChild(top);
   var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel" style="flex-basis:280px"></div></div>'); body.appendChild(row);
-  var c = canvas(row.firstChild, 600, 440), ctx = c.ctx, pan = row.lastChild;
+  // two views of the same run: a carved 3D board, and the flat drawing seen from above
+  var stg = row.firstChild, st3 = el('<div></div>'), st2 = el('<div hidden></div>'), view = '3d', pan = row.lastChild;
+  seg(stg, [['3d', '3D board'], ['2d', 'Seen from above']], '3d', function (v) { view = v; st3.hidden = v !== '3d'; st2.hidden = v !== '2d'; lp.kick(); }, 'View').style.marginBottom = '8px';
+  stg.appendChild(st3); stg.appendChild(st2);
+  var c = canvas(st2, 600, 440), ctx = c.ctx;
   var list = el('<div class="gcode-lines" tabindex="0" aria-label="Program listing"></div>'), exp = el('<div class="read" aria-live="polite"></div>'), bs = el('<div class="btns"></div>');
   pan.appendChild(list); pan.appendChild(exp); pan.appendChild(bs);
   var det = el('<details><summary style="cursor:pointer;font-weight:600">Edit the program</summary><textarea id="gc-edit" rows="9" spellcheck="false" aria-label="G-code program"></textarea><div class="btns" style="margin-top:6px"></div></details>'); body.appendChild(det);
@@ -71,7 +75,7 @@ W('gcode', function (host) {
         if (mode && !on && Math.min(q[2], p[2]) < 0) err = err || 'Line ' + (li + 1) + ': cutting below the surface with the spindle off. Add M3 first.';
         if (mode === 0 && q[2] < 0 && p[2] < 0 && (q[0] !== p[0] || q[1] !== p[1])) err = err || 'Line ' + (li + 1) + ': rapid move sideways while the bit is in the material. That breaks bits.';
         var len = 0; for (var j = 1; j < pts.length; j++) len += Math.hypot(pts[j][0] - pts[j - 1][0], pts[j][1] - pts[j - 1][1], pts[j][2] - pts[j - 1][2]);
-        if (len > 0) segs.push({ li: li, pts: pts, len: len, rapid: mode === 0, txt: said.concat(txt).join(' '), a: 0 }); else segs.push({ li: li, pts: pts, len: 0.001, rapid: true, txt: said.join(' ') || 'No movement.', a: 0 });
+        if (len > 0) segs.push({ li: li, pts: pts, len: len, rapid: mode === 0, txt: said.concat(txt).join(' '), a: 0, on: on }); else segs.push({ li: li, pts: pts, len: 0.001, rapid: true, txt: said.join(' ') || 'No movement.', a: 0 });
         p = q; had = true;
       }
       if (!had) segs.push({ li: li, pts: [p.slice(), p.slice()], len: 0.001, rapid: true, txt: said.join(' ') || (ln.trim() ? 'Nothing to do on this line.' : 'Blank line or comment.'), a: 0 });
@@ -91,10 +95,8 @@ W('gcode', function (host) {
   ta.value = SAMPLES['Square, two passes']; parse(ta.value);
 
   var k = 2.5, ox = 50, oy = 410; function X(x) { return ox + x * k; } function Y(y) { return oy - y * k; }
-  var lastLi = -1;
-  var lp = loop(function (t, dt) {
-    if (playing) { pos += dt * 60 * speed.v; if (pos >= total) { pos = total; playing = false; pb.textContent = 'Play'; } }
-    var C = cols(), ci = cur(), sg = segs[ci], tp = sg ? at(sg, pos - sg.a) : [0, 0, 5, 1];
+  function draw2d(ci, tp) {
+    var C = cols();
     ctx.clearRect(0, 0, c.w, c.h);
     ctx.fillStyle = C.mdf; ctx.fillRect(X(0), Y(150), 200 * k, 150 * k); ctx.strokeStyle = C.ink2; ctx.lineWidth = 1; ctx.strokeRect(X(0), Y(150), 200 * k, 150 * k);
     ctx.strokeStyle = C.line; for (var gx = 50; gx < 200; gx += 50) { ctx.beginPath(); ctx.moveTo(X(gx), Y(0)); ctx.lineTo(X(gx), Y(150)); ctx.stroke(); } for (var gy = 50; gy < 150; gy += 50) { ctx.beginPath(); ctx.moveTo(X(0), Y(gy)); ctx.lineTo(X(200), Y(gy)); ctx.stroke(); }
@@ -119,9 +121,17 @@ W('gcode', function (host) {
     ctx.fillStyle = C.z; ctx.fillRect(zx - 4, Zy(tp[2]) - 40, 8, 40); ctx.beginPath(); ctx.moveTo(zx - 4, Zy(tp[2])); ctx.lineTo(zx + 4, Zy(tp[2])); ctx.lineTo(zx, Zy(tp[2]) + 5); ctx.fill();
     label(ctx, 'X' + fx(tp[0], 1) + '  Y' + fx(tp[1], 1) + '  Z' + fx(tp[2], 1), X(0), 22, C.ink, 'left', 14);
     label(ctx, 'arrows start at work zero   dashed: rapid moves in the air   dark band: material removed', X(0) - 20, 434, C.ink2, 'left', 12);
+  }
+  var lastLi = -1, live = null;
+  var lp = loop(function (t, dt) {
+    if (playing) { pos += dt * 60 * speed.v; if (pos >= total) { pos = total; playing = false; pb.textContent = 'Play'; } }
+    var ci = cur(), sg = segs[ci], tp = sg ? at(sg, pos - sg.a) : [0, 0, 5, 1];
+    if (view === '2d') draw2d(ci, tp);
+    live = { segs: segs, pos: pos, at: tp, on: playing && sg && sg.on };
     if (sg && sg.li !== lastLi) { lastLi = sg.li; $$('div', list).forEach(function (d, i) { d.classList.toggle('cur', i === sg.li); if (i === sg.li) list.scrollTop = Math.max(0, d.offsetTop - list.offsetTop - 80); }); }
     exp.innerHTML = (err ? '<p class="no" style="margin:0 0 6px">' + err + '</p>' : '') + '<span class="cap">Line ' + (sg ? sg.li + 1 : 1) + ' in plain words</span><p style="margin:2px 0 0">' + (sg ? sg.txt : '') + '</p>';
   });
+  if (!carve3d(st3, function () { return live; })) { view = '2d'; st2.hidden = false; }
 });
 
 /* ---------- feeds and speeds ---------- */

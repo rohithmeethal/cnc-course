@@ -422,7 +422,7 @@ W('tlo3d', function (host) {
     var C = A.COL, i; R = rig3d(A, 520, 400);
     A.box(160, -6, 20, 260, 130, 40, 0xd9b98a); A.box(160, -71.6, 39.4, 260, 1.2, 1.2, 0x0f8a7e);
     A.box(-160, -6, 7, 52, 52, 14, C.part); A.cyl('z', -160, -6, 17, 14, 6, C.bracket);
-    A.into(R.sp); A.box(0, 32, 110, 110, 12, 200, C.alu); A.box(0, 12, 70, 96, 30, 40, C.part); A.box(0, 12, 170, 96, 30, 30, C.part); A.put(A.K.spindle({ bit: false }), [0, -6, -44], '+x', '+z');
+    A.into(R.sp); A.box(0, 32, 110, 110, 12, 200, C.alu); A.put(A.K.clamp(60, 32), [0, -6, 94]); A.put(A.K.spindle({ bit: false }), [0, -6, -44], '+x', '+z');
     for (i = 0; i < 3; i++) bits.push(A.put(A.K.bit(LEN[i] + 6, 3 + i * 0.6, BC[i]), [0, -6, -LEN[i]], '+x', '+z'));
     A.into(null);
     A.tag('Tool setter', [-160, -32, 14], [-200, -110, 50]); A.tag('Work', [250, -71, 20], [290, -120, 10]); A.tag('Z0: top of the work', [60, -71, 40], [20, -130, 90]);
@@ -471,7 +471,7 @@ W('atc3d', function (host) {
     A.box(-120, -6, 10, 150, 110, 20, 0xd9b98a);
     A.box(-280, -6, 7, 52, 52, 14, C.part); A.cyl('z', -280, -6, 18, 14, 8, C.bracket);
     [-24, 12].forEach(function (y) { A.box(210, y, 44, 190, 6, 4, C.part); }); [[120, -24], [300, -24], [120, 12], [300, 12]].forEach(function (p) { A.box(p[0], p[1], 21, 6, 6, 42, C.part); });
-    A.into(R.sp); A.box(0, 32, 90, 110, 12, 190, C.alu); A.box(0, 12, 30, 96, 30, 34, C.part); A.box(0, 12, 90, 96, 30, 30, C.part); A.cyl('z', 0, -6, 53, 32.5, 106, C.spin); [30, 38, 46].forEach(function (zz) { A.cyl('z', 0, -6, zz, 32.8, 1.2, 0x7d8894); }); cap = A.cyl('z', 0, -6, 112, 12, 12, 0x8b97a4); A.into(null);
+    A.into(R.sp); A.box(0, 32, 90, 110, 12, 190, C.alu); A.put(A.K.clamp(44, 32), [0, -6, 66]); A.cyl('z', 0, -6, 53, 32.5, 106, C.spin); [30, 38, 46].forEach(function (zz) { A.cyl('z', 0, -6, zz, 32.8, 1.2, 0x7d8894); }); cap = A.cyl('z', 0, -6, 112, 12, 12, 0x8b97a4); A.into(null);
     for (n = 0; n < 3; n++) { // tool holder: taper on top, flange, collet nut, bit. Its origin is the top of the flange
       var g = A.group(); A.into(g);
       var tp = A.plain(new T.CylinderGeometry(9 * S, 14 * S, 22 * S, 24), C.steel); tp.position.set(0, 11 * S, 6 * S);

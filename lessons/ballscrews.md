@@ -36,9 +36,11 @@ The last row has a practical consequence: with the power off, the weight of the 
 
 The screw has to be held so that it can spin freely but cannot move along its own length. If it could shift even 0.05 mm lengthwise, the whole axis would shift with it.
 
-*Figure: A ball screw held by a fixed bearing pair at the motor end and a floating bearing at the far end. One end is fixed, the other floats. The fixed end takes all the push and pull along the screw, which is called thrust. The floating end only stops the far end from waving about.*
+> On the web page: Interactive: How the screw ends are held. A shortened Y ball screw. Pull it apart, cut it open, warm it up.
 
-- **Fixed end, at the motor.** A pair of 7001 angular contact bearings, mounted facing each other and squeezed together by the FM12 lock nut. Angular contact bearings are made to take force along the shaft. Squeezing the pair removes all end play.
+One end is fixed, the other floats. The fixed end takes all the push and pull along the screw, which is called thrust. The floating end only stops the far end from waving about. On your machine the fixed ends are at the back for the two Y screws, at the left for X and at the top for Z: always the end with the motor.
+
+- **Fixed end, at the motor.** A pair of 7001 angular contact bearings, mounted back to back and squeezed together by the FM12 lock nut. The letters DB in the parts list mean exactly that: a pair ground to be mounted back to back, so fit them with the wide faces of the outer rings touching. Angular contact bearings are made to take force along the shaft. Squeezing the pair removes all end play.
 - **Floating end.** A single 6000 deep-groove bearing that supports the screw sideways but lets it slide lengthwise.
 
 > **Why not fix both ends?**

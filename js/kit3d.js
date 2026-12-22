@@ -213,9 +213,9 @@ CNC.kit = function (T, S) {
       g.userData.tip = true; return g;
     },
     // clamp that holds a 65 mm router or spindle: two printed halves pulled together by three bolts a side.
-    // Machine axes. Origin: on the tool axis, halfway up. The flat back face is 40 mm behind the axis; h = height
-    clamp: function (h) {
-      var g = new T.Group(), r = 32.7, i, a, bk = [[-59, 40], [59, 40], [59, 1]], fr = [[59, -1], [59, -16], [38, -46], [-38, -46], [-59, -16], [-59, -1]];
+    // Machine axes. Origin: on the tool axis, halfway up. h = height, back = distance from the axis to the flat back face
+    clamp: function (h, back) {
+      var g = new T.Group(), r = 32.7, i, a, bk = [[-59, back || 40], [59, back || 40], [59, 1]], fr = [[59, -1], [59, -16], [38, -46], [-38, -46], [-59, -16], [-59, -1]];
       for (i = 0; i <= 18; i++) { a = i * Math.PI / 18; bk.push([r * Math.cos(a), Math.max(1, r * Math.sin(a))]); } bk.push([-59, 1]);
       for (i = 0; i <= 18; i++) { a = Math.PI + i * Math.PI / 18; fr.push([r * Math.cos(a), Math.min(-1, r * Math.sin(a))]); }
       prism(g, 'z', bk, -h / 2, h / 2, COL.part); prism(g, 'z', fr, -h / 2, h / 2, COL.part2);

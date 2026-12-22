@@ -59,7 +59,7 @@ W('tram3d', function (host) {
     var C = A.COL, K = A.K;
     A.box(0, 0, -9, 380, 380, 18, C.mdf); A.cyl('z', 0, 0, 0.1, R + 1.2, 0.3, 0x0f8a7e); A.cyl('z', 0, 0, 0.2, R - 1.2, 0.3, C.mdf);
     G = A.group(); G.position.y = L * S; A.into(G); // stands on the table from the start, so the camera frames it
-    A.box(0, 44, -60, 120, 12, 190, C.alu); A.box(0, 22, -90, 96, 34, 44, C.part); A.box(0, 22, -10, 96, 34, 30, C.part);
+    A.box(0, 44, -60, 120, 12, 190, C.alu); A.put(K.clamp(60, 38), [0, 0, -60]);
     A.put(K.spindle({ bit: false }), [0, 0, -200], '+x', '+z');
     SW = A.group(G); A.into(SW);
     A.cyl('z', 0, 0, -172, 3, 46, C.steel); A.box(R / 2, 0, -192, R + 6, 6, 6, C.steel); A.cyl('z', R, 0, -204, 2.2, 22, C.steel); A.cyl('z', R, 0, -214, 1.2, 3, C.bit);

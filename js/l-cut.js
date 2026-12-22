@@ -28,6 +28,7 @@ L({ id: 'bits', title: 'Bits and what each is for', level: 'core', mins: 11,
 <p class="cap">Rough ranges for orientation. Quality varies a lot at the low end. A few good bits beat a box of forty poor ones.</p>
 <h2>Collets</h2>
 <p>The collet is a slotted steel sleeve. Tightening the nut squeezes it around the shank. It must match the shank diameter exactly. A 6.35 mm (1/4 inch) shank in a 6 mm collet will not go in, and a 6 mm shank in a 6.35 mm collet will seem to hold and then slip or run off-centre. The two are easy to confuse, so keep them apart and label them.</p>
+<div data-w="collet3d"></div>
 <ul>
 <li>Insert the shank until at least three quarters of the collet length is filled, but not bottomed out against the spindle.</li>
 <li>Keep stick-out as short as the cut allows. Twice the stick-out means eight times the bending.</li>
@@ -167,6 +168,7 @@ L({ id: 'spindles', title: 'Trim router or VFD spindle', level: 'core', mins: 10
 <tr><td>Rough cost</td><td>₹7,000 to ₹10,000</td><td>₹18,000 to ₹35,000 for motor, VFD and collets</td></tr>
 </tbody></table></div>
 <p class="cap">Prices are rough late-2026 ranges. Check current listings.</p>
+<div data-w="motor65"></div>
 <h2>What a VFD is</h2>
 <p>A spindle motor is a three-phase induction motor wound for high frequency. Its speed follows the frequency of the electricity it is fed: 400 Hz gives 24,000 rpm, 200 Hz gives 12,000 rpm. A variable frequency drive takes your ordinary 230 V single-phase mains and manufactures three-phase power at whatever frequency you ask for. The controller can tell the VFD what speed to run, so the <code>S</code> word in G-code finally does something.</p>
 <h2>Air-cooled or water-cooled</h2>

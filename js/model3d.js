@@ -163,18 +163,30 @@ CNC.Model = function (host, opt) {
     if (!fly) return;
     var u = clamp((performance.now() - fly.t0) / fly.dur, 0, 1), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     yaw = lerp(fly.y0, fly.y1, e); pitch = lerp(fly.p0, fly.p1, e);
-    dist = lerp(fly.d0, fly.d1, e) + Math.sin(Math.PI * u) * 0.35; // pull back a little mid-flight, like a crane shot
+    dist = lerp(fly.d0, fly.d1, e) + (fly.flat ? 0 : Math.sin(Math.PI * u) * 0.35); // pull back a little mid-flight, like a crane shot
     target.lerpVectors(fly.a, fly.b, e); place();
     if (u >= 1) fly = null;
   }
-  this.showStep = function (n) {
+  /* Build sequence: show everything up to step n. The new parts glide into place from o.from (mm, in x, y, z) while the camera moves to o.at, how much to show, turn and tilt. */
+  var drop = null;
+  this.showStep = function (n, o) {
+    var now = [];
     meshes.forEach(function (m) {
-      m.visible = m.userData.step <= n;
-      var cur = m.userData.step === n;
+      m.visible = m.userData.step <= n; m.position.set(0, 0, 0);
+      var cur = m.userData.step === n; if (cur) now.push(m);
       m.material.emissive.setHex(cur ? 0x8a6200 : 0x000000);
       m.material.color.setHex(cur ? 0xffd666 : m.userData.base);
     });
+    if (!o) return;
+    drop = { t0: performance.now(), m: now, f: o.from }; dropStep();
+    fly = { t0: performance.now(), dur: RM ? 1 : 1100, y0: yaw, y1: yaw + Math.atan2(Math.sin(o.turn - yaw), Math.cos(o.turn - yaw)), p0: pitch, p1: o.tilt, d0: dist, d1: o.show * S * 3.4, a: target.clone(), b: new T.Vector3(o.at[0] * S, o.at[2] * S, -o.at[1] * S), flat: 1 };
   };
+  function dropStep() {
+    if (!drop) return;
+    var u = RM ? 1 : clamp((performance.now() - drop.t0) / 1300, 0, 1), k = Math.pow(1 - u, 3) * S;
+    drop.m.forEach(function (m) { m.position.set(drop.f[0] * k, drop.f[2] * k, -drop.f[1] * k); });
+    if (u >= 1) drop = null;
+  }
   this.axes = function (v) { ax.visible = v; };
 
   /* camera orbit */
@@ -219,7 +231,7 @@ CNC.Model = function (host, opt) {
   /* nothing is drawn while the model is scrolled out of sight */
   var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
   var dead = false, raf = 0;
-  function frame() { if (dead) return; if (seen) { flyStep(); if (opt.tick) opt.tick(); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
+  function frame() { if (dead) return; if (seen) { flyStep(); dropStep(); if (opt.tick) opt.tick(); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
   this.traceAlpha = function (a) { if (trace) trace.material.opacity = a; };
   this.setTrace = function (pts, segs) {
     if (trace) { scene.remove(trace); trace.geometry.dispose(); }
@@ -348,7 +360,14 @@ W('m3d-build', function (host) {
   var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
   var m = new CNC.Model(row.firstChild, {}), n = 1, info = el('<div class="read" aria-live="polite"></div>'), bs = el('<div class="btns"></div>');
   row.lastChild.appendChild(info); row.lastChild.appendChild(bs);
-  function go(d) { n = clamp(n + d, 1, steps.length); m.showStep(n); info.innerHTML = '<span class="cap">Step ' + n + ' of ' + steps.length + '</span><span class="big">' + steps[n - 1][0] + '</span><p>' + steps[n - 1][1] + '</p>'; prev.disabled = n === 1; next.disabled = n === steps.length; }
+  var LOOK = [ // for each step: where the new parts come from (mm), then the camera
+    { from: [0, 0, 260], at: [0, 0, 40], show: 850, turn: -0.62, tilt: 0.55 }, { from: [0, 0, 200], at: [-60, -20, 80], show: 850, turn: -0.62, tilt: 0.5 },
+    { from: [0, 0, 200], at: [-420, 200, 60], show: 640, turn: -1.1, tilt: 0.42 }, { from: [0, 0, 260], at: [-300, 0, 140], show: 640, turn: -0.75, tilt: 0.36 },
+    { from: [0, 0, 260], at: [0, 0, 200], show: 800, turn: -0.5, tilt: 0.4 }, { from: [0, -260, 0], at: [0, 0, 220], show: 720, turn: -0.4, tilt: 0.3 },
+    { from: [0, -260, 0], at: [0, -30, 300], show: 340, turn: -0.55, tilt: 0.24 }, { from: [0, 0, 220], at: [-260, 200, 240], show: 720, turn: -0.95, tilt: 0.45 },
+    { from: [0, 0, 300], at: [0, -60, 80], show: 850, turn: -0.5, tilt: 0.62 }, { from: [0, -200, 60], at: [0, -80, 290], show: 330, turn: -0.5, tilt: 0.2 },
+    { from: [0, 0, 200], at: [-240, -20, 220], show: 720, turn: -0.75, tilt: 0.4 }];
+  function go(d) { n = clamp(n + d, 1, steps.length); m.showStep(n, LOOK[n - 1]); info.innerHTML = '<span class="cap">Step ' + n + ' of ' + steps.length + '</span><span class="big">' + steps[n - 1][0] + '</span><p>' + steps[n - 1][1] + '</p>'; prev.disabled = n === 1; next.disabled = n === steps.length; }
   var prev = button(bs, 'Previous', function () { go(-1); }, true), next = button(bs, 'Next step', function () { go(1); });
   m.setPos(610, 600, -20); go(0);
 });
@@ -439,7 +458,7 @@ CNC.Mini = function (host, build, opt) {
       sp.userData.aspect = w / 58; sp.position.set(to[0] * S, to[2] * S, -to[1] * S); sp.renderOrder = 12; tags.add(sp); disposables.push(tex, mat);
       var lg = new T.BufferGeometry().setFromPoints([new T.Vector3(at[0] * S, at[2] * S, -at[1] * S), sp.position.clone()]);
       var lm = new T.LineBasicMaterial({ color: TAGBG, depthTest: false, transparent: true, opacity: 0.75 }), ln = new T.Line(lg, lm); ln.renderOrder = 11; tags.add(ln);
-      var dg = new T.SphereGeometry(1, 10, 8), dm = new T.MeshBasicMaterial({ color: TAGBG, depthTest: false, transparent: true }), dot = new T.Mesh(dg, dm); dot.position.set(at[0] * S, at[2] * S, -at[1] * S); dot.renderOrder = 11; dot.userData.dot = 1; tags.add(dot);
+      var dg = new T.SphereGeometry(1, 10, 8), dm = new T.MeshBasicMaterial({ color: TAGBG, depthTest: false, transparent: true }), dot = new T.Mesh(dg, dm); dot.position.set(at[0] * S, at[2] * S, -at[1] * S); dot.renderOrder = 11; tags.add(dot);
       disposables.push(lg, lm, dg, dm);
       labels.push({ sp: sp, ln: ln, dot: dot, home: sp.position.clone(), dx: 0, dy: 0 });
       if (follow) live.push({ f: follow, at: dot.position.clone(), off: sp.position.clone().sub(dot.position), q: labels[labels.length - 1] });
@@ -451,11 +470,12 @@ CNC.Mini = function (host, build, opt) {
   }
   /* Keep every label inside the picture and off its neighbours. Works in screen units (-1 to 1) and eases, so labels glide and never jump. */
   function tagsLayout(first) {
-    var tanV = Math.tan(cam.fov * Math.PI / 360), L = labels.length, i, j, n, a, b;
+    var tanV = Math.tan(cam.fov * Math.PI / 360), L = labels.length, th = tagHeight() / 2 * Math.max(1, d0 / dist * 0.8 + 0.2), i, j, n, a, b;
     cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
     labels.forEach(function (q) {
       tv.copy(q.home).applyMatrix4(cam.matrixWorldInverse); var d = Math.max(1e-4, -tv.z); q.p = tv.copy(q.home).project(cam).clone();
-      q.hh = q.sp.scale.y / 2 / (d * tanV); q.hw = q.sp.scale.x / 2 / (d * tanV * cam.aspect); q.x = q.p.x; q.y = q.p.y;
+      var h = th * 2 * d * tanV; q.sp.scale.set(h * q.sp.userData.aspect, h, 1); q.dot.scale.setScalar(h * 0.14);
+      q.hh = th; q.hw = th * q.sp.userData.aspect / cam.aspect; q.x = q.p.x; q.y = q.p.y;
     });
     function inside(q) { q.x = clamp(q.x, -1 + q.hw + 0.02, 1 - q.hw - 0.02); q.y = clamp(q.y, -0.98 + q.hh, 0.98 - q.hh); }
     labels.forEach(inside);
@@ -474,13 +494,8 @@ CNC.Mini = function (host, build, opt) {
   // frame the camera on what was built, labels included
   var bb = new T.Box3().setFromObject(root), R0 = bb.getSize(new T.Vector3()).length() / 2; tags.children.forEach(function (o) { if (o.isSprite) bb.expandByPoint(o.position); });
   var target = bb.getCenter(new T.Vector3()), R = Math.max(R0 * 1.12, bb.getSize(new T.Vector3()).length() / 2 * 0.86) * (opt.pad || 1);
-  /* labels are the same height on screen in every close-up, about 13 to 16 px, and stay that size when you zoom in */
-  var zkLast = 0;
-  function tagSize() {
-    var H = host.clientHeight || 360, px = clamp(H * 0.045, 12.5, 16), h = px / H * 2 * d0 * ak * Math.tan(15 * Math.PI / 180) * Math.min(1, dist / d0);
-    if (h === zkLast) return; zkLast = h;
-    tags.children.forEach(function (o) { if (o.isSprite) o.scale.set(h * o.userData.aspect, h, 1); if (o.userData.dot) o.scale.setScalar(h * 0.14); });
-  }
+  /* labels are the same height on screen in every close-up, about 13 to 16 px, near or far, and stay that size when you zoom in */
+  function tagHeight() { var H = host.clientHeight || 360; return clamp(H * 0.045, 12.5, 16) / H * 2; } // as a share of half the picture height
   var yaw0 = opt.yaw == null ? -0.65 : opt.yaw, pitch0 = opt.pitch == null ? 0.42 : opt.pitch, d0 = R / Math.sin(15 * Math.PI / 180) * 0.92;
   var yaw = yaw0, pitch = pitch0, dist = d0, spin = !RM && opt.spin !== false;
   /* on a phone the stage is squarer than it was drawn for, so the camera backs off to keep the sides in view */
@@ -512,7 +527,7 @@ CNC.Mini = function (host, build, opt) {
   var dead = false, raf = 0, last = performance.now(), first = true;
   function frame(now) {
     if (dead) return; var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)) || 0; last = now;
-    if (seen) { if (spin) yaw = yaw0 + 0.45 * Math.sin((now / 1000) * 0.5); if (opt.tick) opt.tick(dt); tagsUpdate(); tagSize(); place(); if (tags.visible && labels.length) { tagsLayout(first); first = false; } renderer.render(scene, cam); }
+    if (seen) { if (spin) yaw = yaw0 + 0.45 * Math.sin((now / 1000) * 0.5); if (opt.tick) opt.tick(dt); tagsUpdate(); place(); if (tags.visible && labels.length) { tagsLayout(first); first = false; } renderer.render(scene, cam); }
     raf = requestAnimationFrame(frame);
   }
   this.look = function (y, p, k) { spin = false; yaw = y; pitch = p; dist = d0 * k; };

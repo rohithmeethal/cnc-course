@@ -55,20 +55,10 @@
 <div class="note why"><b>What the lead decides</b><p>A small lead means fine resolution and lots of pushing force but low top speed. A large lead is the reverse. 5 mm is a middle choice: your 200-step motor gives 0.025 mm per full step, far finer than wood needs, with plenty of force.</p></div>
 <h2>How the ends are held</h2>
 <p>The screw has to be held so that it can spin freely but cannot move along its own length. If it could shift even 0.05 mm lengthwise, the whole axis would shift with it.</p>
-<figure><svg viewBox="0 0 720 190" role="img" aria-label="A ball screw held by a fixed bearing pair at the motor end and a floating bearing at the far end" style="color:var(--ink)">
-<rect x="20" y="62" width="70" height="66" rx="5" fill="var(--ink)"/><text x="55" y="150" text-anchor="middle" font-size="12">Motor</text>
-<rect x="96" y="80" width="30" height="30" fill="var(--warn)"/><text x="111" y="126" text-anchor="middle" font-size="12">Coupler</text>
-<rect x="90" y="89" width="570" height="12" fill="var(--steel)" stroke="var(--ink)"/>
-<rect x="140" y="56" width="64" height="78" rx="4" fill="var(--part)"/><rect x="150" y="70" width="18" height="50" fill="var(--panel2)" stroke="var(--ink)"/><rect x="174" y="70" width="18" height="50" fill="var(--panel2)" stroke="var(--ink)"/>
-<rect x="208" y="82" width="14" height="26" fill="var(--accent)"/>
-<text x="172" y="46" text-anchor="middle" font-size="13" font-weight="600">Fixed end</text><text x="172" y="150" text-anchor="middle" font-size="12">2 × 7001 angular contact</text><text x="172" y="166" text-anchor="middle" font-size="12">clamped by the FM12 lock nut</text>
-<rect x="390" y="72" width="70" height="46" rx="4" fill="var(--accent)"/><text x="425" y="100" text-anchor="middle" font-size="12" style="fill:var(--accent-ink)">Ball nut</text>
-<rect x="610" y="62" width="44" height="66" rx="4" fill="var(--part)"/><rect x="623" y="74" width="18" height="42" fill="var(--panel2)" stroke="var(--ink)"/>
-<text x="632" y="46" text-anchor="middle" font-size="13" font-weight="600">Floating end</text><text x="632" y="150" text-anchor="middle" font-size="12">1 × 6000 bearing</text><text x="632" y="166" text-anchor="middle" font-size="12">free to slide lengthwise</text>
-<line x1="250" y1="30" x2="330" y2="30" stroke="var(--x)" stroke-width="2.5"/><polygon points="250,30 260,25 260,35" fill="var(--x)"/><polygon points="330,30 320,25 320,35" fill="var(--x)"/><text x="290" y="22" text-anchor="middle" font-size="12">push and pull taken here</text>
-</svg><figcaption>One end is fixed, the other floats. The fixed end takes all the push and pull along the screw, which is called thrust. The floating end only stops the far end from waving about.</figcaption></figure>
+<div data-w="ends3d"><p class="cap">Interactive: How the screw ends are held. A shortened Y ball screw. Pull it apart, cut it open, warm it up. It appears when the page has loaded.</p></div>
+<p>One end is fixed, the other floats. The fixed end takes all the push and pull along the screw, which is called thrust. The floating end only stops the far end from waving about. On your machine the fixed ends are at the back for the two Y screws, at the left for X and at the top for Z: always the end with the motor.</p>
 <ul>
-<li><b>Fixed end, at the motor.</b> A pair of 7001 angular contact bearings, mounted facing each other and squeezed together by the FM12 lock nut. Angular contact bearings are made to take force along the shaft. Squeezing the pair removes all end play.</li>
+<li><b>Fixed end, at the motor.</b> A pair of 7001 angular contact bearings, mounted back to back and squeezed together by the FM12 lock nut. The letters DB in the parts list mean exactly that: a pair ground to be mounted back to back, so fit them with the wide faces of the outer rings touching. Angular contact bearings are made to take force along the shaft. Squeezing the pair removes all end play.</li>
 <li><b>Floating end.</b> A single 6000 deep-groove bearing that supports the screw sideways but lets it slide lengthwise.</li>
 </ul>
 <div class="note why"><b>Why not fix both ends?</b><p>Aluminium and steel expand by different amounts when they warm up. Over 1.4 m and a 10 °C change, the frame grows about 0.15 mm more than the screw. If both ends were clamped, that difference would stretch the screw or crush the bearings. Letting one end float gives the difference somewhere to go.</p></div>
@@ -94,6 +84,7 @@
 <script src="../../js/w-adv.js"></script>
 <script src="../../js/w-3d.js"></script>
 <script src="../../js/w-ref.js"></script>
+<script src="../../js/w-bench.js"></script>
 <script src="../../js/l-basics.js"></script>
 <script src="../../js/l-mech.js"></script>
 <script src="../../js/l-elec.js"></script>

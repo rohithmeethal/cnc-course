@@ -36,6 +36,8 @@ An upcut bit pulls chips and the workpiece upward. A downcut bit pushes both dow
 
 The collet is a slotted steel sleeve. Tightening the nut squeezes it around the shank. It must match the shank diameter exactly. A 6.35 mm (1/4 inch) shank in a 6 mm collet will not go in, and a 6 mm shank in a 6.35 mm collet will seem to hold and then slip or run off-centre. The two are easy to confuse, so keep them apart and label them.
 
+> On the web page: Interactive: How a collet grips the bit. The nose of a spindle, cut open. Tighten the nut and watch the collet close.
+
 - Insert the shank until at least three quarters of the collet length is filled, but not bottomed out against the spindle.
 - Keep stick-out as short as the cut allows. Twice the stick-out means eight times the bending.
 - Blow dust out of the collet and nut every time. A grain of dust under the collet makes the bit run out of true.

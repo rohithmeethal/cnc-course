@@ -21,6 +21,8 @@ The kit leaves the cutting motor to you. There are two sensible choices, and one
 
 *Prices are rough late-2026 ranges. Check current listings.*
 
+> On the web page: Interactive: Two motors, one 65 mm clamp. A trim router and a 1.5 kW spindle, to the same scale, in the clamp of your Z axis.
+
 ## What a VFD is
 
 A spindle motor is a three-phase induction motor wound for high frequency. Its speed follows the frequency of the electricity it is fed: 400 Hz gives 24,000 rpm, 200 Hz gives 12,000 rpm. A variable frequency drive takes your ordinary 230 V single-phase mains and manufactures three-phase power at whatever frequency you ask for. The controller can tell the VFD what speed to run, so the `S` word in G-code finally does something.
