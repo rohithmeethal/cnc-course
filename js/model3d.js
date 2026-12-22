@@ -81,7 +81,7 @@ CNC.Model = function (host, opt) {
   host.appendChild(renderer.domElement);
   var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1.45, 0.05, 30);
   scene.add(new T.HemisphereLight(0xffffff, 0x6b7785, 0.85));
-  var sun = new T.DirectionalLight(0xffffff, 0.65); sun.position.set(2, 4, 3); scene.add(sun);
+  var sun = new T.DirectionalLight(0xffffff, 0.55); sun.position.set(2, 4, 3); scene.add(sun);
 
   var meshes = [];
   var G = { base: new T.Group(), gantry: new T.Group(), car: new T.Group(), zs: new T.Group() };
@@ -381,8 +381,8 @@ CNC.Mini = function (host, build, opt) {
   var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); host.appendChild(renderer.domElement);
   var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1.45, 0.005, 20), root = new T.Group(), tags = new T.Group(); scene.add(root); scene.add(tags);
-  scene.add(new T.HemisphereLight(0xffffff, 0x6b7785, 0.9));
-  var sun = new T.DirectionalLight(0xffffff, 0.6); sun.position.set(2, 4, 3); scene.add(sun);
+  scene.add(new T.HemisphereLight(0xffffff, 0x6b7785, 0.8));
+  var sun = new T.DirectionalLight(0xffffff, 0.55); sun.position.set(2, 4, 3); scene.add(sun);
   var disposables = [];
   function add(geo, col) {
     var m = new T.Mesh(geo, new T.MeshLambertMaterial({ color: col }));
