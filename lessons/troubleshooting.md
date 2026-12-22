@@ -8,9 +8,9 @@ Most faults on a DIY router come from a short list of causes. Check the cheap, l
 
 ### Cuts are the wrong size by the same amount every time
 
-1. Steps per mm not calibrated: run the calibration move and correct the setting.
-2. Bit diameter in CAM does not match the real bit. Measure the bit with calipers.
-3. Toolpath is on the wrong side of the line (on-line instead of outside).
+1. Bit diameter in CAM does not match the real bit. Measure the bit with calipers.
+2. Toolpath is on the wrong side of the line (on-line instead of outside).
+3. The error grows with the size of the part? Then it is the steps per mm. Run the calibration move and correct the setting.
 
 ### Position drifts during a job, and cuts shift sideways
 

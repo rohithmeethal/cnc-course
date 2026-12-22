@@ -40,7 +40,7 @@ W('checklist', function (host, d) {
 
 /* Kept on CNC so tools/build-pages.js can also write it into the static pages. */
 CNC.FAULTS = {
-  'Cuts are the wrong size by the same amount every time': ['Steps per mm not calibrated: run the calibration move and correct the setting.', 'Bit diameter in CAM does not match the real bit. Measure the bit with calipers.', 'Toolpath is on the wrong side of the line (on-line instead of outside).'],
+  'Cuts are the wrong size by the same amount every time': ['Bit diameter in CAM does not match the real bit. Measure the bit with calipers.', 'Toolpath is on the wrong side of the line (on-line instead of outside).', 'The error grows with the size of the part? Then it is the steps per mm. Run the calibration move and correct the setting.'],
   'Position drifts during a job, and cuts shift sideways': ['Lost steps: feed rate or acceleration too high for the motor torque. Lower both by a third.', 'Driver current set too low, or driver overheating and cutting out.', 'A coupler clamp screw is loose, so the motor shaft slips inside it. Mark shaft and coupler with a pen line, run the job, and see if the lines still meet.', 'Electrical noise causing extra pulses: check shielding and keep signal wires away from the spindle cable.'],
   'Circles come out slightly flat or oval': ['Backlash: check for a loose ball nut bracket, loose FM12 lock nut or a loose coupler.', 'One axis is miscalibrated compared with the other.', 'The gantry is not square to the Y axis: re-square it.'],
   'Rectangles come out as parallelograms': ['Gantry racked: one Y side is ahead of the other. Square it, then home with a switch on each side.', 'Check the diagonals of the base frame as well.'],

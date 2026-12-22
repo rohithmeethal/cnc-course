@@ -64,6 +64,8 @@ Each driver has a row of small switches. They set the motor current and the micr
 
 > On the web page: Interactive: Driver switches and what they do. Set the motor current and the microstepping, then send pulses. The table is from a common DM542.
 
+Send pulses at two different microstep settings. The same 200 pulses turn the shaft half as far when you double the pulses per turn.
+
 For your 3 A motors, pick the setting whose RMS value is at or just under 3 A. The table on the driver shows two columns, peak and RMS. RMS is the steady, heating value of the current and is the one to match to the motor's rating. On a DM542 that is the 4.2 A peak, 3.0 A RMS row. If the motors are too hot to keep a hand on after an hour, go one setting lower. For microstepping, 1600 pulses per turn (1/8) is a good balance.
 
 ## Limit switches: wire them normally closed

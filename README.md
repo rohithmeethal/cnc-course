@@ -4,7 +4,7 @@ An interactive, beginner-to-advanced course on building, using and maintaining a
 
 **Live course: <https://cnc.rohu.in>**
 
-The course has 32 lessons in 6 parts. Almost every lesson has something to play with: a 3D model of the whole machine, 3D benches for ball screws, rails, steppers, backlash, racking, homing and tool changing, a G-code viewer, a wiring map, calculators and quizzes. Jargon is explained on first use, and dotted words open a short definition when tapped.
+The course has 32 lessons in 6 parts. Almost every lesson has something to play with: a 3D model of the whole machine, 3D benches for ball screws, rails, steppers, driver switches, backlash, racking, homing, setting zero, collets and tool changing, a G-code simulator that carves a 3D board, a wiring map, calculators and quizzes. Jargon is explained on first use, and dotted words open a short definition when tapped.
 
 Every lesson has its own address, for example <https://cnc.rohu.in/lessons/ballscrews/>, and a plain Markdown copy at <https://cnc.rohu.in/lessons/ballscrews.md>. AI agents can start from <https://cnc.rohu.in/llms.txt>.
 
@@ -30,9 +30,9 @@ You need an internet connection the first time, because three.js (r128) and the 
 | `course.css` | All styles, with light and dark themes driven by CSS variables. |
 | `js/core.js` | Router, lesson and widget registry, quizzes, progress, shared helpers. |
 | `js/gloss.js` | Glossary (`CNC.GLOSS`) behind the tap-to-explain words. |
-| `js/kit3d.js` | The single source of 3D parts (`CNC.kit`) and the full machine (`CNC.assemble`). |
+| `js/kit3d.js` | The single source of 3D parts (`CNC.kit`) and the full machine (`CNC.assemble`). `CNC.GEO` holds the machine's main dimensions, taken from the maker's published CAD model. |
 | `js/model3d.js` | The main 3D machine model (`CNC.Model`), the close-up stage used by the benches (`CNC.Mini`) and the helpers every 3D widget starts from (`stage3d`, `mini3d`, `model3d`). |
-| `js/w-*.js` | Interactive widgets (simulators, calculators, charts). |
+| `js/w-*.js` | Interactive widgets (simulators, calculators, charts). `w-3d.js` and `w-bench.js` hold the 3D benches. |
 | `js/l-*.js` | Lesson text, one file per part of the course. |
 | `tools/build-pages.js` | Writes the generated files listed below. Needs Node.js, no packages. |
 | `lessons/`, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt` | **Generated, do not edit by hand.** One static page and one Markdown copy per lesson, plus the files search engines and AI agents look for. |
@@ -65,7 +65,7 @@ A few rules keep the course consistent:
 
 - **Write for a complete beginner.** Do not assume a term is known. Define it on first use and add it to `js/gloss.js`.
 - **Keep lesson ids stable.** Links and saved progress depend on them. Progress is stored in the browser under the key `htmcnc-course-v1`, so do not rename that key.
-- **Reuse the shared 3D parts.** Add or change a part in `js/kit3d.js`, never inside a single widget, so every model shows the same detail.
+- **Reuse the shared 3D parts.** Add or change a part in `js/kit3d.js`, never inside a single widget, so every model shows the same detail. Take machine positions from `CNC.GEO` and do not type them in again.
 - **Start a 3D widget from the helpers.** `stage3d` lays out the frame, `mini3d` builds a close-up and `model3d` the whole machine. They handle labels (one size on screen everywhere), phone screens, the missing-3D message and pausing off screen, so a widget only describes its parts.
 - **Prefer 3D for anything physical.** Charts, the G-code top view, the wiring map and the calculators are 2D on purpose.
 - **Keep the machine assumptions consistent**: 1/8 microstepping at 320 steps/mm, a 36 V 10 A supply with DM542 drivers, grblHAL or FluidNC, a fourth limit switch for Y auto-squaring, a 65 mm spindle mount, and a fixed tool setter as the realistic tool-change target.

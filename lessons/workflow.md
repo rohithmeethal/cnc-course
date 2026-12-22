@@ -59,6 +59,8 @@ The most common beginner mistake is forgetting that G-code steers the *centre* o
 
 > On the web page: Interactive: Which side of the line? You drew a 100 × 60 mm rectangle. The bit has cut right through the board.
 
+Lift the piece out and compare it with the dark outline. Then say you want the hole instead, and see which side of the line gives you the right size.
+
 ## Things you set for every toolpath
 
 - **Tool.** Type, diameter and number of flutes. Measure the real diameter.

@@ -70,7 +70,7 @@ Carbide bits do not last for ever, and a blunt bit does more damage than a broke
 - Burn marks or fuzz with settings that used to cut cleanly.
 - A louder, harsher sound at the same feed.
 - A shiny rounded line along the cutting edge where it used to be sharp, or tiny chips out of the edge. Look with a phone camera zoomed in.
-- Parts coming out slightly oversize in pockets and undersize outside, because a worn bit is thinner than it was.
+- Pockets coming out slightly too small and outside shapes slightly too big, because a worn bit is thinner than it was.
 
 As a rough guide, a decent 6 mm carbide bit cuts some hundreds of metres in plywood and less in MDF and laminates. Keep bits in their plastic tubes. Carbide edges chip when they knock against each other in a drawer.
 

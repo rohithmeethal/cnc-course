@@ -99,6 +99,7 @@ L({ id: 'wiring', title: 'Wiring it up', level: 'core', mins: 13,
 <h2>Setting the driver</h2>
 <p>Each driver has a row of small switches. They set the motor current and the microstepping. The table for decoding them is printed on the driver's case.</p>
 <div data-w="dip"></div>
+<p>Send pulses at two different microstep settings. The same 200 pulses turn the shaft half as far when you double the pulses per turn.</p>
 <p>For your 3 A motors, pick the setting whose RMS value is at or just under 3 A. The table on the driver shows two columns, peak and RMS. RMS is the steady, heating value of the current and is the one to match to the motor's rating. On a DM542 that is the 4.2 A peak, 3.0 A RMS row. If the motors are too hot to keep a hand on after an hour, go one setting lower. For microstepping, 1600 pulses per turn (1/8) is a good balance.</p>
 <h2>Limit switches: wire them normally closed</h2>
 <p>A switch has three terminals: common (C), normally open (NO) and normally closed (NC). Use C and NC. Current flows through the switch all the time and stops when the switch is pressed.</p>
@@ -163,6 +164,7 @@ L({ id: 'homing', title: 'Limit switches, homing and zero', level: 'core', mins:
 <li><b>Touch plate.</b> A metal plate of known thickness sits on the stock, wired to the controller's probe input, with a clip on the bit. The probe command lowers Z slowly until bit and plate make electrical contact, and the controller sets Z to the plate thickness. Accurate to a few hundredths, the same every time, and costs a few hundred rupees.</li>
 <li><b>Fixed tool setter.</b> For when you change bits during a job. Covered in <a href="#tool-changing">the tool changing lesson</a>.</li>
 </ol>
+<p>Try it below. Then untick the box and set zero again: forgetting the plate thickness is the classic touch plate mistake.</p>
 <div data-w="zero3d"></div>
 <div class="note why"><b>Top of stock or top of spoilboard?</b><p>You can set Z zero on the top of the material or on the spoilboard under it. Top is natural for engraving and pockets, where depth from the surface matters. Spoilboard is better for cutting parts out of sheet, because the final pass then ends exactly at the table whatever the real sheet thickness is, and "18 mm" plywood is rarely 18.0 mm. Whichever you choose must match what you told the CAM software.</p></div>
 <h2>Switch types</h2>
@@ -214,6 +216,7 @@ L({ id: 'workflow', title: 'From drawing to toolpath: CAD and CAM', level: 'core
 <h2>The bit has width</h2>
 <p>The most common beginner mistake is forgetting that G-code steers the <i>centre</i> of the bit, and the bit removes material half its diameter either side of that. CAM handles it for you, but only if you tell it which side of the line to cut.</p>
 <div data-w="offset"></div>
+<p>Lift the piece out and compare it with the dark outline. Then say you want the hole instead, and see which side of the line gives you the right size.</p>
 <h2>Things you set for every toolpath</h2>
 <ul>
 <li><b>Tool.</b> Type, diameter and number of flutes. Measure the real diameter.</li>

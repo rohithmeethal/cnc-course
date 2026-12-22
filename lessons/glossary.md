@@ -54,6 +54,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **ATC**: Automatic tool changer. A spindle that can release and grip tool holders by itself, plus a rack of holders.
 - **AWG**: American wire gauge. A wire thickness number: a smaller number is a thicker wire. 18 AWG is about 0.8 mm², 22 AWG about 0.3 mm².
 - **Axis**: One direction of controlled movement: X, Y or Z.
+- **Back to back**: Two angular contact bearings mounted facing opposite ways, so that one takes the push along a shaft and the other takes the pull.
 - **Backlash**: Lost motion when an axis reverses direction, caused by a small gap somewhere in the drive.
 - **Ball nose**: A bit with a rounded, half-ball tip. Used for 3D carving.
 - **Ball nut**: The nut of a ball screw. It is bolted to the part that has to move.
@@ -61,6 +62,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **Bit**: The cutting tool held in the spindle. Also called a cutter, a tool or an end mill.
 - **CAD**: Computer-aided design. Drawing the part.
 - **CAM**: Computer-aided manufacturing. Turning the drawing into toolpaths and G-code.
+- **Carbide**: A very hard, brittle material used for the cutting edges of router bits. It stays sharp far longer than steel and chips if dropped.
 - **Carriage**: The plate that slides along the gantry on the X rails and carries the Z axis.
 - **Chatter**: Vibration between bit and work during a cut. It squeals, leaves a rippled surface and breaks bits.
 - **Chip load**: The thickness of material each cutting edge removes per turn. Feed ÷ (rpm × flutes).
@@ -93,6 +95,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **Feed hold**: A pause button in the sender. Motion slows to a clean stop and can be resumed without losing position.
 - **Feed override**: A control in the sender that speeds up or slows down the programmed feed rate while the job runs.
 - **Feed rate**: How fast the tool moves through the material, in mm per minute.
+- **Ferrule**: A small metal sleeve crimped onto the end of a stranded wire so that a screw terminal holds every strand.
 - **Firmware**: The program that runs inside the controller board, such as GRBL, grblHAL or FluidNC.
 - **Fixed end**: The end of a ball screw held by a pair of bearings so it cannot move lengthwise. On this machine it is the motor end.
 - **Flange**: A flat rim. On an I-beam, the flat top and bottom. On a ball nut, the round plate with bolt holes.
@@ -128,6 +131,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **NEMA 23**: A motor size standard: a 57 mm square mounting face.
 - **Normally closed**: A switch contact that passes current when untouched and breaks it when pressed. Written NC.
 - **Normally open**: A switch contact that passes no current until it is pressed. Written NO.
+- **Nut housing**: The printed block that holds a ball nut and passes its push to the part that has to move.
 - **O-flute**: A bit with a single, wide, polished flute. It makes big chips and is used for plastics and aluminium.
 - **Onion skin**: A very thin layer left at the bottom of a cut-out so the part stays in the sheet. It is cut with a knife afterwards.
 - **Open loop**: A system that sends commands without checking the result. Ordinary steppers are open loop: nothing measures where they really are.
@@ -148,6 +152,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **Repeatability**: How closely the machine returns to the same spot every time.
 - **Resolution**: The smallest move the controller can ask for.
 - **Resonance**: A speed at which a stepper motor shakes in time with its own steps. It gets rough and loud there and can lose steps. Microstepping smooths it out.
+- **RMS**: The steady, heating value of a current that rises and falls. For a stepper driver it is about 0.7 of the peak value.
 - **rpm**: Revolutions per minute: how many full turns in one minute.
 - **Runout**: Wobble of the bit as it spins. It makes cuts wider than the bit and wears one edge faster.
 - **Safe height**: The Z height the bit lifts to for rapid moves between cuts. It must clear the work and the clamps.
@@ -169,6 +174,7 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **Stock**: The piece of raw material you cut the part from.
 - **Surfacing**: Skimming a wide flat area with a large bit so it becomes flat and parallel to the machine's motion.
 - **Tabs**: Small bridges of material left uncut so a part stays attached to the sheet until you break it free.
+- **Taper**: A cone-shaped fit. Pushing the two parts together along the axis centres them and grips them, as in a collet or a tool holder.
 - **Thread locker**: A liquid put on bolt threads that sets and stops the bolt shaking loose. The blue, medium-strength kind can still be undone with hand tools.
 - **Thrust**: Force along the length of a shaft, pushing or pulling it endways.
 - **T-nut**: A small nut shaped to sit inside the slot of an extrusion. A bolt through a bracket screws into it and clamps the bracket to the bar.
