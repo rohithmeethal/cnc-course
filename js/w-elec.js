@@ -52,7 +52,7 @@ W('wiring', function (host) {
   var body = frame(host, 'Wiring map for one axis', 'Click a wire group or a box to see what it carries and the rule for wiring it');
   var K = {
     mains: ['Mains in: 230 V AC', 'Live, neutral and earth from the wall to the power supply, through a fuse or MCB and a 30 mA RCCB. Earth must reach the supply case and the metal frame of the machine. This is the only part that can kill you: unplug before you touch it.'],
-    dc: ['Motor power: 36 V DC', 'Thick wires (1.5 mm² or 16 AWG) from the supply to each driver. Run a separate pair from the supply to every driver (a star), never driver to driver in a chain. Never unplug this while powered.'],
+    dc: ['Motor power: 36 V DC', 'Wires of 0.75 to 1 mm² (18 AWG) or thicker from the supply to each driver. Run a separate pair from the supply to every driver (a star), never driver to driver in a chain. Never unplug this while powered.'],
     sig: ['STEP, DIR and ENABLE signals', 'Thin 5 V signal wires from the controller to the driver inputs PUL, DIR and ENA. Each has a + and a − terminal. A common way: join all the + terminals to the controller\'s 5 V, and take each − to its controller pin. Keep these away from motor and spindle cables.'],
     mot: ['Motor phases: A+ A− B+ B−', 'Four wires, two per coil. Use the 18 AWG 4-core shielded cable from the kit. Find coil pairs with a multimeter: the two wires of one coil show a few ohms between them. Never disconnect a motor while the driver is powered. It destroys drivers.'],
     lim: ['Limit switch', 'Two-core shielded cable (22 AWG in the kit) to a controller input. Wire it normally closed (NC): the signal is present all the time and disappears when the switch is hit. A broken wire then looks like a triggered switch, and the machine stops instead of crashing.'],
@@ -87,8 +87,7 @@ W('wiring', function (host) {
 
 W('dip', function (host) {
   var body = frame(host, 'Driver DIP switches', 'Set motor current and microstepping. Example table from a common DM542');
-  var sw = [0, 1, 0, 0, 0, 0, 1, 1]; // true = ON. Default: 3.76 A peak, half current, 1600 pulses/rev
-  sw = [true, false, false, false, false, false, true, true];
+  var sw = [false, false, false, false, false, false, true, true]; // true = ON. Default: 4.20 A peak (3.0 A RMS), half current when idle, 1600 pulses per turn
   var dip = el('<div class="dip" style="margin:22px 0 0"></div>'), read = el('<div class="read"></div>');
   var CUR = [[1.00, 0.71], [1.46, 1.04], [1.91, 1.36], [2.37, 1.69], [2.84, 2.03], [3.31, 2.36], [3.76, 2.69], [4.20, 3.00]];
   var MS = [0, 400, 800, 1600, 3200, 6400, 12800, 25600, 1000, 2000, 4000, 5000, 8000, 10000, 20000, 25000];
@@ -105,39 +104,3 @@ W('dip', function (host) {
   calc();
 });
 
-W('homing', function (host) {
-  var body = frame(host, 'Homing and work zero', 'Run a homing cycle, then click the table to jog and set a work zero');
-  var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
-  var c = canvas(row.firstChild, 600, 430), ctx = c.ctx, pan = row.lastChild;
-  var p = { x: 700, y: 520, z: -60 }, tgt = null, ph = 0, homed = false, wz = { x: 0, y: 0, z: 0 }, msg = 'The machine has just been switched on. It has no idea where its axes are.';
-  var bs = el('<div class="btns"></div>'); pan.appendChild(bs);
-  button(bs, 'Run homing cycle', function () { ph = 1; tgt = null; });
-  button(bs, 'Set work zero here', function () { wz = { x: p.x, y: p.y, z: p.z }; msg = 'Work zero stored. The offset from machine zero is saved as G54, so it survives a power cut as long as you home again.'; lp.kick(); }, true);
-  var read = el('<div class="read" aria-live="polite"></div>'); pan.appendChild(read);
-  var k = 480 / 1220, ox = 70, oy = 400; function X(x) { return ox + x * k; } function Y(y) { return oy - y * k * 0.72; }
-  c.cv.style.cursor = 'crosshair';
-  c.cv.addEventListener('click', function (e) { if (ph) return; var r = c.cv.getBoundingClientRect(), mx = (e.clientX - r.left) * c.w / r.width, my = (e.clientY - r.top) * c.h / r.height; tgt = { x: clamp((mx - ox) / k, 0, 1220), y: clamp((oy - my) / (k * 0.72), 0, 1220) }; if (!homed) msg = 'You can jog before homing, but the numbers mean nothing yet and soft limits cannot protect you.'; lp.kick(); });
-  function mv(a, to, sp, dt) { var d = to - p[a]; if (Math.abs(d) <= sp * dt) { p[a] = to; return true; } p[a] += Math.sign(d) * sp * dt; return false; }
-  var lp = loop(function (t, dt) {
-    if (ph === 1) { msg = '1. Z goes up first, so the bit is clear of clamps and work, until it touches the Z switch.'; if (mv('z', 0, 90, dt)) ph = 2; }
-    else if (ph === 2) { msg = '2. X and Y travel quickly toward their switches (the seek pass).'; var a = mv('x', 0, 520, dt), b = mv('y', 0, 520, dt); if (a && b) ph = 3; }
-    else if (ph === 3) { msg = '3. Each axis backs off a few millimetres.'; var a3 = mv('x', 40, 120, dt), b3 = mv('y', 40, 120, dt), c3 = mv('z', -12, 60, dt); if (a3 && b3 && c3) ph = 4; }
-    else if (ph === 4) { msg = '4. It creeps back slowly and stops the instant the switch clicks. Slow means repeatable: within a few hundredths of a millimetre every time.'; var a4 = mv('x', 0, 22, dt), b4 = mv('y', 0, 22, dt), c4 = mv('z', 0, 8, dt); if (a4 && b4 && c4) ph = 5; }
-    else if (ph === 5) { msg = '5. It pulls off 3 mm so the switches are not left pressed. The point where the switches clicked is machine zero, so from now on every position is known.'; var a5 = mv('x', 3, 20, dt), b5 = mv('y', 3, 20, dt), c5 = mv('z', -3, 10, dt); if (a5 && b5 && c5) { ph = 0; homed = true; } }
-    else if (tgt) { var a6 = mv('x', tgt.x, 700, dt), b6 = mv('y', tgt.y, 700, dt); if (a6 && b6) tgt = null; }
-    var C = cols(); ctx.clearRect(0, 0, c.w, c.h);
-    ctx.fillStyle = C.mdf; ctx.globalAlpha = 0.5; ctx.fillRect(X(0), Y(1220), 1220 * k, 1220 * k * 0.72); ctx.globalAlpha = 1; ctx.strokeStyle = C.ink2; ctx.lineWidth = 1; ctx.strokeRect(X(0), Y(1220), 1220 * k, 1220 * k * 0.72);
-    ctx.fillStyle = C.warn; ctx.fillRect(X(0) - 16, Y(0) - 4, 12, 12); ctx.fillRect(X(0) - 2, Y(0) + 6, 12, 12); label(ctx, 'X and Y switches', X(0) + 16, Y(0) + 18, C.ink2, 'left', 12);
-    label(ctx, 'Table from above. Front of the machine is at the bottom.', X(0), 18, C.ink2, 'left', 12);
-    // gantry and tool
-    ctx.fillStyle = C.part; ctx.globalAlpha = 0.85; ctx.fillRect(X(0) - 30, Y(p.y) - 9, 1220 * k + 60, 18); ctx.globalAlpha = 1;
-    ctx.fillStyle = C.x; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 9, 0, 7); ctx.fill(); ctx.fillStyle = C.panel; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 3, 0, 7); ctx.fill();
-    // work zero marker
-    ctx.strokeStyle = C.accent; ctx.lineWidth = 2; var wx = X(wz.x), wy = Y(wz.y); ctx.beginPath(); ctx.arc(wx, wy, 9, 0, 7); ctx.moveTo(wx - 14, wy); ctx.lineTo(wx + 14, wy); ctx.moveTo(wx, wy - 14); ctx.lineTo(wx, wy + 14); ctx.stroke(); label(ctx, 'work zero', wx + 14, wy - 10, C.accent, 'left', 12);
-    // Z strip
-    var zx = 576; ctx.strokeStyle = C.ink2; ctx.lineWidth = 1; ctx.strokeRect(zx - 8, 60, 16, 260); ctx.fillStyle = C.warn; ctx.fillRect(zx - 8, 50, 16, 8);
-    ctx.fillStyle = C.z; ctx.fillRect(zx - 8, 60 + (-p.z) * 2, 16, 30); label(ctx, 'Z', zx, 40, C.z, 'center', 13);
-    var dash = homed ? function (v) { return fx(v, 1).replace('-', '\u2212') + '</span>'; } : function () { return '?</span>'; }, nb = '<span style="white-space:nowrap">';
-    read.innerHTML = '<p style="margin:0 0 6px">' + msg + '</p><dl class="kv"><dt>Machine position</dt><dd>' + nb + 'X' + dash(p.x) + ' ' + nb + 'Y' + dash(p.y) + ' ' + nb + 'Z' + dash(p.z) + '</dd><dt>Work position (G54)</dt><dd>' + nb + 'X' + dash(p.x - wz.x) + ' ' + nb + 'Y' + dash(p.y - wz.y) + ' ' + nb + 'Z' + dash(p.z - wz.z) + '</dd><dt>State</dt><dd class="' + (homed ? 'ok' : 'mid') + '" style="font-family:inherit">' + (ph ? 'homing' : homed ? 'homed' : 'not homed') + '</dd></dl>';
-  });
-});

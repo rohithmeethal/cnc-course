@@ -147,6 +147,7 @@ L({ id: 'materials', title: 'Materials and starting settings', level: 'core', mi
     { q: 'Acrylic chips are coming off as a sticky melted string. You should:', a: ['Slow the feed down', 'Use a single O-flute, feed faster or lower the rpm', 'Cut deeper'], c: 1, why: 'Melting means too much rubbing and too little chip. Bigger chips carry the heat away.' },
     { q: 'Why measure a sheet instead of trusting its label?', a: ['Shops always lie', 'Nominal thickness varies by a millimetre or more, which changes cut depth and joint fit', 'Calipers need exercise'], c: 1, why: 'An "18 mm" sheet is often 16.5 to 18.5 mm. Slots, pockets and through cuts all depend on the real figure.' }
   ] });
+
 L({ id: 'spindles', title: 'Trim router or VFD spindle', level: 'core', mins: 10,
   lede: 'The kit leaves the cutting motor to you. There are two sensible choices, and one detail that lets you start cheap and upgrade without rebuilding anything.',
   html: `

@@ -80,10 +80,12 @@ L({ id: 'toolkit', title: 'Tools, bolts and printed parts', level: 'core', mins:
     { q: 'A bolt into a T-nut feels tight but the bracket still wiggles. The most likely cause is:', a: ['The bolt is too short', 'The hammer-head nut did not turn, or the bolt is too long and has bottomed out in the slot', 'The extrusion is too hard'], c: 1, why: 'Both faults give a tight-feeling bolt that clamps nothing. Take it out and look.' },
     { q: 'Which printed-part setting adds the most stiffness?', a: ['More perimeters (walls)', 'A brighter colour', 'Faster printing'], c: 0, why: 'The outer walls carry most of the load, so 5 or 6 perimeters matter more than extra infill.' }
   ] });
+
 L({ id: 'assembly', title: 'Assembly and squaring', level: 'core', mins: 14,
   lede: 'A machine is only as accurate as its assembly. The order you tighten things in matters more than how tight they are.',
   html: `
 <p>The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.</p>
+<div class="note"><b>Before this lesson</b><p>The lesson on <a href="#toolkit">tools, bolts and printed parts</a> covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.</p></div>
 <div data-w="m3d-build"></div>
 <h2>Three principles</h2>
 <h3>1. Build from the reference outward</h3>
@@ -124,7 +126,6 @@ L({ id: 'assembly', title: 'Assembly and squaring', level: 'core', mins: 14,
 <div data-w="tram3d"></div>
 <p>Set a lean with the first two sliders, then swing the arm and watch the gap open and close. The readout tells you which way the spindle leans and where to shim. Then press "Make it true" to see what you are aiming for.</p>
 <p>A simple tram tool is a 200 mm rod bent into a Z shape. Shim the spindle mount with strips of aluminium foil or drinks can until the tip just kisses the table at front, back, left and right.</p>
-<div class="note"><b>Before this lesson</b><p>The lesson on <a href="#toolkit">tools, bolts and printed parts</a> covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.</p></div>
 <h2>Final pass</h2>
 <p>Go over every fastener on the machine one more time. Then again after the first few hours of cutting. Printed parts and T-nuts settle, and a bolt that was tight on day one is often loose on day three.</p>
 <div class="take"><h3>Remember</h3><ul>
@@ -318,6 +319,7 @@ L({ id: 'daily-use', title: 'Running the machine day to day', level: 'core', min
     { q: 'After a power cut, why can you often carry on with the same job?', a: ['The motors remember where they were', 'Homing gives back the machine position, and the stored work zero is measured from it', 'The sender guesses'], c: 1, why: 'Machine zero comes from the switches and the work zero is stored as an offset from it, so homing restores both.' },
     { q: 'You have just changed the bit. What must be set again?', a: ['X, Y and Z zero', 'Z zero only', 'Nothing'], c: 1, why: 'A different bit sticks out a different amount. X and Y have not moved.' }
   ] });
+
 L({ id: 'safety', title: 'Safety', level: 'basic', mins: 8,
   lede: 'A CNC router is a 20,000 rpm cutter on a robot that does exactly what the file says, including when the file is wrong. A few habits make it a safe tool.',
   html: `
@@ -427,6 +429,7 @@ L({ id: 'troubleshooting', title: 'Fault finding', level: 'core', mins: 10,
     { q: 'The sender shows Alarm 2 the moment you start a job. What does it mean?', a: ['A limit switch is broken', 'A move in the file would go past the end of travel, so the controller refused it', 'The spindle is too slow'], c: 1, why: 'Alarm 2 is the soft limit. The part, as placed, does not fit inside the travel. Move the work zero or the stock.' },
     { q: 'A fault appears only when the spindle is running. First suspect:', a: ['The G-code file', 'Electrical noise from the spindle or its cable', 'The spoilboard'], c: 1, why: 'A spindle and its cable are the strongest source of electrical noise on the machine.' }
   ] });
+
 L({ id: 'maintenance', title: 'Maintenance and care', level: 'core', mins: 11,
   lede: 'Dust, humidity and vibration work on the machine every day. Fifteen minutes a week keeps it cutting like new for years.',
   html: `

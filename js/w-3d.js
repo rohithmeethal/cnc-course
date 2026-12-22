@@ -1,12 +1,4 @@
 /* 3D versions of the simulations that show a physical mechanism. Built on CNC.Mini (model3d.js). */
-function stage3d(host, title, sub) {
-  var body = frame(host, title, sub), row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
-  return { body: body, st: row.firstChild, pan: row.lastChild };
-}
-function mini3d(st, build, opt) {
-  try { return new CNC.Mini(st, build, opt); } catch (e) { st.innerHTML = '<p class="cap">The 3D view could not start in this browser.</p>'; return null; }
-}
-
 /* ---------- ball screw ---------- */
 W('screw3d', function (host) {
   var U = stage3d(host, 'Ball screw bench', 'Turn the motor and watch the nut travel. SFU1605: 16 mm diameter, 5 mm per turn');
@@ -315,11 +307,11 @@ function bar3d(m, p, q, S, z) { var dx = q[0] - p[0], dy = q[1] - p[1]; m.scale.
 
 /* ---------- gantry racking ---------- */
 W('racking3d', function (host) {
-  var U = stage3d(host, 'Gantry racking', 'The two Y screws are only linked by electronics. Put one side ahead of the other'), pan = U.pan, read = el('<div class="read"></div>'), homing = 0, EX = 12, M, red = [], tt = 0;
+  var U = stage3d(host, 'Gantry racking', 'The two Y screws are only linked by electronics. Put one side ahead of the other'), pan = U.pan, read = el('<div class="read"></div>'), homing = 0, EX = 12, SPAN = 1490, M, red = [], tt = 0; // SPAN: distance between the two Y screws
   var s = sliders(pan, [{ k: 'd', label: 'Right side ahead of left side by', min: -8, max: 8, step: 0.1, val: 4, unit: 'mm', dp: 1 }], function () { homing = 0; show(); });
   button(pan, 'Home with a switch on each side', function () { homing = 1; }, false); pan.appendChild(read);
   function show() {
-    var ang = Math.atan(s.d / 1420), e1 = s.d * 1220 / 1420, dd = Math.SQRT2 * 1000 * s.d / 1420;
+    var ang = Math.atan(s.d / SPAN), e1 = s.d * 1220 / SPAN, dd = Math.SQRT2 * 1000 * s.d / SPAN;
     read.innerHTML = '<dl class="kv"><dt>Gantry skew</dt><dd style="white-space:nowrap">' + fx(ang * 180 / Math.PI, 3) + '°</dd><dt>Error across a 1220 mm cut</dt><dd style="white-space:nowrap" class="' + (Math.abs(e1) > 0.3 ? 'no' : 'ok') + '">' + fx(Math.abs(e1), 2) + ' mm</dd><dt>Diagonals of a 1 m square differ by</dt><dd style="white-space:nowrap">' + fx(Math.abs(dd), 2) + ' mm</dd></dl><p class="cap">The grey outline on the table is the square you asked for. The red outline is the shape the bit really traces: moves along Y follow the straight screws, but moves along X follow the crooked gantry. Every rectangle you cut becomes a parallelogram. Skew is drawn ' + EX + ' times larger than life.</p>';
   }
   mini3d(U.st, function (A) {
@@ -327,10 +319,10 @@ W('racking3d', function (host) {
     A.put(K.limit(), [710, 640, 104], '+y', '+z');
     var Q = [[-290, -290], [290, -290], [290, 290], [-290, 290]];
     for (i = 0; i < 4; i++) { var g = A.box(0, 0, 0, 1, 6, 2, 0x3a424c); bar3d(g, Q[i], Q[(i + 1) % 4], A.S, 59); red.push(A.box(0, 0, 0, 1, 10, 3, 0xd9363e)); }
-    A.tag('Y1 screw and motor', [-738, 776, 80], [-800, 800, 330]); A.tag('Y2 screw and motor', [738, 776, 80], [860, 800, 330]); A.tag('Gantry', [-300, 0, 330], [-420, 0, 560], M.gan); A.tag('Bit', [0, -150, 200], [160, -260, 420], M.car);
+    A.tag('Y1 screw and motor', [-745, 776, 80], [-800, 800, 330]); A.tag('Y2 screw and motor', [745, 776, 80], [860, 800, 330]); A.tag('Gantry', [-300, 0, 330], [-420, 0, 560], M.gan); A.tag('Bit', [0, -150, 200], [160, -260, 420], M.car);
   }, { yaw: -0.3, pitch: 0.82, spin: false, pad: 0.8, tagK: 0.07, aspect: '16 / 12', tick: function (dt) {
     if (homing) { var d = s.d; d -= Math.sign(d) * dt * 3; if (Math.abs(d) < 0.06) { d = 0; homing = 0; } s._set('d', d); show(); }
-    var th = Math.atan(s.d * EX / 1476), S = 0.001, c = Math.cos(th), sn = Math.sin(th);
+    var th = Math.atan(s.d * EX / SPAN), S = 0.001, c = Math.cos(th), sn = Math.sin(th);
     function P(u, g) { return [u * c, g + u * sn]; } // where the bit is for carriage position u and gantry position g
     var Q = [P(-290, -290), P(290, -290), P(290, 290), P(-290, 290)], i; for (i = 0; i < 4; i++) bar3d(red[i], Q[i], Q[(i + 1) % 4], S, 60);
     tt += RM ? 0 : dt * 0.35; var k = tt % 4, f = k % 1, u, g; if (k < 1) { u = -290 + 580 * f; g = -290; } else if (k < 2) { u = 290; g = -290 + 580 * f; } else if (k < 3) { u = 290 - 580 * f; g = 290; } else { u = -290; g = 290 - 580 * f; }

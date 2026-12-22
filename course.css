@@ -134,7 +134,7 @@ a.card{color:var(--ink);text-decoration:none;display:block} a.card:hover{border-
 .m3d canvas{display:block;width:100%;height:100%}
 .m3d .views{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
 .m3d .views button{font-size:12.5px;padding:3px 8px;border:1px solid var(--line);background:var(--panel);border-radius:4px;cursor:pointer}
-.m3d .hint{position:absolute;right:8px;bottom:6px;font-size:12px;color:var(--ink2);pointer-events:none}
+.m3d .hint{position:absolute;right:8px;bottom:6px;color:var(--ink2);pointer-events:none}
 .partlist{display:flex;flex-wrap:wrap;gap:6px}
 .partlist button{font-size:13px;padding:3px 9px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;cursor:pointer}
 .partlist button[aria-pressed=true]{background:var(--hl);color:#221a00;border-color:var(--hl);font-weight:600}
@@ -192,7 +192,7 @@ a.card{color:var(--ink);text-decoration:none;display:block} a.card:hover{border-
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
 .duo>.widget{margin:0}
 
-.dof-stage{max-width:720px;margin:0 auto}
+.dof-stage,.w-solo{width:100%;max-width:720px;margin:0 auto}
 .dof-pan{margin-top:12px}
 .dof-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
 .dof-bar .seg{margin:0}
@@ -238,4 +238,8 @@ a.card{color:var(--ink);text-decoration:none;display:block} a.card:hover{border-
 .steps>li:before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 14px/28px var(--f-display);text-align:center}
 
 .m3d .views button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.m3d .hint{max-width:calc(100% - 16px);text-align:right;font-size:11.5px;line-height:1.3;background:var(--panel2);padding:1px 6px;border-radius:4px;opacity:.9}
+.m3d .hint{max-width:calc(100% - 16px);text-align:right;font-size:11.5px;line-height:1.3;background:var(--panel2);padding:1px 6px;border-radius:4px;opacity:.9;transition:opacity .6s}
+.m3d .hint.seen{animation:hintout .6s 9s forwards}
+.m3d .hint.used{opacity:0;animation:none}
+@keyframes hintout{to{opacity:0}}
+main:focus{outline:none}

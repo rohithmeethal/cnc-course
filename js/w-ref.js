@@ -58,7 +58,7 @@ W('tram3d', function (host) {
   mini3d(U.st, function (A) {
     var C = A.COL, K = A.K;
     A.box(0, 0, -9, 380, 380, 18, C.mdf); A.cyl('z', 0, 0, 0.1, R + 1.2, 0.3, 0x0f8a7e); A.cyl('z', 0, 0, 0.2, R - 1.2, 0.3, C.mdf);
-    G = A.group(); A.into(G);
+    G = A.group(); G.position.y = L * S; A.into(G); // stands on the table from the start, so the camera frames it
     A.box(0, 44, -60, 120, 12, 190, C.alu); A.box(0, 22, -90, 96, 34, 44, C.part); A.box(0, 22, -10, 96, 34, 30, C.part);
     A.put(K.spindle({ bit: false }), [0, 0, -200], '+x', '+z');
     SW = A.group(G); A.into(SW);
@@ -118,8 +118,7 @@ W('maint', function (host) {
   var SETS = CNC.MAINT;
   var body = frame(host, 'Maintenance map', 'Pick an interval. The parts it concerns light up on the machine, and the jobs are listed below it');
   var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
-  var m = null, cur = 'session', pan = row.lastChild;
-  try { m = new CNC.Model(row.firstChild, {}); } catch (e) { row.firstChild.innerHTML = '<p class="cap">The 3D view could not start in this browser. The lists still work.</p>'; }
+  var m = model3d(row.firstChild, {}), cur = 'session', pan = row.lastChild;
   seg(pan, Object.keys(SETS).map(function (k) { return [k, SETS[k][0]]; }), cur, function (v) { cur = v; show(); }, 'Interval');
   var ul = el('<ul class="checks"></ul>'), read = el('<p class="cap" aria-live="polite"></p>'); pan.appendChild(ul); pan.appendChild(read);
   function upd() { var n = $$('input:checked', ul).length, t = SETS[cur][2].length; read.innerHTML = n === t ? '<span class="ok">All ' + n + ' done.</span> Nothing is saved here, so note the date in your maintenance log.' : n + ' of ' + t + ' done.'; }

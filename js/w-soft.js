@@ -124,77 +124,9 @@ W('gcode', function (host) {
   });
 });
 
-/* ---------- bits ---------- */
-W('bits', function (host) {
-  var B = [
-    { k: 'up', n: 'Upcut spiral', use: 'General cutting, pockets, slots, aluminium and plastics.', why: 'The spiral lifts chips up and out of the cut, like a drill. The cut stays clear and cool. The price: it also pulls the top fibres upward, so the top edge of plywood or laminate can fray, and it tries to lift thin sheets off the table.', top: 1, bot: 0 },
-    { k: 'down', n: 'Downcut spiral', use: 'Clean top edges in plywood, veneer and laminate. Shallow pockets and engraving.', why: 'The spiral pushes chips down. The top surface is pressed flat while it is cut, so the top edge is clean, and the sheet is pressed onto the table. The price: chips get packed into the slot, so cut shallower and slower.', top: 0, bot: 1 },
-    { k: 'comp', n: 'Compression', use: 'Cutting plywood and laminated board to shape in one full-depth pass.', why: 'Upcut at the tip, downcut above it. Both faces are pushed toward the middle of the sheet, so both the top and the bottom edge are clean. It only works when the cut is deep enough for the downcut part to reach the top surface.', top: 0, bot: 0 },
-    { k: 'o', n: 'Single O-flute', use: 'Acrylic, PVC foam board, ACP sheet, aluminium.', why: 'One large, polished flute makes one big chip per turn. Big chips carry heat away, which is what stops plastic from melting back onto the bit.', top: 0, bot: 0 },
-    { k: 'ball', n: 'Ball nose', use: '3D carving, reliefs, rounded grooves.', why: 'The round tip can follow a curved surface in any direction and leaves soft ripples instead of steps. Closer passes mean smaller ripples and a longer job.', top: 0, bot: 0 },
-    { k: 'v', n: 'V-bit (60° or 90°)', use: 'Lettering, signs, chamfers, V-carving, fold lines in ACP.', why: 'The deeper it goes, the wider it cuts. CAM uses that to carve letters with sharp inside corners by changing depth as the line gets narrower.', top: 0, bot: 0 },
-    { k: 'surf', n: 'Surfacing bit', use: 'Flattening the spoilboard and slabs.', why: 'A wide, flat cutter that takes a very shallow cut over a large area. It makes the table surface exactly parallel to the way the machine moves.', top: 0, bot: 0 },
-    { k: 'drill', n: 'Drill bit', use: 'Straight holes only.', why: 'A drill cuts at its tip only. It must never be moved sideways in a router. For holes larger than the bit, use an end mill and let CAM spiral it down.', top: 0, bot: 0 }
-  ];
-  var body = frame(host, 'Bit library', 'Pick a bit to see its shape, where the chips go and the cut it leaves');
-  var bar = el('<div class="partlist"></div>'); body.appendChild(bar);
-  var row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
-  var c = canvas(row.firstChild, 560, 330), ctx = c.ctx, info = row.lastChild, cur = B[0];
-  B.forEach(function (b, i) { var bt = el('<button type="button" aria-pressed="' + (i === 0) + '">' + b.n + '</button>'); bt.addEventListener('click', function () { cur = b; $$('button', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === bt); }); show(); lp.kick(); }); bar.appendChild(bt); });
-  function show() { info.innerHTML = '<div class="read"><span class="big">' + cur.n + '</span><p style="margin:4px 0"><b style="font-family:inherit;font-weight:600">Use it for.</b> ' + cur.use + '</p><p style="margin:4px 0"><b style="font-family:inherit;font-weight:600">How it works.</b> ' + cur.why + '</p></div>'; }
-  show();
-  var lp = loop(function (t) {
-    var C = cols(), k = cur.k, cx = 150, top = 20, sh = 90, w = k === 'surf' ? 110 : k === 'v' ? 60 : 36, fl = k === 'surf' ? 30 : 130, y1 = top + sh, y2 = y1 + fl, ph = (t * 30) % 20;
-    ctx.clearRect(0, 0, c.w, c.h);
-    ctx.fillStyle = C.metal; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.fillRect(cx - 16, top, 32, sh + (k === 'surf' ? 20 : 0)); ctx.strokeRect(cx - 16, top, 32, sh + (k === 'surf' ? 20 : 0)); label(ctx, 'shank', cx + 26, top + 40, C.ink2, 'left', 12);
-    function shape() {
-      ctx.beginPath();
-      if (k === 'v') { ctx.moveTo(cx - 16, y1); ctx.lineTo(cx - w / 2, y1 + 30); ctx.lineTo(cx, y1 + 30 + w / 2); ctx.lineTo(cx + w / 2, y1 + 30); ctx.lineTo(cx + 16, y1); }
-      else if (k === 'ball') { ctx.moveTo(cx - w / 2, y1); ctx.lineTo(cx - w / 2, y2 - w / 2); ctx.arc(cx, y2 - w / 2, w / 2, Math.PI, 0, true); ctx.lineTo(cx + w / 2, y1); }
-      else if (k === 'drill') { ctx.moveTo(cx - w / 2, y1); ctx.lineTo(cx - w / 2, y2 - 10); ctx.lineTo(cx, y2); ctx.lineTo(cx + w / 2, y2 - 10); ctx.lineTo(cx + w / 2, y1); }
-      else if (k === 'surf') ctx.rect(cx - w / 2, y1 + 20, w, fl);
-      else ctx.rect(cx - w / 2, y1, w, fl);
-      ctx.closePath();
-    }
-    ctx.fillStyle = C.steel; shape(); ctx.fill(); ctx.stroke();
-    // flutes, clipped to the outline of the cutting part
-    ctx.save(); shape(); ctx.clip();
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
-    if (k === 'surf') { for (var xx = cx - w / 2 + 8; xx < cx + w / 2; xx += 24) ctx.strokeRect(xx, y1 + 30, 14, 20); }
-    else if (k === 'v') { ctx.beginPath(); ctx.moveTo(cx, y1); ctx.lineTo(cx, y1 + 70); ctx.stroke(); }
-    else for (var yy = y1 - 60; yy < y2 + 40; yy += (k === 'o' ? 40 : 20)) {
-      var m = k === 'comp' ? y1 + fl * 0.6 : 0, slopeUp = (k === 'up' || k === 'o' || k === 'drill' || k === 'ball');
-      if (k === 'comp') { ctx.beginPath(); ctx.moveTo(cx - w / 2, Math.min(m, yy - ph + 20 - 14)); ctx.lineTo(cx + w / 2, Math.min(m, yy - ph + 20 + 14)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx - w / 2, Math.max(m, yy + ph + 14)); ctx.lineTo(cx + w / 2, Math.max(m, yy + ph - 14)); ctx.stroke(); }
-      else { var o = slopeUp ? -ph * (k === 'o' ? 2 : 1) : ph; ctx.beginPath(); ctx.moveTo(cx - w / 2, yy + o + (slopeUp ? 14 : -14)); ctx.lineTo(cx + w / 2, yy + o + (slopeUp ? -14 : 14)); ctx.stroke(); }
-    }
-    ctx.restore();
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; shape(); ctx.stroke();
-    // chip arrows
-    if (k === 'up' || k === 'o' || k === 'drill' || k === 'ball') { arrow(ctx, cx - 40, y2 - 20, cx - 40, y1 + 20, C.warn, 2.5); label(ctx, 'chips go up', cx - 50, y1 + 70, C.ink2, 'right', 12); }
-    if (k === 'down') { arrow(ctx, cx - 40, y1 + 20, cx - 40, y2 - 20, C.warn, 2.5); label(ctx, 'chips go down', cx - 50, y1 + 70, C.ink2, 'right', 12); }
-    if (k === 'comp') { arrow(ctx, cx - 40, y2 - 6, cx - 40, y1 + fl * 0.6 + 8, C.warn, 2.5); arrow(ctx, cx - 40, y1 + 6, cx - 40, y1 + fl * 0.6 - 8, C.warn, 2.5); label(ctx, 'chips meet', cx - 50, y1 + fl * 0.6 - 4, C.ink2, 'right', 12); label(ctx, 'in the middle', cx - 50, y1 + fl * 0.6 + 12, C.ink2, 'right', 12); }
-    // the cut it leaves (cross-section through the material)
-    var mx = 320, my = 130, mw = 210, mh = 110, sc = 300 + 105; label(ctx, 'The cut it leaves (cross-section)', mx, 40, C.ink, 'left', 14);
-    ctx.fillStyle = C.mdf; ctx.fillRect(mx, my, mw, mh); ctx.fillStyle = C.panel2; ctx.beginPath(); var s = mx + mw / 2;
-    if (k === 'v') { ctx.moveTo(s - 45, my); ctx.lineTo(s, my + 45); ctx.lineTo(s + 45, my); }
-    else if (k === 'ball') { ctx.moveTo(s - 22, my); ctx.lineTo(s - 22, my + 38); ctx.arc(s, my + 38, 22, Math.PI, 0, true); ctx.lineTo(s + 22, my); }
-    else if (k === 'surf') { ctx.rect(mx + 20, my, mw - 40, 10); }
-    else if (k === 'drill') { ctx.moveTo(s - 18, my); ctx.lineTo(s - 18, my + 70); ctx.lineTo(s, my + 80); ctx.lineTo(s + 18, my + 70); ctx.lineTo(s + 18, my); }
-    else if (k === 'up' || k === 'o') ctx.rect(s - 22, my, 44, 70); else ctx.rect(s - 22, my, 44, mh);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = C.ink2; ctx.lineWidth = 1; ctx.strokeRect(mx, my, mw, mh);
-    function fuzz(x, y, dirn) { ctx.strokeStyle = C.bad; ctx.lineWidth = 1.5; ctx.beginPath(); for (var i = 0; i < 6; i++) { ctx.moveTo(x - 14 + i * 5.5, y); ctx.lineTo(x - 16 + i * 5.5 + (i % 2 ? 3 : -2), y + dirn * (5 + (i * 7) % 5)); } ctx.stroke(); }
-    if (cur.top) { fuzz(s - 34, my, -1); fuzz(s + 36, my, -1); label(ctx, 'top edge can fray', mx, my - 14, C.bad, 'left', 12); }
-    else if (k === 'down' || k === 'comp') label(ctx, 'clean top edge', mx, my - 14, C.good, 'left', 12);
-    if (cur.bot) { fuzz(s - 34, my + mh, 1); fuzz(s + 36, my + mh, 1); label(ctx, 'bottom edge can fray on through cuts', mx, my + mh + 26, C.bad, 'left', 12); }
-    else if (k === 'comp') label(ctx, 'clean bottom edge too', mx, my + mh + 26, C.good, 'left', 12);
-    else if (k === 'up') label(ctx, 'clean bottom of the slot', mx, my + mh + 26, C.good, 'left', 12);
-  });
-});
-
 /* ---------- feeds and speeds ---------- */
 W('feeds', function (host) {
-  var M = { mdf: ['MDF', 0.10, 0.20, 1], ply: ['Plywood', 0.08, 0.16, 1], soft: ['Softwood (pine, rubberwood)', 0.10, 0.18, 1], hard: ['Hardwood (teak, mahogany)', 0.06, 0.12, 0.5], acr: ['Acrylic', 0.06, 0.12, 0.5], acp: ['ACP sheet', 0.05, 0.10, 0.5], hdpe: ['HDPE', 0.10, 0.20, 1], alu: ['Aluminium', 0.02, 0.05, 0.12] };
+  var M = { mdf: ['MDF', 0.10, 0.20, 1], ply: ['Plywood', 0.08, 0.16, 1], soft: ['Softwood (pine, rubberwood)', 0.10, 0.18, 1], hard: ['Hardwood (teak, mahogany)', 0.06, 0.12, 0.5], acr: ['Acrylic', 0.06, 0.12, 0.5], acp: ['ACP sheet', 0.05, 0.10, 0.5], pvc: ['PVC foam board', 0.13, 0.20, 0.8], hdpe: ['HDPE', 0.10, 0.20, 1], alu: ['Aluminium', 0.02, 0.05, 0.12] };
   var body = frame(host, 'Feeds and speeds calculator', 'Chip load = feed ÷ (rpm × flutes). Keep it in the green band');
   var row = el('<div class="w-row"><div class="w-panel"></div><div class="w-stage"></div></div>'); body.appendChild(row);
   var pan = row.firstChild, st = row.lastChild, mat = 'ply', fl = 2;
@@ -222,28 +154,3 @@ W('feeds', function (host) {
   calc(); onTheme(calc);
 });
 
-W('surface', function (host) {
-  var body = frame(host, 'Why you surface the spoilboard', 'Side view across the table. The bit always travels along the straight teal line');
-  var c = canvas(body, 720, 280), ctx = c.ctx, prog = 0, run = false;
-  var row = el('<div class="w-row"></div>'); body.appendChild(row); var p1 = el('<div class="w-panel"></div>'), read = el('<div class="read w-panel"></div>'); row.appendChild(p1); row.appendChild(read);
-  var s = sliders(p1, [{ k: 't', label: 'Table out of level by', min: 0, max: 3, step: 0.1, val: 1.6, unit: 'mm', dp: 1 }], function () { prog = 0; run = false; lp.kick(); });
-  var bs = el('<div class="btns"></div>'); p1.appendChild(bs);
-  button(bs, 'Surface the spoilboard', function () { prog = 0; run = true; }); button(bs, 'Start again', function () { prog = 0; run = false; lp.kick(); }, true);
-  function h(u) { return s.t * (u - 0.5) + 0.35 * s.t * Math.sin(u * 9) * 0.5; }
-  var lp = loop(function (t, dt) {
-    if (run) { prog += dt * 0.35; if (prog >= 1) { prog = 1; run = false; } }
-    var C = cols(), x0 = 60, x1 = 660, ex = 22, yb = 150, low = Math.min(h(0), h(1), h(0.2), h(0.5), h(0.85)) - 0.15, Y = function (mm) { return yb - mm * ex; };
-    ctx.clearRect(0, 0, c.w, c.h);
-    ctx.fillStyle = C.mdf; ctx.beginPath(); ctx.moveTo(x0, yb + 100);
-    for (var i = 0; i <= 100; i++) { var u = i / 100; ctx.lineTo(lerp(x0, x1, u), Y(u <= prog ? low : h(u))); } ctx.lineTo(x1, yb + 100); ctx.closePath(); ctx.fill(); ctx.strokeStyle = C.ink2; ctx.lineWidth = 1; ctx.stroke();
-    label(ctx, 'spoilboard', x0 + 8, yb + 92, C.ink, 'left', 12);
-    var zt = Y(low) - 0; ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.setLineDash([8, 5]); ctx.beginPath(); ctx.moveTo(x0 - 20, 60); ctx.lineTo(x1 + 20, 60); ctx.stroke(); ctx.setLineDash([]); label(ctx, 'path of the gantry (set by rails, not by the table)', x0, 50, C.accent, 'left', 12);
-    var maxd = 0, mind = 99; [0.08, 0.3, 0.52, 0.74, 0.94].forEach(function (u) {
-      var x = lerp(x0, x1, u), top = u <= prog ? low : h(u), depth = u <= prog ? 3 : 3 + (top - h(0.52)); maxd = Math.max(maxd, depth); mind = Math.min(mind, depth);
-      ctx.fillStyle = C.x; ctx.fillRect(x - 3, Y(top), 6, Math.max(1, depth * ex)); label(ctx, fx(Math.max(0, depth), 1) + ' mm', x, Y(top) - 8, C.ink, 'center', 12);
-    });
-    if (run || (prog > 0 && prog < 1)) { var bx = lerp(x0, x1, prog); ctx.fillStyle = C.steel; ctx.fillRect(bx - 5, 60, 10, zt - 60 - 8); ctx.fillRect(bx - 22, zt - 8, 44, 8); }
-    label(ctx, 'Red bars: a groove programmed 3 mm deep, measured at five places. Height is drawn 22 times larger than life.', x0, 272, C.ink2, 'left', 12);
-    read.innerHTML = prog >= 1 ? '<span class="big ok">Every cut is 3.0 mm deep</span>The table is now parallel to the machine\'s own motion. It does not matter that it is not level with the floor.' : '<span class="big ' + (maxd - mind > 0.3 ? 'no' : 'ok') + '">Depth varies by ' + fx(maxd - mind, 1) + ' mm</span>The same program cuts deeper on the high side and shallower on the low side. V-carved letters change width and through-cuts miss in places.';
-  });
-});

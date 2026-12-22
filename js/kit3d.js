@@ -163,7 +163,7 @@ CNC.assemble = function (K, put) {
   var C = K.COL, st = 1;
   function P(part, g, obj, pos, len, up) { put(part, g, K.at(obj, pos, len, up), st); return obj; }
   function B(part, g, cx, cy, cz, sx, sy, sz, col) { return P(part, g, K.box(sx, sy, sz, col), [cx, cy, cz]); }
-  var YS = 738;
+  var YS = 745, XS = -25; // screw axes sit 25 mm off the faces their end supports bolt to
   // 1 frame
   [-1, 1].forEach(function (s) { P('ybeam', 'base', K.ext(20, 80, 1400), [s * 710, 0, 40], '+y'); });
   [-680, -227, 227, 680].forEach(function (y) { P('cross', 'base', K.ext(20, 40, 1400), [0, y, 20], '+x'); });
@@ -176,12 +176,12 @@ CNC.assemble = function (K, put) {
   st = 3;
   [-1, 1].forEach(function (s) {
     var out = s > 0 ? '+x' : '-x';
-    P('screw', 'base', K.screw(1400), [s * YS, 0, 50], '+y'); P('screw', 'gantry', K.nut(), [s * YS, -81, 50], '-y', '+z');
+    P('screw', 'base', K.screw(1400), [s * YS, 0, 50], '+y'); P('screw', 'gantry', K.nut(), [s * YS, -95, 50], '-y', '+z');
     P('bearing', 'base', K.bk(), [s * YS, 685, 50], '+y', out); P('bearing', 'base', K.bf(), [s * YS, -688, 50], '+y', out);
   });
-  // 4 gantry side plates
+  // 4 gantry side plates, each with the bracket that the Y ball nut bolts to
   st = 4;
-  [-1, 1].forEach(function (s) { B('plate', 'gantry', s * 762, 0, 175, 24, 130, 310, C.part); B('plate', 'gantry', s * 730, 0, 121.5, 90, 120, 27, C.part); });
+  [-1, 1].forEach(function (s) { B('plate', 'gantry', s * 762, 0, 175, 24, 130, 310, C.part); B('plate', 'gantry', s * 748, -61, 65, 52, 16, 86, C.part); B('plate', 'gantry', s * 730, 0, 121.5, 90, 120, 27, C.part); });
   // 5 gantry I-beam (front is -Y)
   st = 5;
   P('gantry', 'gantry', K.ext(60, 20, 1500), [0, 0, 210]); P('gantry', 'gantry', K.ext(20, 80, 1500), [0, 10, 260]); P('gantry', 'gantry', K.ext(60, 20, 1500), [0, 0, 310]);
@@ -189,18 +189,18 @@ CNC.assemble = function (K, put) {
   // 6 X rails, blocks, screw
   st = 6;
   [210, 310].forEach(function (zz) { P('rail', 'gantry', K.rail(1400), [0, -30, zz], '+x', '-y'); [-40, 40].forEach(function (dx) { P('block', 'car', K.block(), [dx, -30, zz], '+x', '-y'); }); });
-  P('screw', 'gantry', K.screw(1400), [22, -18, 260], '+x'); P('screw', 'car', K.nut(), [51, -18, 260], '+x');
-  P('bearing', 'gantry', K.bk(), [700, -18, 260], '+x', '-y'); P('bearing', 'gantry', K.bf(), [-668, -18, 260], '+x', '-y');
+  P('screw', 'gantry', K.screw(1400), [22, XS, 260], '+x'); P('screw', 'car', K.nut(), [51, XS, 260], '+x');
+  P('bearing', 'gantry', K.bk(), [700, XS, 260], '+x', '-y'); P('bearing', 'gantry', K.bf(), [-668, XS, 260], '+x', '-y');
   // 7 X carriage and Z axis
   st = 7;
-  B('zaxis', 'car', 0, -64, 330, 150, 12, 300, C.part); B('zaxis', 'car', 0, -40, 260, 50, 36, 44, C.part);
+  B('zaxis', 'car', 0, -64, 330, 150, 12, 300, C.part); B('zaxis', 'car', 0, -40, 260, 50, 36, 62, C.part);
   [-48, 48].forEach(function (dx) { P('rail', 'car', K.rail(300), [dx, -70, 330], '+z', '-y'); [335, 435].forEach(function (zz) { P('block', 'zs', K.block(), [dx, -70, zz], '+z', '-y'); }); });
   P('screw', 'car', K.screw(290), [0, -84, 330], '+z', '-y'); P('bearing', 'car', K.bk(), [0, -84, 462], '+z', '-y');
-  B('zaxis', 'zs', 0, -104, 370, 140, 12, 170, C.part); B('zaxis', 'zs', 0, -150, 330, 96, 80, 46, C.part); B('zaxis', 'zs', 0, -150, 420, 96, 80, 30, C.part);
+  B('zaxis', 'zs', 0, -104, 370, 140, 12, 170, C.part); B('zaxis', 'zs', 0, -84, 400, 44, 28, 40, C.part); B('zaxis', 'zs', 0, -150, 330, 96, 80, 46, C.part); B('zaxis', 'zs', 0, -150, 420, 96, 80, 30, C.part);
   // 8 motors and couplers
   st = 8;
   [-1, 1].forEach(function (s) { P('coupler', 'base', K.coupler(), [s * YS, 715, 50], '+y'); B('bearing', 'base', s * YS, 734, 50, 62, 8, 62, C.part); P('motor', 'base', K.motor(), [s * YS, 738, 50], '-y'); });
-  P('coupler', 'gantry', K.coupler(), [737, -18, 260], '+x'); P('motor', 'gantry', K.motor(), [774, -18, 260], '-x');
+  P('coupler', 'gantry', K.coupler(), [737, XS, 260], '+x'); P('motor', 'gantry', K.motor(), [774, XS, 260], '-x');
   P('coupler', 'car', K.coupler(), [0, -84, 490], '+z', '-y'); B('bearing', 'car', 0, -84, 509, 62, 62, 8, C.part); P('motor', 'car', K.motor(), [0, -84, 513], '-z', '-y');
   // 9 spoilboard
   st = 9;

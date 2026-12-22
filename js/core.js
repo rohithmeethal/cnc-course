@@ -165,7 +165,7 @@ function quiz(lesson) {
 }
 
 /* ---------- render a lesson ---------- */
-function show(id) {
+function show(id, byUser) {
   var i = CNC.lessons.findIndex(function (l) { return l.id === id; });
   if (i < 0) i = 0;
   var l = CNC.lessons[i], main = $('#main');
@@ -194,6 +194,7 @@ function show(id) {
   if (next) nav.appendChild(el('<a class="next" href="' + url(next.id) + '">Next: ' + next.title + '</a>'));
   art.appendChild(nav);
   main.scrollTop = 0; paintSide();
+  if (byUser) { try { main.focus({ preventScroll: true }); } catch (e) {} } /* keyboard and screen-reader users land on the new lesson */
   $('#side').classList.remove('open'); navAria();
   var on = $('#side a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
 }
@@ -221,7 +222,7 @@ CNC.start = function () {
     var id = linkId(a); if (!id) return;
     e.preventDefault();
     if (id !== CNC.cur || location.hash) setUrl(id);
-    show(id);
+    show(id, true);
   });
   if (CNC.state.navHidden) document.body.classList.add('nav-hidden');
   $('#menuBtn').addEventListener('click', function (e) {

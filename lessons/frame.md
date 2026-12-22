@@ -30,7 +30,7 @@ Two things to notice. Standing a 2080 on edge makes it 16 times stiffer against 
 
 > On the web page: Diagram: Cross-section of one Y base beam, to scale.
 
-> On the web page: Interactive: One Y base beam in 3D. A short slice of the left side of the base, with everything that bolts to it.
+> On the web page: Interactive: One Y base beam in 3D. A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it.
 
 Each Y beam is a 2080 on edge, 1400 mm long, carrying the weight of the gantry on its strong axis. The four 2040 cross members tie the two beams together so they cannot spread or twist, and the spoilboard screwed on top turns the base into a wide, shallow box. A box is very hard to rack out of square.
 

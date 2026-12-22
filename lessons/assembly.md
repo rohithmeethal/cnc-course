@@ -6,6 +6,10 @@ A machine is only as accurate as its assembly. The order you tighten things in m
 
 The designer's build video is your guide for the exact order of the printed parts. This lesson explains the reasoning behind a good order, so you know what each step is protecting.
 
+> **Before this lesson**
+>
+> The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.
+
 > On the web page: Interactive: Assembly sequence. Step through the build. New parts in each step are highlighted.
 
 ## Three principles
@@ -65,10 +69,6 @@ Tram means the spindle axis is exactly at right angles to the table, both left-r
 Set a lean with the first two sliders, then swing the arm and watch the gap open and close. The readout tells you which way the spindle leans and where to shim. Then press "Make it true" to see what you are aiming for.
 
 A simple tram tool is a 200 mm rod bent into a Z shape. Shim the spindle mount with strips of aluminium foil or drinks can until the tip just kisses the table at front, back, left and right.
-
-> **Before this lesson**
->
-> The lesson on [tools, bolts and printed parts](https://cnc.rohu.in/lessons/toolkit.md) covers the tools, how a T-nut grips and how tight is tight. This lesson assumes you have read it.
 
 ## Final pass
 

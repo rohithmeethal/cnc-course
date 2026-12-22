@@ -34,9 +34,12 @@ CNC.gestures = function (host, cam, views, o) {
   mb.addEventListener('click', function (e) { e.stopPropagation(); moveMode = !moveMode; mb.setAttribute('aria-pressed', moveMode); host.style.touchAction = moveMode ? 'none' : ''; host.style.cursor = moveMode ? 'move' : ''; });
   mb.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   views.appendChild(mb);
-  host.appendChild(el('<span class="hint">' + (coarse ? 'Drag: turn · Pinch: zoom · Two fingers: move' : 'Drag: turn · Click, then scroll: zoom · Right-drag: move') + (o.tap ? ' · Tap a part' : '') + '</span>'));
+  var hint = el('<span class="hint">' + (coarse ? 'Drag: turn · Pinch: zoom · Two fingers: move' : 'Drag: turn · Click, then scroll: zoom · Right-drag: move') + (o.tap ? ' · Tap a part' : '') + '</span>');
+  host.appendChild(hint);
+  // the hint fades a few seconds after the view first scrolls into sight, or as soon as the view is used
+  if (window.IntersectionObserver) { var hio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { hint.classList.add('seen'); hio.disconnect(); } }, { threshold: 0.5 }); hio.observe(host); onClean(function () { hio.disconnect(); }); }
   host.addEventListener('pointerdown', function (e) {
-    if (pinch) return; o.start(); active = true; moved = 0;
+    if (pinch) return; o.start(); active = true; moved = 0; hint.classList.add('used');
     drag = { x: e.clientX, y: e.clientY, pan: moveMode || e.button === 2 || e.button === 1 || e.shiftKey };
     try { host.setPointerCapture(e.pointerId); } catch (er) {}
   });
@@ -78,24 +81,9 @@ CNC.Model = function (host, opt) {
   scene.add(new T.HemisphereLight(0xffffff, 0x6b7785, 0.85));
   var sun = new T.DirectionalLight(0xffffff, 0.65); sun.position.set(2, 4, 3); scene.add(sun);
 
-  var meshes = [], COL = { alu: 0xc3ccd6, steel: 0x8b97a4, part: 0x3a424c, mdf: 0xc9a877, motor: 0x23282e, brass: 0xd9a441, sw: 0xe8590c, spin: 0x9aa5b1, bit: 0xf2c200 };
+  var meshes = [];
   var G = { base: new T.Group(), gantry: new T.Group(), car: new T.Group(), zs: new T.Group() };
   scene.add(G.base); scene.add(G.gantry); G.gantry.add(G.car); G.car.add(G.zs);
-  var step = 1;
-  function reg(m, part, g) {
-    m.userData.part = part; m.userData.step = step; m.userData.base = m.material.color.getHex();
-    var e = new T.LineSegments(new T.EdgesGeometry(m.geometry, 30), new T.LineBasicMaterial({ color: 0x1b2530, transparent: true, opacity: 0.35 }));
-    m.add(e); g.add(m); meshes.push(m); return m;
-  }
-  function box(part, g, cx, cy, cz, sx, sy, sz, col) {
-    var m = new T.Mesh(new T.BoxGeometry(sx * S, sz * S, sy * S), new T.MeshLambertMaterial({ color: col }));
-    m.position.set(cx * S, cz * S, -cy * S); return reg(m, part, g);
-  }
-  function cyl(part, g, axis, cx, cy, cz, r, len, col) {
-    var m = new T.Mesh(new T.CylinderGeometry(r * S, r * S, len * S, 20), new T.MeshLambertMaterial({ color: col }));
-    if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'y') m.rotation.x = Math.PI / 2;
-    m.position.set(cx * S, cz * S, -cy * S); return reg(m, part, g);
-  }
   // every part comes from the shared kit (kit3d.js), so it matches the close-up models elsewhere in the course
   var K = CNC.kit(T, S), tipObj = null;
   var INFO = CNC.assemble(K, function (part, gk, obj, st) {
@@ -107,7 +95,7 @@ CNC.Model = function (host, opt) {
     });
     G[gk].add(obj); if (obj.userData.tip) tipObj = obj;
   });
-  this.maxStep = 11;
+  this.maxStep = INFO.steps;
 
   /* axis arrows and labels at the work origin (front-left corner of the table) */
   var ax = new T.Group(); scene.add(ax);
@@ -166,7 +154,7 @@ CNC.Model = function (host, opt) {
     if (!any) return;
     var c = box.getCenter(new T.Vector3()), r = box.getSize(new T.Vector3()).length() / 2, sh = SHOT[key] || [-0.62, 0.5];
     var dy = sh[0] - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
-    fly = { t0: performance.now(), dur: 1400, y0: yaw, y1: yaw + dy, p0: pitch, p1: sh[1], d0: dist, d1: clamp(r * 2.7 + 0.55, 0.85, 3.2), a: target.clone(), b: c };
+    fly = { t0: performance.now(), dur: 1400, y0: yaw, y1: yaw + dy, p0: pitch, p1: sh[1], d0: dist, d1: clamp(r * 3.0 + 0.6, 0.9, 3.2), a: target.clone(), b: c };
     if (RM) fly.dur = 1;
   };
   function flyStep() {
@@ -242,6 +230,17 @@ CNC.Model = function (host, opt) {
     renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {}
   });
 };
+
+/* ---- helpers shared by every 3D widget ---- */
+/* A titled widget with the 3D stage on the left and a control panel on the right. */
+function stage3d(host, title, sub) {
+  var body = frame(host, title, sub), row = el('<div class="w-row"><div class="w-stage"></div><div class="w-panel"></div></div>'); body.appendChild(row);
+  return { body: body, st: row.firstChild, pan: row.lastChild };
+}
+/* Start a 3D view, or say so in its place when WebGL is not available. Both return null in that case. */
+var NO3D = '<p class="cap">The 3D view could not start in this browser. The text and controls beside it still work.</p>';
+function mini3d(st, build, opt) { try { return new CNC.Mini(st, build, opt); } catch (e) { console.error('3D view', e); st.innerHTML = NO3D; return null; } }
+function model3d(st, opt) { try { return new CNC.Model(st, opt); } catch (e) { console.error('3D view', e); st.innerHTML = NO3D; return null; } }
 
 /* ---- widgets that use the model ---- */
 W('m3d-jog', function (host) {
@@ -368,6 +367,8 @@ CNC.Mini = function (host, build, opt) {
     (into || root).add(m); disposables.push(geo, m.material); return m;
   }
   var KIT = CNC.kit(T, S);
+  // labels follow the theme: dark pills with light text on a light page, the reverse on a dark one
+  var TH = cols(), TAGBG = TH.ink || '#1b232c', TAGFG = TH.panel || '#fff';
   // take a kit part into this model: outline it, remember it for clean-up, and attach it
   function adopt(obj, par) {
     var list = []; obj.traverse(function (m) { if (m.isMesh) list.push(m); });
@@ -401,23 +402,10 @@ CNC.Mini = function (host, build, opt) {
       if (axis === 'x') m.rotation.z = Math.PI / 2; if (axis === 'y') m.rotation.x = Math.PI / 2;
       m.position.set(cx * S, cz * S, -cy * S); return m;
     },
-    // T-slot extrusion. axis = direction of its length. u, v = cross-section size:
+    // T-slot extrusion from the shared kit. axis = direction of its length. u, v = cross-section size:
     // axis 'y': u along x, v up.  axis 'x': u along y, v up.  axis 'z': u along x, v along y.
     prof: function (axis, cx, cy, cz, u, v, len, col) {
-      var sh = new T.Shape(), hu = u / 2, hv = v / 2, n = 3.1, d = 6, i;
-      sh.moveTo(-hu * S, -hv * S);
-      for (i = -hu + 10; i < hu; i += 20) { sh.lineTo((i - n) * S, -hv * S); sh.lineTo((i - n) * S, (-hv + d) * S); sh.lineTo((i + n) * S, (-hv + d) * S); sh.lineTo((i + n) * S, -hv * S); }
-      sh.lineTo(hu * S, -hv * S);
-      for (i = -hv + 10; i < hv; i += 20) { sh.lineTo(hu * S, (i - n) * S); sh.lineTo((hu - d) * S, (i - n) * S); sh.lineTo((hu - d) * S, (i + n) * S); sh.lineTo(hu * S, (i + n) * S); }
-      sh.lineTo(hu * S, hv * S);
-      for (i = hu - 10; i > -hu; i -= 20) { sh.lineTo((i + n) * S, hv * S); sh.lineTo((i + n) * S, (hv - d) * S); sh.lineTo((i - n) * S, (hv - d) * S); sh.lineTo((i - n) * S, hv * S); }
-      sh.lineTo(-hu * S, hv * S);
-      for (i = hv - 10; i > -hv; i -= 20) { sh.lineTo(-hu * S, (i + n) * S); sh.lineTo((-hu + d) * S, (i + n) * S); sh.lineTo((-hu + d) * S, (i - n) * S); sh.lineTo(-hu * S, (i - n) * S); }
-      sh.lineTo(-hu * S, -hv * S);
-      var geo = new T.ExtrudeGeometry(sh, { depth: len * S, bevelEnabled: false }); geo.translate(0, 0, -len * S / 2);
-      var m = add(geo, col == null ? A.COL.alu : col);
-      if (axis === 'x') m.rotation.y = Math.PI / 2; if (axis === 'z') m.rotation.x = -Math.PI / 2;
-      m.position.set(cx * S, cz * S, -cy * S); return m;
+      return A.put(KIT.ext(u, v, len, col), [cx, cy, cz], '+' + axis, axis === 'z' ? '+y' : '+z');
     },
     // flat part cut from sheet: outline pts [[x, z], ...] seen from the front, thickness t along y, centred at yc
     plateXZ: function (pts, yc, t, col) {
@@ -440,14 +428,14 @@ CNC.Mini = function (host, build, opt) {
     tag: function (text, at, to, follow) {
       var cv = document.createElement('canvas'), g = cv.getContext('2d'), fs = 34; g.font = '600 ' + fs + 'px "IBM Plex Sans", Arial, sans-serif';
       var w = Math.ceil(g.measureText(text).width) + 36; cv.width = w; cv.height = 58;
-      g.font = '600 ' + fs + 'px "IBM Plex Sans", Arial, sans-serif'; g.fillStyle = 'rgba(27,35,44,.9)';
+      g.font = '600 ' + fs + 'px "IBM Plex Sans", Arial, sans-serif'; g.globalAlpha = 0.92; g.fillStyle = TAGBG;
       g.beginPath(); var r = 12; g.moveTo(r, 0); g.arcTo(w, 0, w, 58, r); g.arcTo(w, 58, 0, 58, r); g.arcTo(0, 58, 0, 0, r); g.arcTo(0, 0, w, 0, r); g.fill();
-      g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, 18, 30);
+      g.globalAlpha = 1; g.fillStyle = TAGFG; g.textBaseline = 'middle'; g.fillText(text, 18, 30);
       var tex = new T.CanvasTexture(cv), mat = new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true }), sp = new T.Sprite(mat);
       sp.userData.aspect = w / 58; sp.position.set(to[0] * S, to[2] * S, -to[1] * S); sp.renderOrder = 12; tags.add(sp); disposables.push(tex, mat);
       var lg = new T.BufferGeometry().setFromPoints([new T.Vector3(at[0] * S, at[2] * S, -at[1] * S), sp.position.clone()]);
-      var lm = new T.LineBasicMaterial({ color: 0x1b232c, depthTest: false, transparent: true, opacity: 0.75 }), ln = new T.Line(lg, lm); ln.renderOrder = 11; tags.add(ln);
-      var dg = new T.SphereGeometry(1, 10, 8), dm = new T.MeshBasicMaterial({ color: 0x1b232c, depthTest: false, transparent: true }), dot = new T.Mesh(dg, dm); dot.position.set(at[0] * S, at[2] * S, -at[1] * S); dot.renderOrder = 11; dot.userData.dot = 1; tags.add(dot);
+      var lm = new T.LineBasicMaterial({ color: TAGBG, depthTest: false, transparent: true, opacity: 0.75 }), ln = new T.Line(lg, lm); ln.renderOrder = 11; tags.add(ln);
+      var dg = new T.SphereGeometry(1, 10, 8), dm = new T.MeshBasicMaterial({ color: TAGBG, depthTest: false, transparent: true }), dot = new T.Mesh(dg, dm); dot.position.set(at[0] * S, at[2] * S, -at[1] * S); dot.renderOrder = 11; dot.userData.dot = 1; tags.add(dot);
       disposables.push(lg, lm, dg, dm);
       if (follow) live.push({ f: follow, at: dot.position.clone(), off: sp.position.clone().sub(dot.position), sp: sp, ln: ln, dot: dot });
     }
@@ -465,8 +453,8 @@ CNC.Mini = function (host, build, opt) {
   var target = bb.getCenter(new T.Vector3()), R = Math.max(R0 * 1.12, bb.getSize(new T.Vector3()).length() / 2 * 0.86) * (opt.pad || 1), TK = opt.tagK || 0.085;
   tags.children.forEach(function (o) { if (o.isSprite) { var h = R * TK; o.scale.set(h * o.userData.aspect, h, 1); } if (o.userData.dot) o.scale.setScalar(R * 0.012); });
   /* labels keep the same size on screen when you zoom in, so they never swamp the part they name */
-  var zkLast = 1;
-  function tagSize() { var zk = Math.min(1, dist / d0); if (zk === zkLast) return; zkLast = zk; tags.children.forEach(function (o) { if (o.isSprite) { var h = R * TK * zk; o.scale.set(h * o.userData.aspect, h, 1); } if (o.userData.dot) o.scale.setScalar(R * 0.012 * zk); }); }
+  var zkLast = 0;
+  function tagSize() { var zk = Math.min(1, dist / d0) * clamp(540 / (host.clientWidth || 540), 1, 1.7); if (zk === zkLast) return; zkLast = zk; tags.children.forEach(function (o) { if (o.isSprite) { var h = R * TK * zk; o.scale.set(h * o.userData.aspect, h, 1); } if (o.userData.dot) o.scale.setScalar(R * 0.012 * zk); }); }
   var yaw0 = opt.yaw == null ? -0.65 : opt.yaw, pitch0 = opt.pitch == null ? 0.42 : opt.pitch, d0 = R / Math.sin(15 * Math.PI / 180) * 0.92;
   var yaw = yaw0, pitch = pitch0, dist = d0, spin = !RM && opt.spin !== false;
   function place() { cam.position.set(target.x + dist * Math.sin(yaw) * Math.cos(pitch), target.y + dist * Math.sin(pitch), target.z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(target); }
@@ -509,22 +497,22 @@ CNC.Mini = function (host, build, opt) {
 
 CNC.details = {
   ybeam: {
-    title: 'One Y base beam in 3D', sub: 'A short slice of the left side of the base, with everything that bolts to it', yaw: 0.5, pitch: 0.3,
+    title: 'One Y base beam in 3D', sub: 'A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it', yaw: -0.62, pitch: 0.3,
     cap: 'The same parts as the drawing above. The 2080 stands on edge, the rail rides its top slot, the ball screw runs along the outer face, and the cross member and spoilboard hang off the inner face. The side plate reaches over the top to join the rail block to the ball nut.',
     build: function (A) {
       var C = A.COL, L = 260;
       A.prof('y', 0, 0, 40, 20, 80, L);
       var K = A.K; A.put(K.rail(L), [0, 0, 80], '+y'); A.put(K.block(), [0, 20, 80], '+y');
-      A.put(K.screw(L), [-26, 0, 50], '+y'); A.put(K.nut(), [-26, -28, 50], '-y');
-      A.box(-25, 20, 50, 30, 44, 36, C.part);
-      A.box(-45, 20, 63, 14, 120, 122, C.part); A.box(-12, 20, 115, 80, 120, 14, C.part);
+      A.put(K.screw(L), [-35, 0, 50], '+y'); A.put(K.nut(), [-35, -75, 50], '-y');
+      A.box(-38, -41, 65, 52, 16, 86, C.part);
+      A.box(-52, 20, 65, 24, 120, 126, C.part); A.box(-20, 20, 121.5, 90, 120, 27, C.part);
       A.prof('x', 95, -70, 20, 20, 40, 170);
       A.box(95, 0, 49, 170, L, 18, C.mdf);
       A.tag('2080 on edge', [0, -130, 10], [10, -150, -45]);
       A.tag('HGR15 rail', [0, -130, 92], [40, -130, 150]);
       A.tag('Rail block', [15, 0, 105], [90, 10, 165]);
-      A.tag('Gantry side plate', [-45, -40, 120], [-110, -40, 175]);
-      A.tag('Ball screw and nut', [-26, -130, 50], [-120, -130, 20]);
+      A.tag('Gantry side plate', [-52, -40, 128], [-120, -40, 185]);
+      A.tag('Ball screw and nut', [-35, -100, 50], [-130, -130, 20]);
       A.tag('2040 cross member', [150, -80, 15], [170, -110, -40]);
       A.tag('Spoilboard', [150, -100, 55], [215, -90, 105]);
     }
@@ -536,14 +524,14 @@ CNC.details = {
       var C = A.COL, L = 260;
       A.prof('x', 0, 30, 110, 60, 20, L); A.prof('x', 0, 40, 60, 20, 80, L); A.prof('x', 0, 30, 10, 60, 20, L);
       var K = A.K; [110, 10].forEach(function (z) { A.put(K.rail(L), [0, 0, z], '+x', '-y'); A.put(K.block(), [60, 0, z], '+x', '-y'); });
-      A.put(K.screw(L), [0, 12, 60], '+x'); A.put(K.nut(), [108, 12, 60], '+x'); A.box(60, -8, 60, 44, 40, 34, C.part);
+      A.put(K.screw(L), [0, 5, 60], '+x'); A.put(K.nut(), [108, 5, 60], '+x'); A.box(60, -10, 60, 50, 36, 62, C.part);
       A.box(60, -34, 60, 90, 12, 180, C.part);
       A.tag('2060 flat (top flange)', [-90, 40, 120], [-100, 60, 175]);
       A.tag('2080 upright (web)', [-130, 40, 70], [-215, 40, 95]);
       A.tag('2060 flat (bottom flange)', [-90, 20, 0], [-120, 20, -50]);
       A.tag('X rails', [-60, -8, 117], [-170, -60, 150]);
       A.tag('Rail blocks', [60, -28, 0], [60, -60, -50]);
-      A.tag('X ball screw', [-80, 12, 60], [-190, -60, 40]);
+      A.tag('X ball screw', [-80, 5, 60], [-190, -60, 40]);
       A.tag('X carriage plate', [80, -40, 140], [130, -60, 185]);
     }
   },
@@ -582,8 +570,8 @@ CNC.details = {
 
 W('m3d-detail', function (host, d) {
   var M = CNC.details[d.mode], body = frame(host, M.title, M.sub);
-  var st = el('<div style="max-width:' + (M.aspect ? 460 : 640) + 'px;margin:0 auto"></div>'); body.appendChild(st);
-  try { new CNC.Mini(st, M.build, M); } catch (e) { st.innerHTML = '<p class="cap">The 3D view could not start in this browser.</p>'; }
+  var st = el('<div class="w-solo" style="max-width:' + (M.aspect ? 460 : 640) + 'px"></div>'); body.appendChild(st);
+  mini3d(st, M.build, M);
   body.appendChild(el('<p class="cap" style="margin:10px 0 0">' + M.cap + '</p>'));
 });
 
@@ -606,8 +594,8 @@ W('dof', function (host) {
   var bar = el('<div class="dof-bar"></div>'); pan.appendChild(bar);
   var modeSeg = seg(bar, [[0, 'Loose in the air'], [1, 'On a pair of rails']], 0, function (v) { setRails(!!v); }, 'Carriage');
   var viewSeg = seg(bar, [['3d', '3D view'], ['end', 'Along the rail']], '3d', function (v) {
-    if (v === 'end') { if (!onRails) { setRails(true); $$('button', modeSeg).forEach(function (x, i) { x.setAttribute('aria-pressed', i === 1); }); } bx = -140; axisG.visible = false; reset(); if (mini) { mini.tags.visible = false; mini.look(-1.5708, 0.06, 0.8); } }
-    else { bx = 0; axisG.visible = true; reset(); if (mini) { mini.tags.visible = true; mini.look(-0.55, 0.42, 1); } }
+    if (v === 'end') { if (!onRails) { setRails(true); $$('button', modeSeg).forEach(function (x, i) { x.setAttribute('aria-pressed', i === 1); }); } bx = -140; if (axisG) axisG.visible = false; reset(); if (mini) { mini.tags.visible = false; mini.look(-1.5708, 0.06, 0.8); } }
+    else { bx = 0; if (axisG) axisG.visible = true; reset(); if (mini) { mini.tags.visible = true; mini.look(-0.55, 0.42, 1); } }
   }, 'View');
   button(bar, 'Try all six in turn', function () { queue = [1, 2, 3, 4, 5]; start(0); }, true);
   var sum = el('<div class="dof-sum" aria-live="polite"></div>'); bar.appendChild(sum);
@@ -625,7 +613,7 @@ W('dof', function (host) {
     r.addEventListener('click', function () { queue = []; start(i); }); list.appendChild(r); rows.push(r);
   });
   var read = el('<p class="cap dof-why" aria-live="polite"></p>'); pan.appendChild(read);
-  function setRails(v) { onRails = v; rails.visible = v; queue = []; cur = -1; reset(); show(); }
+  function setRails(v) { onRails = v; if (rails) rails.visible = v; queue = []; cur = -1; reset(); show(); }
   function start(i) { reset(); cur = i; u = 0; show(); }
   function reset() { if (!car) return; car.position.set(bx * 0.001, onRails ? 0 : 0.04, 0); car.rotation.set(0, 0, 0); mats.forEach(function (m) { m.emissive.setHex(0); }); }
   function show() {
@@ -635,13 +623,11 @@ W('dof', function (host) {
     read.innerHTML = cur < 0 ? (onRails ? 'On rails, only sliding along the rail is left. That one freedom is the axis. Click any picture to try it on the model.' : 'Loose, the carriage can do all six. Any other movement is a mix of these. Click any picture to try it on the model.') :
       free(cur) ? 'It moves freely.' : '<b>Why it is blocked.</b> ' + WHY[cur] + ' On a good machine it does not even shudder.';
   }
-  var mini = null;
-  try {
-    mini = new CNC.Mini(row.firstChild, function (A) {
+  var mini = mini3d(row.firstChild, function (A) {
       var C = A.COL;
       rails = A.group(); A.into(rails);
       // rail and block cross-sections, drawn 1.6 times real size so the grooves are easy to see
-      var K = 1.6, Z0 = -38.2, RAIL = [[-7.5, 0], [7.5, 0], [7.5, 6.5], [4.2, 9], [7.5, 11.5], [7.5, 14], [6.5, 15], [-6.5, 15], [-7.5, 14], [-7.5, 11.5], [-4.2, 9], [-7.5, 6.5]],
+      var K = 1.6, Z0 = -38.2, RAIL = A.K.RAIL,
         BLOCK = [[-17, 3], [-8.3, 3], [-8.3, 6.6], [-5.2, 9], [-8.3, 11.4], [-8.3, 15.8], [8.3, 15.8], [8.3, 11.4], [5.2, 9], [8.3, 6.6], [8.3, 3], [17, 3], [17, 19.5], [-17, 19.5]];
       function at(P, y) { return P.map(function (q) { return [y + q[0] * K, Z0 + q[1] * K]; }); }
       [-45, 45].forEach(function (y) { A.sect(at(RAIL, y), 0, 460, C.steel); A.prof('x', 0, y, Z0 - 20, 20, 40, 460); });
@@ -658,7 +644,7 @@ W('dof', function (host) {
       // small axis marker at the front-left corner
       axisG = A.group(); A.into(axisG); A.box(-200, -120, -70, 70, 5, 5, 0xd9363e); A.box(-235, -85, -70, 5, 70, 5, 0x2f9e44); A.box(-235, -120, -35, 5, 5, 70, 0x1c7ed6); A.into(null);
       A.tag('X', [-165, -120, -70], [-150, -120, -70]); A.tag('Y', [-235, -50, -70], [-235, -35, -70]); A.tag('Z', [-235, -120, 0], [-235, -120, 15]);
-    }, { yaw: -0.55, pitch: 0.42, spin: false, pad: 0.82, tagK: 0.075, tick: function (dt) {
+    }, { yaw: -0.55, pitch: 0.42, spin: false, pad: 0.78, tagK: 0.075, aspect: '16 / 9', tick: function (dt) {
       if (cur < 0 || !car) return;
       u += dt / 1.7; var m = M[cur], f = free(cur), s = Math.sin(u * Math.PI * 2), v;
       if (f) v = m.amp * s; else v = m.amp * 0.035 * Math.sin(u * Math.PI * 2 * 9) * Math.max(0, 1 - u * 0.4);
@@ -668,7 +654,6 @@ W('dof', function (host) {
       mats.forEach(function (mt) { mt.emissive.setHex(f ? 0 : (Math.sin(u * 40) > 0 ? 0x7a1010 : 0x300808)); });
       if (u >= 1) { reset(); if (queue.length) start(queue.shift()); else { cur = -1; show(); } }
     } });
-  } catch (e) { row.firstChild.innerHTML = '<p class="cap">The 3D view could not start in this browser.</p>'; }
   show();
 });
 
@@ -694,8 +679,7 @@ W('rail3d', function (host) {
       h.mesh.visible = !(mode === 'cut' && h.front); h.mesh.children.forEach(function (e) { e.material.opacity = glass ? 0.25 : 0.4; });
     });
   }
-  var RAIL = [[-7.5, 0], [7.5, 0], [7.5, 6.5], [4.2, 9], [7.5, 11.5], [7.5, 14], [6.5, 15], [-6.5, 15], [-7.5, 14], [-7.5, 11.5], [-4.2, 9], [-7.5, 6.5]],
-    HALF = [[-17, 3], [-8.3, 3], [-8.3, 6.6], [-5.6, 9], [-8.3, 11.4], [-8.3, 15.8], [0, 15.8], [0, 19.5], [-17, 19.5]];
+  var HALF = [[-17, 3], [-8.3, 3], [-8.3, 6.6], [-5.6, 9], [-8.3, 11.4], [-8.3, 15.8], [0, 15.8], [0, 19.5], [-17, 19.5]];
   var LB = 40, CAP = 7, BR = 1.45, N = 26;
   // the four loops: where the loaded row runs (in the rail groove) and where its return tunnel is (inside the block)
   var LOOPS = [{ l: [-6.5, 7.3], r: [-13, 6.6] }, { l: [-6.5, 10.7], r: [-13, 13.2] }, { l: [6.5, 7.3], r: [13, 6.6] }, { l: [6.5, 10.7], r: [13, 13.2] }];
@@ -707,10 +691,9 @@ W('rail3d', function (host) {
     s -= Math.PI * R; if (s < LB) return [LB / 2 - s, c.r[0], c.r[1], 0];
     s -= LB; a = s / R; return [-LB / 2 - R * Math.sin(a), c.m[0] + c.e[0] * R * Math.cos(a), c.m[1] + c.e[1] * R * Math.cos(a), 0];
   }
-  try {
-    mini = new CNC.Mini(row.firstChild, function (A) {
+  mini = mini3d(row.firstChild, function (A) {
       var C = A.COL, S = 0.001;
-      A.sect(RAIL, 0, 150, C.steel);
+      A.sect(A.K.RAIL, 0, 150, C.steel);
       for (var hx = -60; hx <= 60; hx += 40) A.cyl('z', hx, 0, 15, 2.4, 0.5, C.bolt);
       blk = A.group(); A.into(blk);
       [1, -1].forEach(function (sg) {
@@ -731,6 +714,5 @@ W('rail3d', function (host) {
         b.m.position.set(p[0] * 0.001, p[2] * 0.001, -p[1] * 0.001); b.m.material = p[3] ? matLoad : matBack;
       });
     } });
-    look();
-  } catch (e) { row.firstChild.innerHTML = '<p class="cap">The 3D view could not start in this browser.</p>'; }
+  if (mini) look();
 });
