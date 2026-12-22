@@ -469,6 +469,7 @@ CNC.Mini = function (host, build, opt) {
     live.forEach(function (t) { var q = t.q; q.sp.visible = q.ln.visible = q.dot.visible = t.f.visible; t.f.updateWorldMatrix(true, false); // a hidden part hides its label
       tv.copy(t.at).applyMatrix4(t.f.matrixWorld); t.q.dot.position.copy(tv); t.q.home.copy(tv).add(t.off); });
   }
+  var free = { x: -1, top: 0.98, bottom: -0.98 }; // what the view buttons and the hint line leave free, measured in size()
   /* Keep every label inside the picture and off its neighbours. Works in screen units (-1 to 1) and eases, so labels glide and never jump. */
   function tagsLayout(first) {
     var tanV = Math.tan(cam.fov * Math.PI / 360), L = labels.length, th = tagHeight() / 2 * Math.max(1, d0 / dist * 0.8 + 0.2), i, j, n, a, b;
@@ -478,7 +479,9 @@ CNC.Mini = function (host, build, opt) {
       var h = th * 2 * d * tanV; q.sp.scale.set(h * q.sp.userData.aspect, h, 1); q.dot.scale.setScalar(h * 0.14);
       q.hh = th; q.hw = th * q.sp.userData.aspect / cam.aspect; q.x = q.p.x; q.y = q.p.y;
     });
-    function inside(q) { q.x = clamp(q.x, -1 + q.hw + 0.02, 1 - q.hw - 0.02); q.y = clamp(q.y, -0.98 + q.hh, 0.98 - q.hh); }
+    function inside(q) { // inside the frame, below the view buttons and above the hint line
+      q.x = clamp(q.x, -1 + q.hw + 0.02, 1 - q.hw - 0.02); q.y = clamp(q.y, free.bottom + q.hh, (q.x - q.hw < free.x ? free.top : 0.98) - q.hh);
+    }
     labels.forEach(inside);
     for (n = 0; n < 6; n++) for (i = 0; i < L; i++) for (j = i + 1; j < L; j++) {
       a = labels[i]; b = labels[j]; if (!a.sp.visible || !b.sp.visible || Math.abs(a.x - b.x) > a.hw + b.hw + 0.01) continue;
@@ -522,7 +525,8 @@ CNC.Mini = function (host, build, opt) {
     zoom: function (f) { dist = clamp(dist * f, d0 * 0.12, d0 * 2); },
     pan: function (x, y, z) { target.x += x; target.y += y; target.z += z; var off = target.clone().sub(target0); if (off.length() > R * 1.6) target.copy(target0).add(off.setLength(R * 1.6)); }
   });
-  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect) * clamp(300 / h, 1, 1.2); }
+  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect) * clamp(300 / h, 1, 1.2);
+    free.x = 2 * (views.offsetLeft + views.offsetWidth + 6) / w - 1; free.top = 1 - 2 * (views.offsetTop + views.offsetHeight + 3) / h; free.bottom = -1 + 52 / h; }
   var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
   var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
   var dead = false, raf = 0, last = performance.now(), first = true;

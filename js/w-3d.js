@@ -266,7 +266,7 @@ W('backlash3d', function (host) {
   var first = U.st.firstChild, box3 = el('<div></div>'); U.st.insertBefore(box3, first);
   mini3d(box3, function (A) {
     var C = A.COL, i, m;
-    A.box(-10, 0, -50, 330, 100, 6, C.part); A.box(-128, 0, -16, 10, 50, 62, C.part); A.box(128, 0, -16, 10, 50, 62, C.part); A.box(-164, 0, 0, 56, 56, 56, 0x5a6573);
+    A.box(-35, 0, -50, 350, 100, 6, C.part); A.box(-128, 0, -9, 10, 58, 76, C.part); A.box(128, 0, -16, 10, 50, 62, C.part); A.put(A.K.motor(), [-133, 0, 0], '+x');
     screwG = A.group(); A.into(screwG); A.cyl('x', 0, 0, 0, 6.5, 250, C.steel); A.helix(12, 240, P, 4, 0x6b7785); A.into(null);
     nutG = A.group(); A.into(nutG);
     A.box(0, 26, 0, 76, 10, 58, 0x0f8a7e); A.box(0, 6, 25, 76, 50, 8, 0x0f8a7e); A.box(0, 6, -25, 76, 50, 8, 0x0f8a7e);
@@ -276,7 +276,7 @@ W('backlash3d', function (host) {
     cmd = A.box(0, -34, -44, 3, 3, 8, 0x8b97a4);
     for (i = 0; i <= 4; i++) A.box(i * 0.5 * K - 30, -44, -46.4, 1.2, i % 2 ? 6 : 10, 1, 0xffffff);
     A.tag('0', [-30, -46, -46], [-30, -70, -52]); A.tag('1', [0, -46, -46], [0, -70, -52]); A.tag('2 mm', [30, -46, -46], [30, -70, -52]);
-    A.tag('Motor turns the screw', [-164, 0, 28], [-130, 0, 70]); A.tag('Nut, cut open (bolted to the axis)', [20, 20, 29], [70, 30, 74], nutG);
+    A.tag('Motor turns the screw', [-172, 0, 28], [-140, 0, 70]); A.tag('Nut, cut open (bolted to the axis)', [20, 20, 29], [70, 30, 74], nutG);
   }, { yaw: -0.2, pitch: 0.24, spin: false, pad: 0.6, aspect: '16 / 9', tick: function (dt) {
     tt += dt; if (auto) s._set('c', 1 + 0.9 * Math.sin(tt * 1.3));
     var g = s.g; if (s.c - act > g / 2) act = s.c - g / 2; if (s.c - act < -g / 2) act = s.c + g / 2;
