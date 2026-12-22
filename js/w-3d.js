@@ -11,9 +11,9 @@ W('screw3d', function (host) {
   var read = el('<div class="read"></div>'); U.pan.appendChild(read);
   function show() {
     var h = '<dl class="kv"><dt>Motor turns</dt><dd>' + fx(turns, 2) + '</dd><dt>Carriage travel</dt><dd class="' + (held ? '' : 'no') + '">' + fx(travel, 2) + ' mm</dd><dt>Full steps sent</dt><dd>' + Math.round(turns * 200) + '</dd><dt>Travel per step</dt><dd>5 ÷ 200 = 0.025 mm</dd></dl>' +
-      (held ? '<p style="margin:6px 0 0"><b style="font-family:inherit">Why the nut cannot spin.</b> The nut is bolted to the carriage through the dark bracket, and the carriage sits on four blocks on two rails. Rails only allow sliding, never turning. So when the screw turns inside the nut, the only thing the nut can do is move along the thread.</p>' :
-        '<p style="margin:6px 0 0"><b style="font-family:inherit">Free nut.</b> With the bracket bolts taken out, friction makes the nut turn together with the screw. Nothing pushes it along, so the carriage stays where it is. This is exactly why the nut must be held.</p>') +
-      '<p class="cap">The carriage plate is drawn like glass so you can see the nut and its bracket under it. The white mark on the nut shows whether it is turning. Ball size is exaggerated in the see-through view.</p>';
+      (held ? '<p style="margin:6px 0 0"><b style="font-family:inherit">Why the nut cannot spin.</b> The nut is bolted to the carriage through a dark printed housing, and the carriage sits on four blocks on two rails. Rails only allow sliding, never turning. So when the screw turns inside the nut, the only thing the nut can do is move along the thread.</p>' :
+        '<p style="margin:6px 0 0"><b style="font-family:inherit">Free nut.</b> With the housing taken away, friction makes the nut turn together with the screw. Nothing pushes it along, so the carriage stays where it is. This is exactly why the nut must be held.</p>') +
+      '<p class="cap">The carriage plate is drawn like glass so you can see the nut and its housing under it. The white mark on the nut shows whether it is turning. Ball size is exaggerated in the see-through view.</p>';
     if (h !== last) { read.innerHTML = h; last = h; }
   }
   function glass() { nutMats.forEach(function (m) { m.transparent = open; m.opacity = open ? 0.22 : 1; m.depthWrite = !open; m.needsUpdate = true; }); balls.forEach(function (b) { b.visible = open; }); }
@@ -28,14 +28,14 @@ W('screw3d', function (host) {
     carG = A.group(); A.into(carG);
     [[-34, -60], [34, -60], [-34, 60], [34, 60]].forEach(function (p) { A.put(K.block(), [p[0], p[1], -2]); });
     var pl = A.box(0, 0, 31, 130, 160, 10, C.alu); pl.material.transparent = true; pl.material.opacity = 0.3; pl.material.depthWrite = false;
-    link = A.group(carG); A.into(link); A.box(-21, 0, 20, 10, 56, 30, C.part); A.box(-21, 0, 0, 10.4, 60, 60, C.part); A.into(null);
+    link = A.group(carG); A.into(link); A.put(K.nutHouse(26), [0, 0, 0]); A.into(null);
     nutG = A.group(carG); A.into(nutG); var nut = A.put(K.nut(), [0, 0, 0]); nut.traverse(function (m) { if (m.isMesh) nutMats.push(m.material); });
-    A.box(-21, 0, 22, 4, 4, 5, 0xffffff); A.box(4, 0, 13.6, 20, 4, 1.2, 0xffffff);
+    A.box(-21, 0, 24.4, 6, 4, 1.4, 0xffffff); A.box(4, 0, 13.6, 20, 4, 1.2, 0xffffff);
     for (i = 0; i < 40; i++) balls.push(A.sphere(0, 0, 0, 1.7, C.ball));
     A.into(null);
     for (i = 0; i <= 200; i += 25) A.box(X0 + i, -82, -41.4, 1.4, i % 100 ? 5 : 9, 1.2, 0xffffff);
     A.tag('Motor', [-210, 0, 28], [-230, 0, 80]); A.tag('Coupler', [-150, 0, 10], [-160, 40, 70]); A.tag('Fixed bearing', [-122, 0, 20], [-100, 70, 80]); A.tag('Floating bearing', [182, 0, 20], [200, 40, 70]);
-    A.tag('Ball nut', [8, -10, 10], [70, -130, 80], carG); A.tag('Nut bracket', [-21, -28, 26], [-60, -150, 130], carG);
+    A.tag('Ball nut', [8, -10, 10], [70, -130, 80], carG); A.tag('Nut housing', [-5, -26, 18], [-60, -150, 130], carG);
     A.tag('Rail', [200, -60, 13], [230, -90, 40]); A.tag('0', [X0, -82, -41], [X0, -104, -46]); A.tag('100', [X0 + 100, -82, -41], [X0 + 100, -104, -46]); A.tag('200 mm', [X0 + 200, -82, -41], [X0 + 200, -104, -46]);
   }, { yaw: -0.42, pitch: 0.4, spin: false, pad: 0.72, aspect: '16 / 11', tick: function (dt) {
     var prev = turns; if (auto) { turns += dir * dt * 3; if (turns > 40) { turns = 40; dir = -1; } if (turns < 0) { turns = 0; dir = 1; } s._set('t', turns); }
@@ -75,7 +75,7 @@ W('drives3d', function (host) {
         var lead = k === 'lead', pitch = lead ? 8 : 5, g = A.put(K.screw(400, { lead: lead, pitch: pitch }), [0, 0, 0]); spinA.push({ g: g, pitch: pitch });
         A.put(K.bk(), [-190, 0, 0], '+x', '+z'); A.put(K.bf(), [190, 0, 0], '+x', '+z'); A.box(-190, 0, -34, 30, 60, 17, C.support); A.box(190, 0, -34, 30, 60, 17, C.support);
         var cp = A.put(K.coupler(), [-217, 0, 0]); spinA.push({ g: cp, pitch: pitch }); A.box(-236, 0, -6, 8, 62, 72, C.part); A.put(K.motor(), [-240, 0, 0], '+x', '+z');
-        A.into(car); A.put(K.nut({ lead: lead }), [0, 0, 0]); A.box(-21, 0, 20, 10, 56, 30, C.part); A.box(-21, 0, 0, 10.4, 60, 60, C.part); A.into(null);
+        A.into(car); A.put(K.nut({ lead: lead }), [0, 0, 0]); A.put(K.nutHouse(26), [0, 0, 0]); A.into(null);
         A.tag(lead ? 'Bronze nut: slides, with friction' : 'Ball nut: balls roll inside', [10, -14, 0], [20, -110, 60], car); A.tag('Motor turns the screw', [-270, 0, 28], [-250, 0, 90]);
       } else if (k === 'rack') {
         var P = [[-210, -114], [-210, -104]], tp = 6.2832, x; for (x = -210; x < 208; x += tp) P.push([x + 1.1, -104], [x + 2.2, -99.6], [x + 4.0, -99.6], [x + 5.1, -104]); P.push([210, -104], [210, -114]);
@@ -292,22 +292,27 @@ W('backlash3d', function (host) {
 });
 
 /* ---------- the whole machine, assembled from the same kit as the main model. Real millimetres.
-   Work coordinates used by the benches: X and Y run 0 to 1220 from the front-left corner of the table, tip = height of the bit tip above the spoilboard ---------- */
+   Work coordinates used by the benches: X and Y run 0 to 1220 from the front-left corner of the cutting area, tip = height of the bit tip above the spoilboard.
+   o.skip = { part: 1 } leaves parts out ---------- */
 function mach3d(A, o) {
-  var S = A.S, G = {}, tip = null; o = o || {};
+  var S = A.S, Q = CNC.GEO, G = {}, sets = {}; o = o || {};
   G.base = A.group(); G.gantry = A.group(); G.car = A.group(G.gantry); G.zs = A.group(G.car);
-  var info = CNC.assemble(A.K, function (part, gk, obj) { if (o.skip && o.skip[part]) return; A.adopt(obj, G[gk]); });
-  var M = { G: G, gan: G.gantry, car: G.car, zg: G.zs, top: info.tableZ, ty: info.toolY,
-    sync: function () { if (!(o.skip && o.skip.chain)) info.sync(-G.gantry.position.z / S, G.car.position.x / S, G.zs.position.y / S); },
-    wx: function (X) { return X - 610; }, wy: function (Y) { return -690 + Y * (1165 / 1220); },
-    set: function (X, Y, tipH) { G.car.position.x = M.wx(X) * S; G.gantry.position.x = 0; G.gantry.rotation.y = 0; G.gantry.position.z = -(M.wy(Y) - M.ty) * S; G.zs.position.y = (tipH - (info.tipZ - info.tableZ)) * S; M.sync(); } };
+  var info = CNC.assemble(A.K, function (part, gk, obj) {
+    if (o.skip && o.skip[part]) return;
+    if (obj.userData.live) { A.adopt(obj, G[gk]); return; }
+    (sets[gk] = sets[gk] || new A.T.Group()).add(obj);
+  });
+  Object.keys(sets).forEach(function (gk) { A.adopt(CNC.fuse(A.T, sets[gk]), G[gk]); });
+  var M = { G: G, gan: G.gantry, car: G.car, zg: G.zs, top: Q.tableZ, ty: Q.toolY, wx: Q.wx, wy: Q.wy,
+    sync: function () { info.sync(-G.gantry.position.z / S, G.car.position.x / S); },
+    set: function (X, Y, tipH) { G.car.position.x = Q.wx(X) * S; G.gantry.position.x = 0; G.gantry.rotation.y = 0; G.gantry.position.z = -(Q.wy(Y) - Q.toolY) * S; G.zs.position.y = (tipH - Q.lift) * S; M.sync(); } };
   return M;
 }
 function bar3d(m, p, q, S, z) { var dx = q[0] - p[0], dy = q[1] - p[1]; m.scale.x = Math.max(0.001, Math.sqrt(dx * dx + dy * dy)); m.position.set((p[0] + q[0]) / 2 * S, z * S, -(p[1] + q[1]) / 2 * S); m.rotation.y = Math.atan2(dy, dx); }
 
 /* ---------- gantry racking ---------- */
 W('racking3d', function (host) {
-  var U = stage3d(host, 'Gantry racking', 'The two Y screws are only linked by electronics. Put one side ahead of the other'), pan = U.pan, read = el('<div class="read"></div>'), homing = 0, EX = 12, SPAN = 1490, M, red = [], tt = 0; // SPAN: distance between the two Y screws
+  var U = stage3d(host, 'Gantry racking', 'The two Y screws are only linked by electronics. Put one side ahead of the other'), pan = U.pan, read = el('<div class="read"></div>'), homing = 0, EX = 12, SPAN = 2 * CNC.GEO.yScrew, YC = -90, M, red = [], tt = 0; // SPAN: distance between the two Y screws. YC: middle of the cutting area
   var s = sliders(pan, [{ k: 'd', label: 'Right side ahead of left side by', min: -8, max: 8, step: 0.1, val: 4, unit: 'mm', dp: 1 }], function () { homing = 0; show(); });
   button(pan, 'Home with a switch on each side', function () { homing = 1; }, false); pan.appendChild(read);
   function show() {
@@ -316,76 +321,77 @@ W('racking3d', function (host) {
   }
   mini3d(U.st, function (A) {
     var C = A.COL, K = A.K, i; M = mach3d(A);
-    A.put(K.limit(), [710, 640, 104], '+y', '+z');
-    var Q = [[-290, -290], [290, -290], [290, 290], [-290, 290]];
-    for (i = 0; i < 4; i++) { var g = A.box(0, 0, 0, 1, 6, 2, 0x3a424c); bar3d(g, Q[i], Q[(i + 1) % 4], A.S, 59); red.push(A.box(0, 0, 0, 1, 10, 3, 0xd9363e)); }
-    A.tag('Y1 screw and motor', [-745, 776, 80], [-800, 800, 330]); A.tag('Y2 screw and motor', [745, 776, 80], [860, 800, 330]); A.tag('Gantry', [-300, 0, 330], [-420, 0, 560], M.gan); A.tag('Bit', [0, -150, 200], [160, -260, 420], M.car);
-  }, { yaw: -0.3, pitch: 0.82, spin: false, pad: 0.8, aspect: '16 / 12', tick: function (dt) {
+    A.put(K.limit(), [775, 654.5, 48], '+z', '-y'); A.box(774.5, 665.5, 48, 15, 7, 36, C.part); // the added switch on the right side
+    var Q = [[-290, YC - 290], [290, YC - 290], [290, YC + 290], [-290, YC + 290]];
+    for (i = 0; i < 4; i++) { var g = A.box(0, 0, 0, 1, 6, 2, 0x3a424c); bar3d(g, Q[i], Q[(i + 1) % 4], A.S, M.top + 1); red.push(A.box(0, 0, 0, 1, 10, 3, 0xd9363e)); }
+    A.tag('Y1 screw and motor', [-741, 780, 80], [-800, 800, 330]); A.tag('Y2 screw and motor', [741, 780, 80], [860, 800, 330]); A.tag('Gantry', [-300, 60, 290], [-420, 60, 560], M.gan); A.tag('Bit', [0, -100, 195], [200, -300, 420], M.car); A.tag('Switch on each side', [775, 654, 60], [980, 420, 300]);
+  }, { yaw: -0.3, pitch: 0.82, spin: false, pad: 0.88, aspect: '16 / 12', tick: function (dt) {
     if (homing) { var d = s.d; d -= Math.sign(d) * dt * 3; if (Math.abs(d) < 0.06) { d = 0; homing = 0; } s._set('d', d); show(); }
     var th = Math.atan(s.d * EX / SPAN), S = 0.001, c = Math.cos(th), sn = Math.sin(th);
-    function P(u, g) { return [u * c, g + u * sn]; } // where the bit is for carriage position u and gantry position g
-    var Q = [P(-290, -290), P(290, -290), P(290, 290), P(-290, 290)], i; for (i = 0; i < 4; i++) bar3d(red[i], Q[i], Q[(i + 1) % 4], S, 60);
+    function P(u, g) { return [u * c, YC + g + u * sn]; } // where the bit is for carriage position u and gantry position g
+    var Q = [P(-290, -290), P(290, -290), P(290, 290), P(-290, 290)], i; for (i = 0; i < 4; i++) bar3d(red[i], Q[i], Q[(i + 1) % 4], S, M.top + 2);
     tt += RM ? 0 : dt * 0.35; var k = tt % 4, f = k % 1, u, g; if (k < 1) { u = -290 + 580 * f; g = -290; } else if (k < 2) { u = 290; g = -290 + 580 * f; } else if (k < 3) { u = 290 - 580 * f; g = 290; } else { u = -290; g = 290 - 580 * f; }
-    M.gan.rotation.y = th; M.gan.position.z = -(g - M.ty * c) * S; M.gan.position.x = M.ty * sn * S; M.car.position.x = u * S; M.zg.position.y = -128 * S; M.sync(); // keeps the bit exactly on the red line
+    M.gan.rotation.y = th; M.gan.position.z = -(YC + g - M.ty * c) * S; M.gan.position.x = M.ty * sn * S; M.car.position.x = u * S; M.zg.position.y = (4 - CNC.GEO.lift) * S; M.sync(); // keeps the bit exactly on the red line
   } });
   show();
 });
 
 /* ---------- homing ---------- */
 W('homing3d', function (host) {
-  var U = stage3d(host, 'Homing and work zero', 'Run a homing cycle, then jog and set a work zero'), pan = U.pan, K = 300 / 1220, M, wzG;
-  var p = { x: 700, y: 520, z: -60 }, tgt = null, ph = 0, homed = false, wz = { x: 0, y: 0, z: 0 }, msg = 'The machine has just been switched on. It has no idea where its axes are.';
+  var U = stage3d(host, 'Homing and work zero', 'Run a homing cycle, then jog and set a work zero'), pan = U.pan, M, wzG, D = CNC.GEO.work;
+  var p = { x: 700, y: -760, z: -50 }, tgt = null, ph = 0, homed = false, wz = { x: 0, y: -1220, z: 0 }, msg = 'The machine has just been switched on. It has no idea where its axes are.';
   var bs = el('<div class="btns"></div>'); pan.appendChild(bs);
   button(bs, 'Run homing cycle', function () { ph = 1; tgt = null; });
   button(bs, 'Set work zero here', function () { wz = { x: p.x, y: p.y, z: p.z }; msg = 'Work zero stored. The offset from machine zero is saved as G54, so it survives a power cut as long as you home again.'; show(); }, true);
-  var js = sliders(pan, [{ k: 'x', label: 'Jog X to', min: 0, max: 1220, step: 10, val: 700, unit: 'mm' }, { k: 'y', label: 'Jog Y to', min: 0, max: 1220, step: 10, val: 520, unit: 'mm' }], function (v) { if (ph) return; tgt = { x: v.x, y: v.y }; if (!homed) msg = 'You can jog before homing, but the numbers mean nothing yet and soft limits cannot protect you.'; });
+  var js = sliders(pan, [{ k: 'x', label: 'Jog X to', min: 0, max: 1220, step: 10, val: 700, unit: 'mm' }, { k: 'y', label: 'Jog Y to', min: -D, max: 0, step: 10, val: -760, unit: 'mm' }], function (v) { if (ph) return; tgt = { x: v.x, y: v.y }; if (!homed) msg = 'You can jog before homing, but the numbers mean nothing yet and soft limits cannot protect you.'; });
   var read = el('<div class="read" aria-live="polite"></div>'); pan.appendChild(read);
   function mv(a, to, sp, dt) { var d = to - p[a]; if (Math.abs(d) <= sp * dt) { p[a] = to; return true; } p[a] += Math.sign(d) * sp * dt; return false; }
   var last = '';
   function show() {
     var dash = homed ? function (v) { return fx(v, 1).replace('-', '−') + '</span>'; } : function () { return '?</span>'; }, nb = '<span style="white-space:nowrap">';
-    var h = '<p style="margin:0 0 6px">' + msg + '</p><dl class="kv"><dt>Machine position</dt><dd>' + nb + 'X' + dash(p.x) + ' ' + nb + 'Y' + dash(p.y) + ' ' + nb + 'Z' + dash(p.z) + '</dd><dt>Work position (G54)</dt><dd>' + nb + 'X' + dash(p.x - wz.x) + ' ' + nb + 'Y' + dash(p.y - wz.y) + ' ' + nb + 'Z' + dash(p.z - wz.z) + '</dd><dt>State</dt><dd class="' + (homed ? 'ok' : 'mid') + '" style="font-family:inherit">' + (ph ? 'homing' : homed ? 'homed' : 'not homed') + '</dd></dl><p class="cap">The orange blocks are the three switches: one at the front of the left Y beam, one at the left end of the gantry and one at the top of the Z axis. The teal cross on the table is the work zero.</p>';
+    var h = '<p style="margin:0 0 6px">' + msg + '</p><dl class="kv"><dt>Machine position</dt><dd>' + nb + 'X' + dash(p.x) + ' ' + nb + 'Y' + dash(p.y) + ' ' + nb + 'Z' + dash(p.z) + '</dd><dt>Work position (G54)</dt><dd>' + nb + 'X' + dash(p.x - wz.x) + ' ' + nb + 'Y' + dash(p.y - wz.y) + ' ' + nb + 'Z' + dash(p.z - wz.z) + '</dd><dt>State</dt><dd class="' + (homed ? 'ok' : 'mid') + '" style="font-family:inherit">' + (ph ? 'homing' : homed ? 'homed' : 'not homed') + '</dd></dl><p class="cap">The orange blocks are the three switches: one at the back of the left Y beam, one at the left end of the gantry and one beside the top of the Z slide. So machine zero is at the back left with the bit raised, and Y counts down as the gantry comes toward the front. The teal cross on the table is the work zero.</p>';
     if (h !== last) { read.innerHTML = h; last = h; }
   }
   mini3d(U.st, function (A) {
     var C = A.COL; M = mach3d(A);
-    wzG = A.group(); A.into(wzG); A.cyl('z', 0, 0, 59, 36, 2, 0x0f8a7e); A.box(0, 0, 60.5, 120, 8, 2, 0x0f8a7e); A.box(0, 0, 60.5, 8, 120, 2, 0x0f8a7e); A.into(null);
-    A.tag('Y switch', [-710, -686, 116], [-900, -700, 340]); A.tag('Front of the machine', [250, -700, 20], [420, -860, 170]); A.tag('Machine zero corner', [-610, -690, 58], [-330, -900, 210]);
-  }, { yaw: -0.42, pitch: 0.6, spin: false, pad: 0.72, aspect: '16 / 12', tick: function (dt) {
+    wzG = A.group(); A.into(wzG); A.cyl('z', 0, 0, M.top + 1, 36, 2, 0x0f8a7e); A.box(0, 0, M.top + 2.5, 120, 8, 2, 0x0f8a7e); A.box(0, 0, M.top + 2.5, 8, 120, 2, 0x0f8a7e); A.into(null);
+    A.tag('Y switch', [-776, 654, 60], [-1000, 640, 330]); A.tag('X switch', [-700, -2, 312], [-820, -60, 560], M.gan); A.tag('Z switch', [-80, -40, 398], [-220, -60, 640], M.car); A.tag('Front of the machine', [250, -700, 30], [420, -860, 170]); A.tag('Machine zero corner', [-610, 520, 76], [-380, 900, 330]);
+  }, { yaw: -0.55, pitch: 0.6, spin: false, pad: 0.84, aspect: '16 / 12', tick: function (dt) {
     if (ph === 1) { msg = '1. Z goes up first, so the bit is clear of clamps and work, until it touches the Z switch.'; if (mv('z', 0, 90, dt)) ph = 2; }
     else if (ph === 2) { msg = '2. X and Y travel quickly toward their switches (the seek pass).'; var a = mv('x', 0, 520, dt), b = mv('y', 0, 520, dt); if (a && b) ph = 3; }
-    else if (ph === 3) { msg = '3. Each axis backs off a few millimetres.'; var a3 = mv('x', 40, 120, dt), b3 = mv('y', 40, 120, dt), c3 = mv('z', -12, 60, dt); if (a3 && b3 && c3) ph = 4; }
+    else if (ph === 3) { msg = '3. Each axis backs off a few millimetres.'; var a3 = mv('x', 40, 120, dt), b3 = mv('y', -40, 120, dt), c3 = mv('z', -12, 60, dt); if (a3 && b3 && c3) ph = 4; }
     else if (ph === 4) { msg = '4. It creeps back slowly and stops the instant the switch clicks. Slow means repeatable: within a few hundredths of a millimetre every time.'; var a4 = mv('x', 0, 22, dt), b4 = mv('y', 0, 22, dt), c4 = mv('z', 0, 8, dt); if (a4 && b4 && c4) ph = 5; }
-    else if (ph === 5) { msg = '5. It pulls off 3 mm so the switches are not left pressed. The point where the switches clicked is machine zero, so from now on every position is known.'; var a5 = mv('x', 3, 20, dt), b5 = mv('y', 3, 20, dt), c5 = mv('z', -3, 10, dt); if (a5 && b5 && c5) { ph = 0; homed = true; js._set('x', 0); js._set('y', 0); } }
+    else if (ph === 5) { msg = '5. It pulls off 3 mm so the switches are not left pressed. The point where the switches clicked is machine zero, so from now on every position is known.'; var a5 = mv('x', 3, 20, dt), b5 = mv('y', -3, 20, dt), c5 = mv('z', -3, 10, dt); if (a5 && b5 && c5) { ph = 0; homed = true; js._set('x', 0); js._set('y', 0); } }
     else if (tgt) { var a6 = mv('x', tgt.x, 700, dt), b6 = mv('y', tgt.y, 700, dt); if (a6 && b6) tgt = null; }
-    M.set(p.x, p.y, 132 + p.z);
-    wzG.position.set(M.wx(wz.x) * 0.001, 0, -M.wy(wz.y) * 0.001); show();
+    M.set(p.x, D + p.y, CNC.GEO.lift + p.z);
+    wzG.position.set(M.wx(wz.x) * 0.001, 0, -M.wy(D + wz.y) * 0.001); show();
   } });
   show();
 });
 
 /* ---------- spoilboard surfacing ---------- */
 W('surface3d', function (host) {
-  var U = stage3d(host, 'Why you surface the spoilboard', 'The bit always travels in a straight line set by the rails, whatever the table does'), pan = U.pan, prog = 0, run = false, EX = 20, M, top, face, bars = [], US = [0.08, 0.3, 0.52, 0.74, 0.94], NX = 60;
+  var U = stage3d(host, 'Why you surface the spoilboard', 'The bit always travels in a straight line set by the rails, whatever the table does'), pan = U.pan, prog = 0, run = false, EX = 20, M, top, face, bars = [], US = [0.08, 0.3, 0.52, 0.74, 0.94], NX = 60, X0 = -625, WD = 1250, YF = -700, YK = 520;
   var s = sliders(pan, [{ k: 't', label: 'Table out of level by', min: 0, max: 3, step: 0.1, val: 1.6, unit: 'mm', dp: 1 }], function () { prog = 0; run = false; });
   var bs = el('<div class="btns"></div>'); pan.appendChild(bs);
   button(bs, 'Surface the spoilboard', function () { prog = 0; run = true; }); button(bs, 'Start again', function () { prog = 0; run = false; }, true);
   var read = el('<div class="read"></div>'), last = ''; pan.appendChild(read);
   function h(u) { return s.t * (u - 0.5) + 0.35 * s.t * Math.sin(u * 9) * 0.5; }
   mini3d(U.st, function (A) {
-    var T = A.T, C = A.COL; M = mach3d(A, { skip: { spoil: 1, chain: 1 } });
+    var T = A.T, C = A.COL; M = mach3d(A, { skip: { spoil: 1 } });
     top = A.plain(new T.PlaneGeometry(0.01, 0.01, NX, 1), C.mdf, { side: T.DoubleSide }); face = A.plain(new T.PlaneGeometry(0.01, 0.01, NX, 1), 0xb79763, { side: T.DoubleSide });
-    A.into(M.zg); A.cyl('z', 0, -150, 195, 32, 10, C.steel); A.into(null);
-    US.forEach(function (u) { bars.push(A.box(-689 + 1378 * u, -704, 0, 30, 6, 1, 0xd9363e)); });
-    A.tag('Spoilboard', [520, -700, 50], [760, -900, 0]); A.tag('The gantry beam is straight', [-500, 60, 330], [-620, 60, 560]); A.tag('Red bars: depth of a "3 mm" groove', [-689 + 1378 * 0.52, -706, 50], [0, -960, 200]);
+    A.box(0, 0, 49, 1398, 1400, 18, C.mdf2);
+    A.into(M.zg); A.cyl('z', 0, M.ty, CNC.GEO.tipZ + 5, 16, 10, C.steel); A.into(null);
+    US.forEach(function (u) { bars.push(A.box(X0 + WD * u, YF - 4, 0, 30, 6, 1, 0xd9363e)); });
+    A.tag('Spoilboard', [520, -700, 80], [600, -860, 10]); A.tag('The gantry beam is straight', [-500, 60, 289], [-620, 60, 560], M.gan); A.tag('Red bars: depth of a "3 mm" groove', [X0 + WD * 0.52, YF - 6, 90], [0, -960, 220]);
   }, { yaw: -0.22, pitch: 0.34, spin: false, pad: 0.72, aspect: '16 / 11', tick: function (dt) {
     if (run) { prog += dt * 0.3; if (prog >= 1) { prog = 1; run = false; } }
-    var S = 0.001, low = Math.min(h(0), h(1), h(0.2), h(0.5), h(0.85)) - 0.15, Z0 = 100, i, u, x, z, a = top.geometry.attributes.position, b = face.geometry.attributes.position;
-    for (i = 0; i <= NX; i++) { u = i / NX; x = (-689 + 1378 * u) * S; z = (Z0 + (u <= prog ? low : h(u)) * EX) * S; a.setXYZ(i, x, z, -700 * S); a.setXYZ(i + NX + 1, x, z, 700 * S); b.setXYZ(i, x, z, 700 * S); b.setXYZ(i + NX + 1, x, 40 * S, 700 * S); }
+    var S = 0.001, low = Math.min(h(0), h(1), h(0.2), h(0.5), h(0.85)) - 0.15, Z0 = 104, i, u, x, z, a = top.geometry.attributes.position, b = face.geometry.attributes.position;
+    for (i = 0; i <= NX; i++) { u = i / NX; x = (X0 + WD * u) * S; z = (Z0 + (u <= prog ? low : h(u)) * EX) * S; a.setXYZ(i, x, z, -YK * S); a.setXYZ(i + NX + 1, x, z, -YF * S); b.setXYZ(i, x, z, -YF * S); b.setXYZ(i + NX + 1, x, 58 * S, -YF * S); }
     a.needsUpdate = true; b.needsUpdate = true; top.geometry.computeVertexNormals(); top.geometry.computeBoundingSphere(); face.geometry.computeBoundingSphere();
     var ds = US.map(function (u) { return u <= prog ? 3 : 3 + (h(u) - h(0.52)); });
     bars.forEach(function (m, j) { var tp = Z0 + (US[j] <= prog ? low : h(US[j])) * EX, d = Math.max(0.05, ds[j]) * EX; m.scale.y = d; m.position.y = (tp - d / 2) * S; });
-    var cutting = run || (prog > 0 && prog < 1); M.set(610, 760, 132); M.car.position.x = (cutting ? -689 + 1378 * prog : -640) * S; M.zg.position.y = ((cutting ? Z0 + low * EX : Z0 + 90) - 190) * S;
+    var cutting = run || (prog > 0 && prog < 1); M.set(610, 560, 0); M.car.position.x = (cutting ? X0 + WD * prog : -610) * S; M.zg.position.y = ((cutting ? Z0 + low * EX : Z0 + 60) - CNC.GEO.tipZ) * S;
     var mx = Math.max.apply(0, ds), mn = Math.min.apply(0, ds), list = ds.map(function (d) { return fx(Math.max(0, d), 1); }).join(', ');
     var htm = (prog >= 1 ? '<span class="big ok">Every cut is 3.0 mm deep</span>The table is now parallel to the machine\'s own motion. It does not matter that it is not level with the floor.' : '<span class="big ' + (mx - mn > 0.3 ? 'no' : 'ok') + '">Depth varies by ' + fx(mx - mn, 1) + ' mm</span>The same program cuts deeper on the high side and shallower on the low side. V-carved letters change width and through-cuts miss in places.') + '<dl class="kv"><dt>Groove depth, left to right</dt><dd>' + list + ' mm</dd></dl><p class="cap">Height differences are drawn 20 times larger than life.</p>';
     if (htm !== last) { read.innerHTML = htm; last = htm; }
@@ -495,15 +501,15 @@ W('forceloop3d', function (host) {
   seg(pan, [[1, 'Show the bend'], [0, 'Perfectly stiff']], 1, function (v) { st.flex = +v; show(); }, 'Frame');
   var read = el('<div class="read"></div>'); pan.appendChild(read);
   function show() {
-    read.innerHTML = 'Push on the bit<span class="big">' + st.f + ' N</span>About ' + fx(st.f / 9.81, 1) + ' kg, pushing sideways on the tip of the bit.' + (st.flex ? '<br>Bit pushed off its path by roughly <b>' + fx(st.f / 500, 2) + ' mm</b>.' : '<br>An ideal frame would not move at all. No real frame is like this.') +
-      '<p style="margin:8px 0 0;font-size:14px">The numbers on the model:</p><ol style="margin:2px 0 0;padding-left:20px;font-size:14px;line-height:1.45"><li>Bit</li><li>Spindle and Z carriage</li><li>X rails and gantry beam</li><li>Gantry uprights and Y blocks</li><li>Y rails and Y beams</li><li>Cross members</li><li>Spoilboard</li><li>Workpiece, and back to the bit</li></ol><p class="cap">The gold beads show the path the force takes. It splits to both sides of the gantry and comes back through the table, so it is a closed loop. Every part on it bends a little, and the bends add up at the bit. <span style="color:#d9363e;font-weight:600">Red arrow</span>: the wood pushing back on the bit. <span style="color:#1c7ed6;font-weight:600">Blue arrow</span>: the bit pushing on the wood. They are equal and opposite. The bend figure assumes a frame stiffness of 500 N per mm at the bit, a fair guess for this type of machine, not a measurement of yours. The lean in the model is exaggerated many times.</p>';
+    read.innerHTML = 'Push on the bit<span class="big">' + st.f + ' N</span>About ' + fx(st.f / 9.81, 1) + ' kg, pushing sideways on the tip of the bit.' + (st.flex ? '<br>Bit pushed off its path by roughly <b>' + fx(st.f / 250, 2) + ' mm</b>.' : '<br>An ideal frame would not move at all. No real frame is like this.') +
+      '<p style="margin:8px 0 0;font-size:14px">The numbers on the model:</p><ol style="margin:2px 0 0;padding-left:20px;font-size:14px;line-height:1.45"><li>Bit</li><li>Spindle and Z carriage</li><li>X rails and gantry beam</li><li>Gantry brackets and Y blocks</li><li>Y rails and Y beams</li><li>Cross members</li><li>Spoilboard</li><li>Workpiece, and back to the bit</li></ol><p class="cap">The gold beads show the path the force takes. It splits to both sides of the gantry and comes back through the table, so it is a closed loop. Every part on it bends a little, and the bends add up at the bit. <span style="color:#d9363e;font-weight:600">Red arrow</span>: the wood pushing back on the bit. <span style="color:#1c7ed6;font-weight:600">Blue arrow</span>: the bit pushing on the wood. They are equal and opposite. The bend figure assumes 250 N of push per mm of bend. That comes from the designer\'s own test of the smaller first version of this machine, which moved 0.16 to 0.22 mm under 50 N. Yours has not been measured. The lean in the model is exaggerated many times.</p>';
   }
   mini3d(U.st, function (A) {
-    var C = A.COL, T = A.T, S = A.S, i; M = mach3d(A, { skip: { chain: 1 } });
-    A.box(0, 0, 78, 460, 300, 40, 0xd9b98a); A.box(-110, 0, 98.6, 240, 8, 1.6, 0x8a6a3a);
+    var C = A.COL, T = A.T, S = A.S, i; M = mach3d(A);
+    A.box(0, 0, 94, 460, 300, 36, 0xd9b98a); A.box(-110, 0, 112.4, 240, 8, 1.6, 0x8a6a3a);
     function V(p) { return new T.Vector3(p[0] * S, p[2] * S, -p[1] * S); }
     [1, -1].forEach(function (sd) {
-      var pts = [[0, 0, 90], [0, 0, 230], [0, -60, 300], [sd * 160, -20, 262], [sd * 700, 0, 262], [sd * 752, 0, 200], [sd * 720, 0, 110], [sd * 710, 0, 50], [sd * 710, -420, 44], [sd * 706, -680, 34], [sd * 620, -680, 22], [sd * 360, -660, 30], [sd * 160, -420, 56], [sd * 50, -120, 60], [0, 0, 90]].map(V);
+      var pts = [[0, 0, 108], [0, 0, 240], [0, 50, 330], [sd * 150, 150, 229], [sd * 690, 163, 229], [sd * 722, 130, 150], [sd * 710, 100, 95], [sd * 710, 40, 50], [sd * 710, -420, 44], [sd * 706, -672, 34], [sd * 610, -680, 22], [sd * 360, -664, 30], [sd * 160, -420, 62], [sd * 50, -120, 70], [0, 0, 108]].map(V); // up the bit, along the gantry, down to the rails, forward along the beams and back through the table
       var cv = new T.CatmullRomCurve3(pts, false, 'centripetal'); curves.push(cv);
       var tube = A.plain(new T.TubeGeometry(cv, 160, 5 * S, 6, false), 0xf2b400, { depthTest: false, transparent: true, opacity: 0.55 }); tube.renderOrder = 8;
       for (i = 0; i < 14; i++) { var b = A.plain(new T.ConeGeometry(13 * S, 38 * S, 10), 0xf2b400, { depthTest: false, transparent: true }); b.renderOrder = 9; b.userData = { c: cv, o: i / 14 }; beads.push(b); }
@@ -513,14 +519,14 @@ W('forceloop3d', function (host) {
       sh.material.depthTest = false; sh.material.transparent = true; sh.renderOrder = 10; cn.renderOrder = 10; cn.rotation.z = -dir * Math.PI / 2; cn.position.x = dir * 146 * S; A.into(null); return g;
     }
     aR = fat(0xd9363e, -1); aB = fat(0x1c7ed6, 1);
-    aR.position.set(190 * S, 120 * S, 0); aB.position.set(-190 * S, 120 * S, 0);
+    aR.position.set(190 * S, 134 * S, 0); aB.position.set(-190 * S, 134 * S, 0);
     A.tag('1', [0, -40, 100], [-120, -220, 300]); A.tag('2', [0, -190, 330], [-300, -260, 520]); A.tag('3', [380, -30, 320], [420, 0, 560]); A.tag('4', [762, -60, 200], [980, -160, 400]);
     A.tag('5', [710, -350, 60], [990, -420, 120]); A.tag('6', [380, -690, 20], [460, -900, 40]); A.tag('7', [-400, -400, 58], [-600, -700, 200]); A.tag('8', [-200, -150, 98], [-460, -260, 330]);
   }, { yaw: -0.24, pitch: 0.42, spin: false, pad: 0.72, aspect: '16 / 12', tick: function (dt) {
     tt += RM ? 0 : Math.max(0, dt); var S = 0.001, k = st.f / 120, up = new M3.Vector3(0, 1, 0);
     beads.forEach(function (b) { var u = (((b.userData.o + tt * 0.07 * (0.5 + k)) % 1) + 1) % 1, p = b.userData.c.getPointAt(u), tg = b.userData.c.getTangentAt(u); b.position.copy(p); b.quaternion.setFromUnitVectors(up, tg); });
     lean = lerp(lean, st.flex ? -0.13 * k : 0, RM ? 1 : Math.min(1, dt * 6));
-    M.set(610, 0, 22); M.gan.position.z = -150 * S; M.car.rotation.z = lean; M.car.position.x = 260 * S * Math.sin(lean); M.car.position.y = 260 * S * (1 - Math.cos(lean));
+    M.set(610, 700, 26); M.car.rotation.z = lean; M.car.position.x = 260 * S * Math.sin(lean); M.car.position.y = 260 * S * (1 - Math.cos(lean));
     var sc = 0.55 + 0.6 * k; aR.scale.set(sc, sc, sc); aB.scale.set(sc, sc, sc);
   } });
   show();

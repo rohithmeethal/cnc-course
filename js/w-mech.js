@@ -73,41 +73,32 @@ W('xsec', function (host, d) {
   function r(x, y, w, h, f, extra) { return '<rect x="' + x * k + '" y="' + y * k + '" width="' + w * k + '" height="' + h * k + '" fill="' + f + '" stroke="var(--ink)" stroke-width="1" ' + (extra || '') + '/>'; }
   function circ(x, y, rad, f) { return '<circle cx="' + x * k + '" cy="' + y * k + '" r="' + rad * k + '" fill="' + f + '" stroke="var(--ink)" stroke-width="1"/>'; }
   function lab(t, x, y, tx, ty, anchor) { return '<line x1="' + x * k + '" y1="' + y * k + '" x2="' + tx * k + '" y2="' + ty * k + '" stroke="var(--ink2)" stroke-width="1"/><circle cx="' + x * k + '" cy="' + y * k + '" r="2.5" fill="var(--ink)"/><text x="' + (tx * k + (anchor === 'end' ? -5 : 5)) + '" y="' + (ty * k + 4) + '" font-size="13" text-anchor="' + (anchor || 'start') + '">' + t + '</text>'; }
-  var cap, W_, H_, aria;
+  var cap, W_, H_, aria, H0, V1;
+  // machine millimetres to drawing: h to the right from H0, v up from the bottom of the view
+  function R(h0, h1, v0, v1, f, extra) { return r(h0 - H0, V1 - v1, h1 - h0, v1 - v0, f, extra); }
+  function X(h0, v0, w, h) { return prof(h0 - H0, V1 - v0 - h, w, h); }
+  function O(h, v, rad, f) { return circ(h - H0, V1 - v, rad, f); }
+  function poly(pts, f, extra) { return '<polygon points="' + pts.map(function (p) { return (p[0] - H0) * k + ',' + (V1 - p[1]) * k; }).join(' ') + '" fill="' + f + '" stroke="var(--ink)" stroke-width="1" ' + (extra || '') + '/>'; }
+  function T(t, h, v, th, tv, anchor) { return lab(t, h - H0, V1 - v, th - H0, V1 - tv, anchor); }
   if (d.mode === 'gantry') {
-    W_ = 330; H_ = 215; aria = 'Side view of the gantry I-beam with rails on the front edges and the ball screw between them';
-    var ox = 150, oy = 50; // origin: top-left of the beam envelope. Front of machine is to the left.
-    out += prof(ox, oy, 60, 20) + prof(ox + 30, oy + 20, 20, 80) + prof(ox, oy + 100, 60, 20);
-    out += r(ox - 15, oy + 2.5, 15, 15, 'var(--steel)') + r(ox - 15, oy + 102.5, 15, 15, 'var(--steel)');
-    out += r(ox - 28, oy - 6, 20, 32, 'var(--good)', 'opacity=".75"') + r(ox - 28, oy + 94, 20, 32, 'var(--good)', 'opacity=".75"');
-    out += r(ox - 28, oy + 29, 36, 62, 'var(--part)', 'opacity=".55"') + circ(ox + 5, oy + 60, 8, 'var(--steel)');
-    out += r(ox - 40, oy - 40, 12, 190, 'var(--part)');
-    out += r(ox - 55, oy - 35, 15, 180, 'var(--steel)') + r(ox - 80, oy + 10, 25, 120, 'var(--part)', 'opacity=".5"');
-    out += lab('2060 laid flat (top flange)', ox + 50, oy + 10, ox + 75, oy - 12);
-    out += lab('2080 upright (web)', ox + 45, oy + 60, ox + 75, oy + 50);
-    out += lab('2060 laid flat (bottom flange)', ox + 50, oy + 110, ox + 75, oy + 135);
-    out += lab('X rails on the front edges', ox - 8, oy + 110, ox + 75, oy + 155);
-    out += lab('X ball screw', ox + 5, oy + 60, ox + 75, oy + 78);
-    out += lab('X carriage plate', ox - 34, oy - 30, ox - 60, oy - 22, 'end');
-    out += lab('Z rail and slide', ox - 68, oy + 70, ox - 90, oy + 70, 'end');
-    out += lab('Rail blocks', ox - 22, oy + 100, ox - 60, oy + 150, 'end');
-    cap = 'Gantry seen from the side, to scale. Front of the machine is on the left. The three extrusions bolt together into an I-beam: the upright 2080 resists sagging, the two flat 2060s resist front-to-back bending and give the two X rails a wide stance.';
+    H0 = -215; V1 = 345; W_ = 400; H_ = 215; aria = 'Side view of the gantry I-beam with rails on the front edges and the ball screw between them';
+    out += X(33, 269, 60, 20) + X(53, 189, 20, 80) + X(33, 169, 60, 20);
+    [[73, 1], [53, -1]].forEach(function (f) { out += poly([[f[0], 189], [f[0] + f[1] * 28, 189], [f[0], 217]], 'var(--warn)', 'opacity=".55"') + poly([[f[0], 269], [f[0] + f[1] * 28, 269], [f[0], 241]], 'var(--warn)', 'opacity=".55"'); });
+    [179, 279].forEach(function (z) { out += R(18, 33, z - 7.5, z + 7.5, 'var(--steel)') + R(5, 28.7, z - 17, z + 17, 'var(--good)', 'opacity=".75"'); });
+    out += R(5, 46, 204, 254, 'var(--part)', 'opacity=".55"') + O(19.5, 229, 8, 'var(--steel)');
+    out += R(-12, 5, 159, 335, 'var(--part)') + R(-27, -12, 159, 335, 'var(--steel)') + R(-40, -16.3, 296, 335, 'var(--good)', 'opacity=".75"') + R(-60, -40, 288, 335, 'var(--part)', 'opacity=".55"');
+    out += T('2060 laid flat (top flange)', 82, 279, 105, 312) + T('2080 upright (web)', 66, 236, 105, 246) + T('Corner brackets', 82, 197, 105, 214) + T('2060 laid flat (bottom flange)', 82, 179, 105, 182);
+    out += T('X ball screw and nut housing', 19.5, 229, -75, 240, 'end') + T('X rail and block', 14, 279, -75, 262, 'end') + T('X carriage plate', -4, 215, -75, 215, 'end') + T('Z rail', -20, 180, -75, 180, 'end') + T('Z slide', -52, 312, -75, 312, 'end');
+    cap = 'Gantry seen from the side, to scale. Front of the machine is on the left. The three extrusions bolt together into an I-beam: the upright 2080 resists sagging, the two flat 2060s resist front-to-back bending and give the two X rails a wide stance. The top of the Z axis is cut off here.';
   } else {
-    W_ = 260; H_ = 175; aria = 'Front view of one Y base beam with rail on top, ball screw on the outer face and cross member on the inner face';
-    var bx = 115, by = 62;
-    out += r(bx + 20, by + 22, 110, 18, 'var(--mdf)') + prof(bx + 20, by + 40, 110, 40);
-    out += prof(bx, by, 20, 80);
-    out += r(bx + 2.5, by - 15, 15, 15, 'var(--steel)') + r(bx - 7, by - 28, 34, 24, 'var(--good)', 'opacity=".75"');
-    out += r(bx - 54, by - 55, 24, 113, 'var(--part)') + r(bx - 54, by - 55, 90, 27, 'var(--part)');
-    out += r(bx - 54, by - 28, 52, 86, 'var(--part)', 'opacity=".55"') + circ(bx - 25, by + 30, 8, 'var(--steel)');
-    out += lab('HGR15 rail on the top slot', bx + 10, by - 8, bx + 48, by - 8);
-    out += lab('Rail block', bx + 24, by - 12, bx + 48, by - 22);
-    out += lab('MDF spoilboard', bx + 100, by + 31, bx + 100, by + 8);
-    out += lab('2040 cross member', bx + 90, by + 60, bx + 70, by + 98);
-    out += lab('2080 on edge', bx + 10, by + 70, bx + 30, by + 98, 'end');
-    out += lab('Ball screw and nut bracket', bx - 25, by + 30, bx - 40, by + 98, 'end');
-    out += lab('Gantry side plate', bx - 44, by - 44, bx - 62, by - 44, 'end');
-    cap = 'One Y base beam seen from the front, to scale. The 2080 stands on edge. The rail sits on its narrow top face, the ball screw runs along its outer face with its nut bolted into a bracket on the gantry side plate, and the 2040 cross members bolt to the lower half of its inner face with the spoilboard on top.';
+    H0 = -905; V1 = 200; W_ = 400; H_ = 245; aria = 'Front view of the left Y base beam with the rail on top, the ball screw on the outer face and a cross member on the inner face';
+    out += X(-700, 0, 150, 40) + R(-700, -550, 40, 58, 'var(--mdf)', 'opacity=".75"') + R(-625, -550, 58, 76, 'var(--mdf)') + X(-720, 0, 20, 80);
+    out += R(-717.5, -702.5, 80, 95, 'var(--steel)') + R(-727, -693, 84.3, 108, 'var(--good)', 'opacity=".75"');
+    out += R(-750, -692, 108, 169, 'var(--part)') + X(-770, 88, 20, 40) + X(-770, 128, 20, 60) + R(-780, -770, 12, 128, 'var(--part)') + R(-770, -723, 26, 74, 'var(--part)', 'opacity=".55"') + O(-741, 50, 14, 'var(--steel)') + O(-741, 50, 8, 'var(--metal)');
+    out += T('Gantry bracket, printed', -715, 145, -675, 160) + T('Rail block', -696, 98, -675, 128) + T('HGR15 rail', -707, 84, -675, 104);
+    out += T('Spoilboard', -580, 67, -580, 92) + T('Base board', -660, 49, -660, 78) + T('2040 cross member', -640, 20, -625, -25) + T('2080 on edge', -710, 10, -700, -32, 'end');
+    out += T('Upright', -760, 160, -800, 170, 'end') + T('Nut plate, printed', -775, 104, -800, 118, 'end') + T('Ball screw and nut', -741, 50, -800, 50, 'end');
+    cap = 'The left Y base beam seen from the front, to scale. The 2080 stands on edge. The rail sits on its narrow top face and carries the gantry bracket. The ball screw runs along its outer face, and its nut bolts to the plate that hangs down from the gantry. The 2040 cross members bolt to the lower half of the inner face with the table on top.';
   }
   host.outerHTML = '<figure style="max-width:700px"><svg viewBox="0 0 ' + W_ * k + ' ' + H_ * k + '" role="img" aria-label="' + aria + '" style="color:var(--ink)">' + out + '</svg><figcaption>' + cap + '</figcaption></figure>';
 });

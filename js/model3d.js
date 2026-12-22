@@ -1,22 +1,24 @@
-/* A simplified 3D model of the HTMCNC MK2, built from boxes and cylinders in millimetres.
+/* The 3D model of the HTMCNC MK2 and the views that show it. The machine itself is assembled in kit3d.js.
    Machine axes: X left-right along the gantry, Y front-back along the base, Z up. */
 CNC.partInfo = {
   ybeam: { n: 'Y base beams', spec: '2 × 2080 extrusion, 1400 mm, standing on edge', what: 'The two long beams the whole gantry travels along.', why: 'Standing on edge puts 80 mm of aluminium in the direction of the load, so the beam barely sags under the gantry.' },
-  cross: { n: 'Cross members', spec: '4 × 2040 extrusion, 1400 mm', what: 'They tie the two Y beams together and carry the spoilboard.', why: 'Without them the two beams could spread, twist or go out of parallel.' },
-  spoil: { n: 'Spoilboard', spec: 'MDF sheet, about 18 mm', what: 'A sacrificial table. Your work is clamped to it and the bit is allowed to cut slightly into it.', why: 'You need to cut all the way through a sheet without hitting the frame.' },
+  cross: { n: 'Cross members', spec: '4 × 2040 extrusion, 1400 mm', what: 'They tie the two Y beams together and carry the table.', why: 'Without them the two beams could spread, twist or go out of parallel.' },
+  spoil: { n: 'Table and spoilboard', spec: 'Two MDF sheets, about 18 mm each. Not in the kit', what: 'A base board fills the space between the beams. A second board on top, the spoilboard, takes the cuts, and has a grid of holes for clamps.', why: 'You need to cut all the way through a sheet without hitting the frame. When the top board is worn out you replace only that one.' },
   rail: { n: 'Linear rails', spec: 'HGR15: 4 × 1400 mm, 2 × 300 mm', what: 'Hardened steel tracks. They decide the direction each axis may move in.', why: 'A rail allows motion along its length and blocks every other motion. That is what keeps a cut straight.' },
   block: { n: 'Rail blocks', spec: '12 × HGH15 carriages, 2 per rail', what: 'Carriages full of recirculating steel balls that roll along the rail.', why: 'Rolling balls give almost no friction and almost no play at the same time.' },
-  screw: { n: 'Ball screws', spec: 'SFU1605: 3 × 1400 mm, 1 × 300 mm', what: 'A threaded shaft. Turning it pushes a ball nut along, 5 mm for every full turn.', why: 'It converts the motor\'s rotation into precise straight-line motion with very little backlash.' },
-  bearing: { n: 'Screw end supports', spec: '7001 angular contact pairs (fixed end), 6000 bearings (floating end), FM12 lock nuts', what: 'Bearing housings that hold each end of a ball screw.', why: 'The fixed end takes all the push and pull. The floating end only stops the screw from whipping.' },
-  plate: { n: 'Gantry side plates', spec: '3D printed', what: 'They carry the gantry beam and connect it to the Y rail blocks and Y ball nuts.', why: 'This is where the Y motors\' push enters the gantry, so stiffness here matters a lot.' },
-  gantry: { n: 'Gantry beam', spec: '2060 + 2080 + 2060, 1500 mm, bolted as an I-beam', what: 'The bridge that spans the table and carries the X and Z axes.', why: 'An I-beam shape resists bending both downward and front-to-back while staying light.' },
-  motor: { n: 'Stepper motors', spec: '4 × NEMA 23, 3 A, 200 steps per turn', what: 'Motors that turn in exact small steps: two on Y, one on X, one on Z.', why: 'Counting steps lets the controller know the position without any sensor.' },
+  screw: { n: 'Ball screws', spec: 'SFU1605: 3 × 1400 mm, 1 × 300 mm', what: 'A threaded shaft, 5 mm of travel for every full turn. One runs beside each Y beam, one along the gantry and a short one up the Z axis.', why: 'It converts the motor\'s rotation into precise straight-line motion with very little backlash.' },
+  nut: { n: 'Ball nuts', spec: '4 × SFU1605 nuts, one per screw', what: 'The nut rides along the screw as it turns. It is bolted by its flange to the part that has to move.', why: 'Every push from a motor passes through one of these nuts. Two flats on the flange let it sit close beside the beam.' },
+  bearing: { n: 'Screw end supports', spec: 'Printed blocks. Fixed end: 7001 angular contact pair and FM12 lock nut. Floating end: 6000 bearing', what: 'Bearing housings that hold each end of a ball screw.', why: 'The fixed end takes all the push and pull. The floating end only stops the screw from whipping.' },
+  plate: { n: 'Gantry brackets', spec: '3D printed, one set per side', what: 'A wedge-shaped bracket sits on the two Y rail blocks and carries the end of the gantry beam. A plate outside it reaches down to the Y ball nut.', why: 'This is where the Y motors\' push enters the gantry, so stiffness here matters a lot.' },
+  gantry: { n: 'Gantry beam and uprights', spec: '2060 + 2080 + 2060, 1500 mm, bolted as an I-beam. Uprights: 2 × 2060, 200 mm', what: 'The bridge that spans the table and carries the X and Z axes. A short upright closes each end.', why: 'An I-beam shape resists bending both downward and front-to-back while staying light.' },
+  motor: { n: 'Stepper motors', spec: '4 × NEMA 23 (57HS76), 3 A, 200 steps per turn', what: 'Motors that turn in exact small steps: two at the back for Y, one at the left end of the gantry for X, one on top for Z.', why: 'Counting steps lets the controller know the position without any sensor.' },
+  mount: { n: 'Motor mounts', spec: '3D printed, 4 pieces', what: 'Each one holds a motor square to its ball screw, with room for the coupler between them.', why: 'If the mount bends, the screw waits while the motor turns, and the axis lags behind.' },
   coupler: { n: 'Shaft couplers', spec: 'D20 × L30, 8 mm to 10 mm', what: 'Short clamps that join each motor shaft to its ball screw.', why: 'They pass the torque and forgive a small misalignment between motor and screw.' },
-  zaxis: { n: 'X carriage and Z axis', spec: 'Printed plates on 4 X blocks, with 2 × 300 mm rails and a 300 mm screw', what: 'The carriage rides left-right on the gantry. The Z slide on it moves the spindle up and down.', why: 'Z sets the depth of cut. It carries the spindle\'s weight and all the cutting force.' },
-  spindle: { n: 'Spindle or router', spec: 'Not in the kit: trim router or VFD spindle, 65 mm body', what: 'The motor that spins the cutting bit at 10,000 to 24,000 rpm.', why: 'The axes only position the tool. The spindle does the actual cutting.' },
+  zaxis: { n: 'X carriage and Z axis', spec: 'Printed plates: a carriage on 4 X blocks, a slide on 4 Z blocks, and a 65 mm clamp', what: 'The carriage rides left-right on the gantry. The Z slide on it moves the cutting motor up and down.', why: 'Z sets the depth of cut. It carries the weight of the cutting motor and all the cutting force.' },
+  spindle: { n: 'Router or spindle', spec: 'Not in the kit: a trim router (shown) or a VFD spindle with a 65 mm body', what: 'The motor that spins the cutting bit at 10,000 to 24,000 rpm.', why: 'The axes only position the tool. This motor does the actual cutting.' },
   bit: { n: 'Bit (end mill)', spec: 'Usually 3.175 mm or 6 mm shank', what: 'The cutter. Its shape decides what kind of cut you get.', why: 'Every dimension the machine cuts is measured from the centre and tip of this tool.' },
-  limit: { n: 'Limit switches', spec: '3 in the kit', what: 'Switches at the end of each axis.', why: 'The machine finds its home position by touching them, and they stop it running off the end.' },
-  chain: { n: 'Cable chains', spec: '3 chains, one per axis', what: 'Chains of hinged plastic links with the motor and switch cables running inside. One end is bolted to the part that stays still, the other end to the part that moves, and the spare length rolls along as a U-shaped loop. Jog the machine in the next lesson to watch them roll.', why: 'A loose cable on a moving machine snags, kinks and finally breaks inside its insulation. The chain forces every cable to bend in one gentle, fixed curve, always in the same place.' }
+  limit: { n: 'Limit switches', spec: '3 lever switches in the kit', what: 'Small switches at one end of each axis: X at the left end of the gantry, Y at the back of the left beam, Z beside the top of the slide.', why: 'The machine finds its home position by touching them, and they stop it running off the end.' },
+  chain: { n: 'Cable chains', spec: '3 one-metre lengths, clipped together into two runs', what: 'Chains of hinged plastic links with the motor and switch cables running inside. One run lies along the left side for Y, the other rides on top of the gantry for X. One end is bolted to the part that stays still, the other to the part that moves, and the spare length rolls along as a U-shaped loop. Jog the machine to watch them roll.', why: 'A loose cable on a moving machine snags, kinks and finally breaks inside its insulation. The chain forces every cable to bend in one gentle, fixed curve, always in the same place.' }
 };
 
 /* Shared mouse and touch handling for every 3D view.
@@ -85,16 +87,22 @@ CNC.Model = function (host, opt) {
   var G = { base: new T.Group(), gantry: new T.Group(), car: new T.Group(), zs: new T.Group() };
   scene.add(G.base); scene.add(G.gantry); G.gantry.add(G.car); G.car.add(G.zs);
   // every part comes from the shared kit (kit3d.js), so it matches the close-up models elsewhere in the course
-  var K = CNC.kit(T, S), tipObj = null;
+  var K = CNC.kit(T, S), GEO = CNC.GEO, sets = {};
+  // pieces of one part that move together become one mesh per colour, which keeps the model quick to draw
   var INFO = CNC.assemble(K, function (part, gk, obj, st) {
-    var list = []; obj.traverse(function (m) { if (m.isMesh) list.push(m); });
-    list.forEach(function (m) {
-      m.userData.part = m.userData.sub || part; m.userData.step = st; m.userData.base = m.material.color.getHex(); m.userData.g = G[gk];
-      if (m.userData.edge) m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry, 30), new T.LineBasicMaterial({ color: 0x1b2530, transparent: true, opacity: 0.35 })));
+    var id = gk + '|' + part + '|' + st + (obj.userData.live ? '|' + Object.keys(sets).length : ''), q = sets[id];
+    if (!q) { q = sets[id] = new T.Group(); q.userData = { gk: gk, part: part, st: st }; }
+    q.add(obj);
+  });
+  Object.keys(sets).forEach(function (id) {
+    var q = sets[id], u = q.userData; CNC.fuse(T, q); G[u.gk].add(q);
+    q.traverse(function (m) {
+      if (!m.isMesh) return;
+      Object.assign(m.userData, { part: m.userData.sub || u.part, step: u.st, base: m.material.color.getHex() });
       meshes.push(m);
     });
-    G[gk].add(obj); if (obj.userData.tip) tipObj = obj;
   });
+  meshes.forEach(function (m) { if (m.userData.edge) m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry, 30), new T.LineBasicMaterial({ color: 0x1b2530, transparent: true, opacity: 0.35 }))); });
   this.maxStep = INFO.steps;
 
   /* axis arrows and labels at the work origin (front-left corner of the table) */
@@ -106,7 +114,7 @@ CNC.Model = function (host, opt) {
   }
   function axis(dir, col, txt) {
     /* The axis marker stands outside the front-left corner of the frame, and is drawn over everything, so no part of the machine can hide it. */
-    var o = new T.Vector3(-0.96, 0.0, 0.86), a = new T.ArrowHelper(dir, o, 0.36, col, 0.07, 0.04); ax.add(a);
+    var o = new T.Vector3(-1.0, 0.0, 0.86), a = new T.ArrowHelper(dir, o, 0.36, col, 0.07, 0.04); ax.add(a);
     [a.line, a.cone].forEach(function (q) { q.material.depthTest = false; q.material.transparent = true; q.renderOrder = 10; });
     var sp = sprite(txt, '#' + col.toString(16).padStart(6, '0')); sp.position.copy(o).addScaledVector(dir, 0.42); ax.add(sp);
   }
@@ -116,17 +124,14 @@ CNC.Model = function (host, opt) {
   /* tool path trace */
   var trace = null;
 
-  /* position: x,y in 0..1220, z in 0..-130 */
+  /* position: x, y in 0..1220 across the cutting area, z = 0 with the bit fully raised and negative going down */
   this.pos = { x: 610, y: 500, z: -40 };
   this.setPos = function (x, y, zz) {
     self.pos = { x: x, y: y, z: zz };
-    G.car.position.x = (-610 + x) * S;
-    G.gantry.position.z = -((-690 + y * (1165 / 1220)) + 150) * S;
-    G.zs.position.y = zz * S; // z = 0 is the top of travel
-    INFO.sync(-G.gantry.position.z / S, G.car.position.x / S, zz); // cable chains follow the axes
+    var cx = GEO.wx(x), gy = GEO.wy(y) - GEO.toolY;
+    G.car.position.x = cx * S; G.gantry.position.z = -gy * S; G.zs.position.y = zz * S;
+    INFO.sync(gy, cx); // cable chains follow the axes
   };
-  /* The slide is modelled at the top of its travel with the bit tip at 190 mm; table top is 58 mm. */
-  this.tipWorld = function () { var v = new T.Vector3(); tipObj.getWorldPosition(v); return v; };
 
   /* highlight */
   this.highlight = function (key) {
@@ -137,24 +142,21 @@ CNC.Model = function (host, opt) {
       if (m.userData.part === 'spoil') m.visible = key !== 'cross';
     });
   };
-  /* Fly the camera to a part: turn to a flattering angle and zoom so the part fills the view. */
-  var SHOT = { ybeam: [-0.95, 0.32], cross: [-0.5, 0.85], spoil: [-0.4, 0.8], rail: [-0.85, 0.42], block: [-0.25, 1.15], screw: [-1.15, 0.3], bearing: [-1.0, 0.36], plate: [-1.25, 0.24], gantry: [-0.3, 0.42], motor: [0.75, 0.38], coupler: [-1.75, 0.35], zaxis: [-0.5, 0.24], spindle: [-0.42, 0.18], bit: [-0.35, 0.18], limit: [-0.95, 0.4], chain: [-0.35, 0.3] };
-  var NEAR = { // which instances of a repeated part the camera frames
-    motor: function (m) { return m.userData.g === G.gantry || m.userData.g === G.car; },
-    coupler: function (m) { return m.userData.g === G.base && m.getWorldPosition(new T.Vector3()).x < 0; },
-    block: function (m) { return m.userData.g === G.car; },
-    limit: function (m) { return m.userData.g === G.gantry; },
-    chain: function (m) { return m.userData.g === G.gantry; }
+  /* Fly the camera to a part. Each entry names the best example of that part to look at: the group it moves with, its position in
+     machine millimetres, how much around it to show (mm), and the direction to look from (turn, tilt). */
+  var FOCUS = {
+    ybeam: ['base', -710, -260, 40, 520, -0.95, 0.32], cross: ['base', 0, -250, 20, 820, -0.5, 0.85], spoil: ['base', 0, -90, 76, 860, -0.4, 0.8], rail: ['gantry', -420, 10, 180, 420, -0.62, 0.4],
+    block: ['gantry', -705, -30, 96, 130, 0.72, 0.5], screw: ['gantry', -330, 20, 229, 330, -0.55, 0.22], nut: ['gantry', -741, -28, 52, 120, -0.72, 0.3], bearing: ['base', -741, 668, 52, 140, -1.05, 0.55],
+    plate: ['gantry', -742, 0, 110, 210, -0.85, 0.34], gantry: ['gantry', 0, 60, 229, 780, -0.32, 0.42], motor: ['gantry', -800, 10, 229, 190, -0.8, 0.38], mount: ['base', -745, 715, 50, 140, -1.75, 0.6],
+    coupler: ['base', -741, 711, 50, 90, -1.35, 0.75], zaxis: ['car', 0, -40, 320, 290, -0.52, 0.22], spindle: ['zs', 0, -100, 290, 200, -0.42, 0.16], bit: ['zs', 0, -100, 200, 75, -0.35, 0.12],
+    limit: ['gantry', -700, 0, 302, 95, -0.55, 0.5], chain: ['gantry', 60, 60, 340, 480, -0.35, 0.3]
   };
   var fly = null;
   this.flyTo = function (key) {
-    var box = new T.Box3(), any = false, only = NEAR[key];
+    var f = FOCUS[key]; if (!f) return;
     scene.updateMatrixWorld(true);
-    meshes.forEach(function (m) { if (m.userData.part !== key) return; if (only && !only(m)) return; box.expandByObject(m); any = true; });
-    if (!any) return;
-    var c = box.getCenter(new T.Vector3()), r = box.getSize(new T.Vector3()).length() / 2, sh = SHOT[key] || [-0.62, 0.5];
-    var dy = sh[0] - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
-    fly = { t0: performance.now(), dur: 1400, y0: yaw, y1: yaw + dy, p0: pitch, p1: sh[1], d0: dist, d1: clamp(r * 3.0 + 0.6, 0.9, 3.2), a: target.clone(), b: c };
+    var c = G[f[0]].localToWorld(new T.Vector3(f[1] * S, f[3] * S, -f[2] * S)), dy = f[5] - yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    fly = { t0: performance.now(), dur: 1400, y0: yaw, y1: yaw + dy, p0: pitch, p1: f[6], d0: dist, d1: Math.max(0.3, f[4] * S * 3.4), a: target.clone(), b: c };
     if (RM) fly.dur = 1;
   };
   function flyStep() {
@@ -222,13 +224,13 @@ CNC.Model = function (host, opt) {
   this.setTrace = function (pts, segs) {
     if (trace) { scene.remove(trace); trace.geometry.dispose(); }
     if (!pts || pts.length < 2) { trace = null; return; }
-    var geo = new T.BufferGeometry().setFromPoints(pts.map(function (p) { return new T.Vector3((-610 + p[0]) * S, (58 + 1 + Math.max(0, p[2] + 0)) * S, -(-690 + p[1] * (1165 / 1220)) * S); }));
+    var geo = new T.BufferGeometry().setFromPoints(pts.map(function (p) { return new T.Vector3(GEO.wx(p[0]) * S, (GEO.tableZ + 1 + Math.max(0, p[2])) * S, -GEO.wy(p[1]) * S); }));
     trace = new (segs ? T.LineSegments : T.Line)(geo, new T.LineBasicMaterial({ color: 0xe8590c, transparent: true })); scene.add(trace);
   };
   this.setPos(this.pos.x, this.pos.y, this.pos.z); this.view(opt.view || 'iso'); size(); frame();
   onClean(function () {
     dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect();
-    meshes.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); });
+    meshes.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); m.children.forEach(function (e) { e.geometry.dispose(); e.material.dispose(); }); });
     renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {}
   });
 };
@@ -253,12 +255,12 @@ W('m3d-jog', function (host) {
   function upd(s) {
     m.setPos(s.x, s.y, s.z);
     read.innerHTML = 'Position<span class="big"><b class="x">X' + fx(s.x, 0) + '</b> <b class="y">Y' + fx(s.y, 0) + '</b> <b class="z">Z' + fx(s.z, 0) + '</b></span>' +
-      '<span class="cap">Z0 is the top of travel here. Negative Z goes down, toward the table.</span>';
+      '<span class="cap">Z0 is the top of travel here. Negative Z goes down. At Z−' + CNC.GEO.lift + ' this bit touches the table.</span>';
   }
   var s = sliders(pan, [
     { k: 'x', label: 'X: carriage along the gantry', min: 0, max: 1220, val: 610, unit: 'mm' },
     { k: 'y', label: 'Y: whole gantry along the base', min: 0, max: 1220, val: 500, unit: 'mm' },
-    { k: 'z', label: 'Z: spindle up and down', min: -130, max: 0, val: -40, unit: 'mm' }], upd);
+    { k: 'z', label: 'Z: spindle up and down', min: -CNC.GEO.lift, max: 0, val: -40, unit: 'mm' }], upd);
   pan.appendChild(read); upd(s);
   var bs = el('<div class="btns"></div>'); pan.appendChild(bs);
   var play = null;
@@ -267,7 +269,7 @@ W('m3d-jog', function (host) {
     var o = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; o.push([cx + r * Math.cos(a), cy + r * Math.sin(a), i ? 1 : 0]); }
     return o;
   }
-  var TAU = Math.PI * 2;
+  var TAU = Math.PI * 2, DOWNZ = 1 - CNC.GEO.lift, UPZ = 40 - CNC.GEO.lift;
   var PATHS = {
     'Trace a square': [[300, 300, 0], [900, 300, 1], [900, 900, 1], [300, 900, 1], [300, 300, 1]],
     'Trace a circle': arc(610, 610, 330, -TAU / 4, TAU * 3 / 4, 72),
@@ -295,14 +297,14 @@ W('m3d-jog', function (host) {
           if (!done) { done = 1; m.setTrace(segs(P.length - 1), true); }
           if (h > 3.5) { m.setTrace(null); play = null; return; }
           m.traceAlpha(h < 2 ? 1 : 1 - (h - 2) / 1.5);
-          zc = lerp(zc, -70, 0.15); s._set('z', zc); upd(s); return;
+          zc = lerp(zc, UPZ, 0.15); s._set('z', zc); upd(s); return;
         }
         var k = 0; while (k < P.length - 2 && L[k + 1] <= d) k++;
         var g = (d - L[k]) / Math.max(1e-6, L[k + 1] - L[k]);
         cx = lerp(P[k][0], P[k + 1][0], g); cy = lerp(P[k][1], P[k + 1][1], g); down = !!P[k + 1][2];
         m.setTrace(segs(k, cx, cy), true);
       }
-      zc = lerp(zc, down ? -110 : -70, 0.25);
+      zc = lerp(zc, down ? DOWNZ : UPZ, 0.25);
       s._set('x', cx); s._set('y', cy); s._set('z', zc); upd(s);
     };
   }
@@ -439,14 +441,33 @@ CNC.Mini = function (host, build, opt) {
       var lm = new T.LineBasicMaterial({ color: TAGBG, depthTest: false, transparent: true, opacity: 0.75 }), ln = new T.Line(lg, lm); ln.renderOrder = 11; tags.add(ln);
       var dg = new T.SphereGeometry(1, 10, 8), dm = new T.MeshBasicMaterial({ color: TAGBG, depthTest: false, transparent: true }), dot = new T.Mesh(dg, dm); dot.position.set(at[0] * S, at[2] * S, -at[1] * S); dot.renderOrder = 11; dot.userData.dot = 1; tags.add(dot);
       disposables.push(lg, lm, dg, dm);
-      if (follow) live.push({ f: follow, at: dot.position.clone(), off: sp.position.clone().sub(dot.position), sp: sp, ln: ln, dot: dot });
+      labels.push({ sp: sp, ln: ln, dot: dot, home: sp.position.clone(), dx: 0, dy: 0 });
+      if (follow) live.push({ f: follow, at: dot.position.clone(), off: sp.position.clone().sub(dot.position), q: labels[labels.length - 1] });
     }
   };
-  var live = [], tv = new T.Vector3();
+  var live = [], labels = [], tv = new T.Vector3();
   function tagsUpdate() {
-    live.forEach(function (t) {
-      t.f.updateWorldMatrix(true, false); tv.copy(t.at).applyMatrix4(t.f.matrixWorld); t.dot.position.copy(tv); t.sp.position.copy(tv).add(t.off);
-      var p = t.ln.geometry.attributes.position; p.setXYZ(0, tv.x, tv.y, tv.z); p.setXYZ(1, t.sp.position.x, t.sp.position.y, t.sp.position.z); p.needsUpdate = true; t.ln.geometry.computeBoundingSphere();
+    live.forEach(function (t) { t.f.updateWorldMatrix(true, false); tv.copy(t.at).applyMatrix4(t.f.matrixWorld); t.q.dot.position.copy(tv); t.q.home.copy(tv).add(t.off); });
+  }
+  /* Keep every label inside the picture and off its neighbours. Works in screen units (-1 to 1) and eases, so labels glide and never jump. */
+  function tagsLayout(first) {
+    var tanV = Math.tan(cam.fov * Math.PI / 360), L = labels.length, i, j, n, a, b;
+    cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+    labels.forEach(function (q) {
+      tv.copy(q.home).applyMatrix4(cam.matrixWorldInverse); var d = Math.max(1e-4, -tv.z); q.p = tv.copy(q.home).project(cam).clone();
+      q.hh = q.sp.scale.y / 2 / (d * tanV); q.hw = q.sp.scale.x / 2 / (d * tanV * cam.aspect); q.x = q.p.x; q.y = q.p.y;
+    });
+    function inside(q) { q.x = clamp(q.x, -1 + q.hw + 0.02, 1 - q.hw - 0.02); q.y = clamp(q.y, -0.98 + q.hh, 0.98 - q.hh); }
+    labels.forEach(inside);
+    for (n = 0; n < 6; n++) for (i = 0; i < L; i++) for (j = i + 1; j < L; j++) {
+      a = labels[i]; b = labels[j]; if (Math.abs(a.x - b.x) > a.hw + b.hw + 0.01) continue;
+      var g = (a.hh + b.hh) * 1.12 - Math.abs(a.y - b.y); if (g <= 0) continue;
+      var up = a.p.y >= b.p.y ? 1 : -1; a.y += up * g / 2; b.y -= up * g / 2; inside(a); inside(b);
+    }
+    labels.forEach(function (q) {
+      var e = first ? 1 : 0.18; q.dx += (q.x - q.p.x - q.dx) * e; q.dy += (q.y - q.p.y - q.dy) * e;
+      q.sp.position.set(q.p.x + q.dx, q.p.y + q.dy, q.p.z).unproject(cam);
+      var p = q.ln.geometry.attributes.position; p.setXYZ(0, q.dot.position.x, q.dot.position.y, q.dot.position.z); p.setXYZ(1, q.sp.position.x, q.sp.position.y, q.sp.position.z); p.needsUpdate = true; q.ln.geometry.computeBoundingSphere();
     });
   }
   build(A); tagsUpdate();
@@ -488,10 +509,10 @@ CNC.Mini = function (host, build, opt) {
   function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect) * clamp(300 / h, 1, 1.2); }
   var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
   var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
-  var dead = false, raf = 0, last = performance.now();
+  var dead = false, raf = 0, last = performance.now(), first = true;
   function frame(now) {
     if (dead) return; var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)) || 0; last = now;
-    if (seen) { if (spin) yaw = yaw0 + 0.45 * Math.sin((now / 1000) * 0.5); if (opt.tick) opt.tick(dt); tagsUpdate(); tagSize(); place(); renderer.render(scene, cam); }
+    if (seen) { if (spin) yaw = yaw0 + 0.45 * Math.sin((now / 1000) * 0.5); if (opt.tick) opt.tick(dt); tagsUpdate(); tagSize(); place(); if (tags.visible && labels.length) { tagsLayout(first); first = false; } renderer.render(scene, cam); }
     raf = requestAnimationFrame(frame);
   }
   this.look = function (y, p, k) { spin = false; yaw = y; pitch = p; dist = d0 * k; };
@@ -504,73 +525,71 @@ CNC.Mini = function (host, build, opt) {
 
 CNC.details = {
   ybeam: {
-    title: 'One Y base beam in 3D', sub: 'A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it', yaw: -0.62, pitch: 0.3,
-    cap: 'The same parts as the drawing above. The 2080 stands on edge, the rail rides its top slot, the ball screw runs along the outer face, and the cross member and spoilboard hang off the inner face. The side plate reaches over the top to join the rail block to the ball nut.',
+    title: 'One Y base beam in 3D', sub: 'A short slice of the left side of the base, seen from outside the machine, with everything that bolts to it', yaw: -0.62, pitch: 0.3, pad: 0.84,
+    cap: 'The same parts as the drawing above. The 2080 stands on edge and the rail rides its top slot. The printed gantry bracket sits on the rail blocks. The plate outside it reaches down past the beam to the ball nut, so when the screw turns, the nut pushes that plate and the whole gantry follows.',
     build: function (A) {
-      var C = A.COL, L = 260;
-      A.prof('y', 0, 0, 40, 20, 80, L);
-      var K = A.K; A.put(K.rail(L), [0, 0, 80], '+y'); A.put(K.block(), [0, 20, 80], '+y');
-      A.put(K.screw(L), [-35, 0, 50], '+y'); A.put(K.nut(), [-35, -75, 50], '-y');
-      A.box(-38, -41, 65, 52, 16, 86, C.part);
-      A.box(-52, 20, 65, 24, 120, 126, C.part); A.box(-20, 20, 121.5, 90, 120, 27, C.part);
-      A.prof('x', 95, -70, 20, 20, 40, 170);
-      A.box(95, 0, 49, 170, L, 18, C.mdf);
-      A.tag('2080 on edge', [0, -130, 10], [10, -150, -45]);
-      A.tag('HGR15 rail', [0, -130, 92], [40, -130, 150]);
-      A.tag('Rail block', [15, 0, 105], [90, 10, 165]);
-      A.tag('Gantry side plate', [-52, -40, 128], [-120, -40, 185]);
-      A.tag('Ball screw and nut', [-35, -100, 50], [-130, -130, 20]);
-      A.tag('2040 cross member', [150, -80, 15], [170, -110, -40]);
-      A.tag('Spoilboard', [150, -100, 55], [215, -90, 105]);
+      var C = A.COL, K = A.K, L = 300, G = CNC.GEO, X = G.yBeam; // everything keeps its place on the machine, moved right so the beam is at 0
+      A.prof('y', 0, 0, 40, 20, 80, L); A.put(K.rail(L), [0, 0, 80], '+y');
+      A.put(K.screw(L), [X - G.yScrew, 0, 50], '+y'); A.put(K.nut(), [X - G.yScrew, 14, 50], '+y', '+z');
+      [-25, 65].forEach(function (y) { A.put(K.block(), [0, y, 80], '+y'); });
+      A.put(K.foot(-1), [X, 20, 0]); A.put(K.nutPlate(-1), [X, 20, 0]);
+      A.put(K.ext(20, 60, 190), [X - 760, 83, 184], '+z', '+y'); A.put(K.ext(20, 40, 100), [X - 760, 3, 108], '+y', '+z');
+      A.put(K.ext(60, 20, 170), [35, 83, 179]); A.put(K.ext(20, 80, 170), [35, 83, 229]);
+      A.prof('x', 105, -100, 20, 20, 40, 190); A.put(K.bracket(), [10, -90, 20], '+x', '+y'); A.put(K.bracket(), [10, -110, 20], '+x', '-y');
+      A.box(105, 0, 49, 190, L, 18, C.mdf2); A.box(142, 0, 67, 115, L, 18, C.mdf);
+      A.tag('2080 on edge', [0, -150, 14], [20, -170, -45]);
+      A.tag('HGR15 rail', [0, -120, 95], [60, -140, 160]);
+      A.tag('Rail block', [0, -55, 100], [110, -70, 190]);
+      A.tag('Gantry bracket', [0, -20, 142], [-40, -60, 250]);
+      A.tag('Nut plate', [-70, 20, 105], [-150, -20, 190]);
+      A.tag('Ball nut', [-31, -12, 50], [-120, -130, 90]);
+      A.tag('Ball screw', [-31, -120, 50], [-120, -150, 10]);
+      A.tag('2040 cross member', [170, -110, 18], [180, -140, -45]);
+      A.tag('Base board', [150, -150, 49], [250, -140, 15]); A.tag('Spoilboard', [160, -150, 67], [250, -120, 120]);
     }
   },
   gantry: {
-    title: 'The gantry I-beam in 3D', sub: 'A short slice of the gantry, seen from the front of the machine', yaw: -0.7, pitch: 0.3,
-    cap: 'Three extrusions make the letter I lying on its side: two flat 2060s as the flanges and the upright 2080 as the web. The X rails sit on the front edges of the two 2060s, far apart, and the X ball screw runs between them in front of the web.',
+    title: 'The gantry I-beam in 3D', sub: 'A short slice of the gantry with the X carriage on it, seen from the front of the machine', yaw: -0.7, pitch: 0.28, pad: 0.84,
+    cap: 'Three extrusions make a capital I: two flat 2060s as the flanges and the upright 2080 as the web, with corner brackets in all four inside corners. The X rails sit on the front edges of the two 2060s, far apart. The X ball screw runs between them in front of the web, and its nut is bolted into a housing on the back of the carriage plate, which is drawn see-through here.',
     build: function (A) {
-      var C = A.COL, L = 260;
-      A.prof('x', 0, 30, 110, 60, 20, L); A.prof('x', 0, 40, 60, 20, 80, L); A.prof('x', 0, 30, 10, 60, 20, L);
-      var K = A.K; [110, 10].forEach(function (z) { A.put(K.rail(L), [0, 0, z], '+x', '-y'); A.put(K.block(), [60, 0, z], '+x', '-y'); });
-      A.put(K.screw(L), [0, 5, 60], '+x'); A.put(K.nut(), [108, 5, 60], '+x'); A.box(60, -10, 60, 50, 36, 62, C.part);
-      A.box(60, -34, 60, 90, 12, 180, C.part);
-      A.tag('2060 flat (top flange)', [-90, 40, 120], [-100, 60, 175]);
-      A.tag('2080 upright (web)', [-130, 40, 70], [-215, 40, 95]);
-      A.tag('2060 flat (bottom flange)', [-90, 20, 0], [-120, 20, -50]);
-      A.tag('X rails', [-60, -8, 117], [-170, -60, 150]);
-      A.tag('Rail blocks', [60, -28, 0], [60, -60, -50]);
-      A.tag('X ball screw', [-80, 5, 60], [-190, -60, 40]);
-      A.tag('X carriage plate', [80, -40, 140], [130, -60, 185]);
+      var C = A.COL, K = A.K, L = 360, XZ = CNC.GEO.xScrewZ;
+      A.prof('x', 0, 63, 279, 60, 20, L); A.prof('x', 0, 63, XZ, 20, 80, L); A.prof('x', 0, 63, 179, 60, 20, L);
+      [-112, 112].forEach(function (x) { [['+y', 73], ['-y', 53]].forEach(function (f) { A.put(K.bracket(), [x, f[1], 189], f[0], '+z'); A.put(K.bracket(), [x, f[1], 269], f[0], '-z'); }); });
+      [179, 279].forEach(function (z) { A.put(K.rail(L), [0, 33, z], '+x', '-y'); [22, 98].forEach(function (x) { A.put(K.block(), [x, 33, z], '+x', '-y'); }); });
+      A.put(K.screw(L), [0, 19.5, XZ], '+x'); A.put(K.nut(), [55, 19.5, XZ], '+x', '-y');
+      var h = K.group(); K.prism(h, 'x', [[5, 204], [46, 204], [46, 254], [5, 254]], 39, 80, C.part, [[19.5, XZ, 14.2]]); A.adopt(K.done(h)); // the plate is drawn like glass so the nut behind it shows
+      var pl = A.box(60, -3.5, 239.5, 131, 17, 161, C.part2); pl.material.transparent = true; pl.material.opacity = 0.4; pl.material.depthWrite = false;
+      A.tag('2060 flat (top flange)', [-130, 60, 289], [-130, 80, 345]);
+      A.tag('2080 upright (web)', [-180, 63, 240], [-215, 60, 250]);
+      A.tag('2060 flat (bottom flange)', [-60, 40, 169], [30, 40, 112]);
+      A.tag('X rails', [-70, 18, 279], [-160, -50, 318]);
+      A.tag('Rail blocks', [-8, 12, 179], [-110, -60, 118]);
+      A.tag('X ball screw', [-90, 12, XZ], [-210, -60, 200]);
+      A.tag('Ball nut', [32, 5, XZ + 10], [-60, -110, 262]);
+      A.tag('Corner bracket', [-112, 40, 192], [-250, -10, 140]);
+      A.tag('X carriage plate', [100, -12, 300], [160, -40, 350]);
     }
   },
   bracket: {
-    title: 'Corner bracket', sub: 'Holds two extrusions at a right angle', yaw: 0.55, pitch: 0.3, aspect: '4 / 3',
-    cap: 'A cast L with a gusset wall on each side. One bolt and T-nut goes into each extrusion. The gussets are what stop the corner from folding like a hinge.',
+    title: 'Corner bracket', sub: 'Holds two extrusions at a right angle', yaw: 0.55, pitch: 0.3, pad: 0.8, aspect: '4 / 3',
+    cap: 'A cast L with a wall on each side. One bolt and T-nut goes into each extrusion. The side walls are what stop the corner from folding like a hinge.',
     build: function (A) {
-      var C = A.COL;
       A.prof('x', 0, 0, 10, 40, 20, 150); A.prof('z', 0, 0, 70, 20, 40, 100);
-      [-10, 10].forEach(function (y) {
-        [1, -1].forEach(function (s) {
-          A.plateXZ([[s * 10, 20], [s * 30, 20], [s * 30, 23], [s * 13, 23], [s * 13, 40], [s * 10, 40]], y, 17, C.bracket);
-          A.plateXZ([[s * 13, 23], [s * 28, 23], [s * 13, 38]], y - 7.5, 2, C.bracket); A.plateXZ([[s * 13, 23], [s * 28, 23], [s * 13, 38]], y + 7.5, 2, C.bracket);
-          A.cyl('z', s * 22, y, 24.5, 3.6, 3, C.bolt); A.cyl('x', s * 14.5, y, 31, 3.6, 3, C.bolt);
-        });
-      });
-      A.tag('Corner bracket', [28, -10, 22], [62, -20, 60]);
-      A.tag('Bolt into a T-nut', [-22, -10, 26], [-70, -20, 55]);
-      A.tag('Gusset', [18, -18, 30], [50, -20, 95]);
+      [-10, 10].forEach(function (y) { A.put(A.K.bracket(), [10, y, 20], '+x', '+z'); A.put(A.K.bracket(), [-10, y, 20], '-x', '+z'); });
+      A.tag('Corner bracket', [30, -19, 24], [70, -20, 66]);
+      A.tag('Bolt into a T-nut', [-25, -10, 25], [-72, -20, 58]);
+      A.tag('Side wall', [20, -19, 32], [55, -20, 100]);
     }
   },
   plate: {
-    title: 'Flat plate', sub: 'Ties two extrusions together across their faces', yaw: 0.5, pitch: 0.7, aspect: '4 / 3',
-    cap: 'A flat steel plate bolted across the joint, with several bolts into each extrusion. It stops the joint from sliding or twisting in its own plane. Used together with corner brackets, the joint is held in two planes.',
+    title: 'Triangular plate', sub: 'Ties two extrusions together across their faces', yaw: 0.5, pitch: 0.62, pad: 0.8, aspect: '4 / 3',
+    cap: 'A flat steel triangle bolted across the corner, with several bolts into each extrusion. It stops the joint from sliding or twisting in its own plane. Used together with corner brackets, the joint is held in two planes.',
     build: function (A) {
-      var C = A.COL;
-      A.prof('x', 0, 0, 10, 40, 20, 170); A.prof('y', 0, 80, 10, 40, 20, 120);
-      A.plateXY([[-60, -16], [60, -16], [60, 16], [16, 16], [16, 80], [-16, 80], [-16, 16], [-60, 16]], 20, 3, C.bracket);
-      [[-48, -10], [-48, 10], [48, -10], [48, 10], [0, -10], [-10, 68], [10, 68], [-10, 36], [10, 36]].forEach(function (p) { A.cyl('z', p[0], p[1], 24.5, 3.6, 3, C.bolt); });
-      A.tag('Flat plate', [50, 0, 23], [85, -30, 60]);
-      A.tag('Bolts into T-nuts', [-48, -10, 26], [-80, -30, 60]);
-      A.tag('Joint line', [20, 20, 20], [75, 60, 45]);
+      A.prof('x', 60, 10, 10, 20, 20, 120); A.prof('y', 10, 75, 10, 20, 20, 110); // the first bar runs along the front, the second away from its left end
+      A.adopt((function () { var g = A.K.group(), t = A.K.at(A.K.tri(), [0, 0, 20], '+x', '+y'); g.add(t); return A.K.done(g); })());
+      A.tag('Triangular plate', [38, 26, 23], [90, 60, 70]);
+      A.tag('Bolts into T-nuts', [50, 10, 26], [100, -30, 55]);
+      A.tag('Joint line', [20, 6, 19], [-15, -45, 45]);
     }
   }
 };

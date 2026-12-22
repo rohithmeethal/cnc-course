@@ -105,6 +105,7 @@ canvas.cv{display:block;width:100%;height:auto;background:var(--panel2);border:1
 .btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .read{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14.5px}
 .read b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.read dl+.cap,.read dl+p,.read p+.cap,.read ol+.cap{margin-top:8px}
 .read .big{font:600 26px var(--f-display);display:block;line-height:1.1}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14.5px;margin:0}
 .kv dt{color:var(--ink2)} .kv dd{margin:0;font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums}
