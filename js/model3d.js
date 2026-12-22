@@ -485,7 +485,7 @@ CNC.Mini = function (host, build, opt) {
     zoom: function (f) { dist = clamp(dist * f, d0 * 0.12, d0 * 2); },
     pan: function (x, y, z) { target.x += x; target.y += y; target.z += z; var off = target.clone().sub(target0); if (off.length() > R * 1.6) target.copy(target0).add(off.setLength(R * 1.6)); }
   });
-  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect); }
+  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect) * clamp(300 / h, 1, 1.2); }
   var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
   var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
   var dead = false, raf = 0, last = performance.now();

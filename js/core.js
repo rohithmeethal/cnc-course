@@ -33,6 +33,9 @@ function canvas(parent, w, h) {
   var d = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = w * d; cv.height = h * d; cv.style.aspectRatio = w + ' / ' + h;
   var wrap = document.createElement('div'); wrap.className = 'cvwrap'; cv.style.minWidth = Math.min(w, 500) + 'px'; cv.style.maxWidth = Math.round(w * 1.3) + 'px'; wrap.appendChild(cv); parent.appendChild(wrap);
+  /* on a narrow screen the drawing keeps a readable size and scrolls sideways, so say so */
+  var tip = document.createElement('p'); tip.className = 'cap swipe'; tip.textContent = 'Swipe sideways to see the rest of the drawing.'; tip.hidden = true; parent.appendChild(tip);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { tip.hidden = wrap.scrollWidth <= wrap.clientWidth + 4; }); ro.observe(wrap); onClean(function () { ro.disconnect(); }); }
   var ctx = cv.getContext('2d'); ctx.scale(d, d); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   ctx.font = '13px "IBM Plex Sans", sans-serif';
   return { cv: cv, ctx: ctx, w: w, h: h };

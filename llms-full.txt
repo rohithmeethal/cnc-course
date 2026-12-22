@@ -3176,10 +3176,12 @@ These are the same explanations that appear when you tap a dotted word in a less
 - **RCCB**: Residual current circuit breaker. It trips when current leaks to earth, for example through a person. Also sold as RCD or ELCB.
 - **Repeatability**: How closely the machine returns to the same spot every time.
 - **Resolution**: The smallest move the controller can ask for.
+- **Resonance**: A speed at which a stepper motor shakes in time with its own steps. It gets rough and loud there and can lose steps. Microstepping smooths it out.
 - **rpm**: Revolutions per minute: how many full turns in one minute.
 - **Runout**: Wobble of the bit as it spins. It makes cuts wider than the bit and wears one edge faster.
 - **Safe height**: The Z height the bit lifts to for rapid moves between cuts. It must clear the work and the clamps.
 - **Sender**: The program on your computer that connects to the controller, lets you jog and set zero, and feeds it the G-code file.
+- **Servo**: A motor with a built-in sensor that reports where it is, so the drive can correct any error. Stronger and faster than a stepper, and dearer.
 - **SFU1605**: The ball screw type on this machine: 16 mm diameter, 5 mm travel per turn.
 - **Shank**: The plain round part of a bit that the collet grips.
 - **Shielded cable**: Cable with a foil or braid wrapped around its wires to keep electrical noise in or out.
