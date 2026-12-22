@@ -37,7 +37,7 @@ W('screw3d', function (host) {
     A.tag('Motor', [-210, 0, 28], [-230, 0, 80]); A.tag('Coupler', [-150, 0, 10], [-160, 40, 70]); A.tag('Fixed bearing', [-122, 0, 20], [-100, 70, 80]); A.tag('Floating bearing', [182, 0, 20], [200, 40, 70]);
     A.tag('Ball nut', [8, -10, 10], [70, -130, 80], carG); A.tag('Nut bracket', [-21, -28, 26], [-60, -150, 130], carG);
     A.tag('Rail', [200, -60, 13], [230, -90, 40]); A.tag('0', [X0, -82, -41], [X0, -104, -46]); A.tag('100', [X0 + 100, -82, -41], [X0 + 100, -104, -46]); A.tag('200 mm', [X0 + 200, -82, -41], [X0 + 200, -104, -46]);
-  }, { yaw: -0.42, pitch: 0.4, spin: false, pad: 0.72, tagK: 0.07, aspect: '16 / 11', tick: function (dt) {
+  }, { yaw: -0.42, pitch: 0.4, spin: false, pad: 0.72, aspect: '16 / 11', tick: function (dt) {
     var prev = turns; if (auto) { turns += dir * dt * 3; if (turns > 40) { turns = 40; dir = -1; } if (turns < 0) { turns = 0; dir = 1; } s._set('t', turns); }
     var d = turns - prev, th = turns * 2 * Math.PI, N = balls.length, W = 14, r = 7.6 * 0.001, i;
     if (held) { travel = clamp(travel + d * 5, 0, 200); spinA += (0 - spinA) * Math.min(1, dt * 8); } else spinA -= d * 2 * Math.PI;
@@ -93,7 +93,7 @@ W('drives3d', function (host) {
         A.tag('Belt clamped to the carriage', [0, -12, 22], [0, -110, 70], car); A.tag('Motor pulley', [-246, -8, 14], [-200, -110, 50]); A.tag('Idler pulley', [246, -8, 14], [210, -110, 50]);
       }
       A.tag('Carriage on rail blocks', [50, 40, 36], [110, 60, 90], car);
-    }, { yaw: -0.36, pitch: 0.42, spin: false, pad: 0.7, tagK: 0.07, aspect: '16 / 11', tick: function (dt) {
+    }, { yaw: -0.36, pitch: 0.42, spin: false, pad: 0.7, aspect: '16 / 11', tick: function (dt) {
       tt += RM ? 0 : dt; var x = 110 * Math.sin(tt * 0.9), mm = 0.001; car.position.x = x * mm;
       spinA.forEach(function (o) { if (o.g) o.g.rotation.x = -x / o.pitch * 6.2832; if (o.gear) o.gear.rotation.y = -x / o.R; if (o.pul) o.pul.rotation.z = -x / 13; });
       teeth.forEach(function (t, i) { // marks on the belt: top run moves with the carriage, bottom run the other way
@@ -165,7 +165,7 @@ W('bits3d', function (host) {
       if (k === 'drill') A.tag('Pointed hole, straight down only', [X, 0, -depth], [X, -30, -14]);
       if (k === 'o') A.tag('One big flute', [X - 3, 0, 4], [X, 28, 22]);
       A.tag('Shank (held in the collet)', [X, 0, z0 + fl + 22], [X, 16, z0 + fl + 32]);
-    }, { yaw: -1.2, pitch: 0.2, spin: false, pad: 1.02, tagK: 0.075, aspect: '16 / 13', tick: function (dt) { if (!RM) spinG.rotation.x -= dt * 2.4; } });
+    }, { yaw: -1.2, pitch: 0.2, spin: false, pad: 1.02, aspect: '16 / 13', tick: function (dt) { if (!RM) spinG.rotation.x -= dt * 2.4; } });
   }
   show();
 });
@@ -202,7 +202,7 @@ W('beam3d', function (host) {
       gL = A.group(); A.into(gL); A.arrow([0, -hy / 2 - 110, 0], [0, -hy / 2 - 4, 0], 0xd9363e); A.into(null);
       A.tag('Support', [-L / 2 + 16, -60, -hz / 2 - 20], [-L / 2 - 10, -110, -hz / 2 + 30]); A.tag('Support', [L / 2 - 16, -60, -hz / 2 - 20], [L / 2 + 10, -110, -hz / 2 + 30]);
       if (p === 'ibeam') { A.tag('2060 flange', [-200, -30, 60], [-240, -60, 130]); A.tag('2080 web on edge', [-120, -10, 0], [-90, -130, 60]); }
-    }, { yaw: -0.5, pitch: 0.34, spin: false, pad: 0.6, tagK: 0.075, aspect: '16 / 10', tick: function (dt) {
+    }, { yaw: -0.5, pitch: 0.34, spin: false, pad: 0.6, aspect: '16 / 10', tick: function (dt) {
       var k = RM ? 1 : Math.min(1, dt * 7), tz = st.d ? 0 : Math.min(72, defl(0) * 3.4), ty = st.d ? Math.min(72, defl(1) * 3.4) : 0, mm = 0.001;
       cz = lerp(cz, tz, k); cy = lerp(cy, ty, k);
       segs.forEach(function (g) {
@@ -247,7 +247,7 @@ W('stepper3d', function (host) {
     A.into(null);
     A.tag('Coil A', [50, -10, 12], [96, -30, 40]); A.tag('Coil A′', [-50, -10, 12], [-96, -30, 40]); A.tag('Coil B', [0, -10, 62], [52, -30, 84]); A.tag('Coil B′', [0, -10, -62], [44, -30, -92]);
     A.tag('Rotor magnet', [0, -11, 0], [-84, -40, -60]);
-  }, { yaw: -0.38, pitch: 0.22, spin: false, pad: 0.8, tagK: 0.075, aspect: '16 / 13', tick: function (dt) {
+  }, { yaw: -0.38, pitch: 0.22, spin: false, pad: 0.8, aspect: '16 / 13', tick: function (dt) {
     if (run) { acc += dt * st.sp; var ch = false; while (acc >= 1) { n++; acc--; ch = true; } if (ch) show(); }
     var te = n * (Math.PI / 2) / div, ia = Math.cos(te), ib = Math.sin(te); ang = RM ? te : ang + (te - ang) * Math.min(1, dt * 14);
     rot.rotation.z = ang; tint(mats.a, ia); tint(mats.a2, -ia); tint(mats.b, ib); tint(mats.b2, -ib);
@@ -277,7 +277,7 @@ W('backlash3d', function (host) {
     for (i = 0; i <= 4; i++) A.box(i * 0.5 * K - 30, -44, -46.4, 1.2, i % 2 ? 6 : 10, 1, 0xffffff);
     A.tag('0', [-30, -46, -46], [-30, -70, -52]); A.tag('1', [0, -46, -46], [0, -70, -52]); A.tag('2 mm', [30, -46, -46], [30, -70, -52]);
     A.tag('Motor turns the screw', [-164, 0, 28], [-130, 0, 70]); A.tag('Nut, cut open (bolted to the axis)', [20, 20, 29], [70, 30, 74], nutG);
-  }, { yaw: -0.2, pitch: 0.24, spin: false, pad: 0.6, tagK: 0.08, aspect: '16 / 9', tick: function (dt) {
+  }, { yaw: -0.2, pitch: 0.24, spin: false, pad: 0.6, aspect: '16 / 9', tick: function (dt) {
     tt += dt; if (auto) s._set('c', 1 + 0.9 * Math.sin(tt * 1.3));
     var g = s.g; if (s.c - act > g / 2) act = s.c - g / 2; if (s.c - act < -g / 2) act = s.c + g / 2;
     var gi = Math.round(g / 0.02); nh.forEach(function (m, i) { m.visible = i === gi; });
@@ -320,7 +320,7 @@ W('racking3d', function (host) {
     var Q = [[-290, -290], [290, -290], [290, 290], [-290, 290]];
     for (i = 0; i < 4; i++) { var g = A.box(0, 0, 0, 1, 6, 2, 0x3a424c); bar3d(g, Q[i], Q[(i + 1) % 4], A.S, 59); red.push(A.box(0, 0, 0, 1, 10, 3, 0xd9363e)); }
     A.tag('Y1 screw and motor', [-745, 776, 80], [-800, 800, 330]); A.tag('Y2 screw and motor', [745, 776, 80], [860, 800, 330]); A.tag('Gantry', [-300, 0, 330], [-420, 0, 560], M.gan); A.tag('Bit', [0, -150, 200], [160, -260, 420], M.car);
-  }, { yaw: -0.3, pitch: 0.82, spin: false, pad: 0.8, tagK: 0.07, aspect: '16 / 12', tick: function (dt) {
+  }, { yaw: -0.3, pitch: 0.82, spin: false, pad: 0.8, aspect: '16 / 12', tick: function (dt) {
     if (homing) { var d = s.d; d -= Math.sign(d) * dt * 3; if (Math.abs(d) < 0.06) { d = 0; homing = 0; } s._set('d', d); show(); }
     var th = Math.atan(s.d * EX / SPAN), S = 0.001, c = Math.cos(th), sn = Math.sin(th);
     function P(u, g) { return [u * c, g + u * sn]; } // where the bit is for carriage position u and gantry position g
@@ -350,8 +350,8 @@ W('homing3d', function (host) {
   mini3d(U.st, function (A) {
     var C = A.COL; M = mach3d(A);
     wzG = A.group(); A.into(wzG); A.cyl('z', 0, 0, 59, 36, 2, 0x0f8a7e); A.box(0, 0, 60.5, 120, 8, 2, 0x0f8a7e); A.box(0, 0, 60.5, 8, 120, 2, 0x0f8a7e); A.into(null);
-    A.tag('Y switch', [-710, -686, 116], [-900, -800, 260]); A.tag('Front of the machine', [0, -700, 20], [0, -900, 40]); A.tag('Machine zero corner', [-610, -690, 58], [-420, -900, 160]);
-  }, { yaw: -0.42, pitch: 0.6, spin: false, pad: 0.72, tagK: 0.07, aspect: '16 / 12', tick: function (dt) {
+    A.tag('Y switch', [-710, -686, 116], [-900, -700, 340]); A.tag('Front of the machine', [250, -700, 20], [420, -860, 170]); A.tag('Machine zero corner', [-610, -690, 58], [-330, -900, 210]);
+  }, { yaw: -0.42, pitch: 0.6, spin: false, pad: 0.72, aspect: '16 / 12', tick: function (dt) {
     if (ph === 1) { msg = '1. Z goes up first, so the bit is clear of clamps and work, until it touches the Z switch.'; if (mv('z', 0, 90, dt)) ph = 2; }
     else if (ph === 2) { msg = '2. X and Y travel quickly toward their switches (the seek pass).'; var a = mv('x', 0, 520, dt), b = mv('y', 0, 520, dt); if (a && b) ph = 3; }
     else if (ph === 3) { msg = '3. Each axis backs off a few millimetres.'; var a3 = mv('x', 40, 120, dt), b3 = mv('y', 40, 120, dt), c3 = mv('z', -12, 60, dt); if (a3 && b3 && c3) ph = 4; }
@@ -378,7 +378,7 @@ W('surface3d', function (host) {
     A.into(M.zg); A.cyl('z', 0, -150, 195, 32, 10, C.steel); A.into(null);
     US.forEach(function (u) { bars.push(A.box(-689 + 1378 * u, -704, 0, 30, 6, 1, 0xd9363e)); });
     A.tag('Spoilboard', [520, -700, 50], [760, -900, 0]); A.tag('The gantry beam is straight', [-500, 60, 330], [-620, 60, 560]); A.tag('Red bars: depth of a "3 mm" groove', [-689 + 1378 * 0.52, -706, 50], [0, -960, 200]);
-  }, { yaw: -0.22, pitch: 0.34, spin: false, pad: 0.72, tagK: 0.07, aspect: '16 / 11', tick: function (dt) {
+  }, { yaw: -0.22, pitch: 0.34, spin: false, pad: 0.72, aspect: '16 / 11', tick: function (dt) {
     if (run) { prog += dt * 0.3; if (prog >= 1) { prog = 1; run = false; } }
     var S = 0.001, low = Math.min(h(0), h(1), h(0.2), h(0.5), h(0.85)) - 0.15, Z0 = 100, i, u, x, z, a = top.geometry.attributes.position, b = face.geometry.attributes.position;
     for (i = 0; i <= NX; i++) { u = i / NX; x = (-689 + 1378 * u) * S; z = (Z0 + (u <= prog ? low : h(u)) * EX) * S; a.setXYZ(i, x, z, -700 * S); a.setXYZ(i + NX + 1, x, z, 700 * S); b.setXYZ(i, x, z, 700 * S); b.setXYZ(i + NX + 1, x, 40 * S, 700 * S); }
@@ -420,7 +420,7 @@ W('tlo3d', function (host) {
     for (i = 0; i < 3; i++) bits.push(A.put(A.K.bit(LEN[i] + 6, 3 + i * 0.6, BC[i]), [0, -6, -LEN[i]], '+x', '+z'));
     A.into(null);
     A.tag('Tool setter', [-160, -32, 14], [-200, -110, 50]); A.tag('Work', [250, -71, 20], [290, -120, 10]); A.tag('Z0: top of the work', [60, -71, 40], [20, -130, 90]);
-  }, { yaw: -0.3, pitch: 0.2, spin: false, pad: 0.8, tagK: 0.06, aspect: '16 / 12', tick: function (dt) {
+  }, { yaw: -0.3, pitch: 0.2, spin: false, pad: 0.8, aspect: '16 / 12', tick: function (dt) {
     if (seq) {
       if (seq.step === 0) { z = mv(z, 40, 120, dt); if (z === 40) seq.step = measure ? 1 : 4; }
       else if (seq.step === 1) { msg = 'It moves over the tool setter, a switch at a fixed, known spot.'; x = mv(x, sx, 260, dt); if (x === sx) seq.step = 2; }
@@ -474,7 +474,7 @@ W('atc3d', function (host) {
       A.into(null); H.push(g);
     }
     A.tag('Tool rack', [300, -24, 44], [330, -100, 90]); A.tag('Tool setter', [-280, -32, 14], [-300, -110, 50]); A.tag('Work', [-120, -61, 10], [-150, -120, 30]);
-  }, { yaw: -0.28, pitch: 0.22, spin: false, pad: 0.7, tagK: 0.065, aspect: '16 / 11', tick: function (dt) {
+  }, { yaw: -0.28, pitch: 0.22, spin: false, pad: 0.7, aspect: '16 / 11', tick: function (dt) {
     if (playing) { f += dt * 0.75; if (f >= 1.6) { f = 0; i = (i + 1) % K.length; } }
     var a = K[(i + K.length - 1) % K.length], b = K[i], u = clamp(f, 0, 1); if (i === 0) a = b;
     var x = lerp(a[0], b[0], u), z = lerp(a[1], b[1], u), hold = u < 1 ? a[2] : b[2], S = 0.001; if (u >= 0.5 && a[0] === b[0] && a[1] === b[1]) hold = b[2];
@@ -516,7 +516,7 @@ W('forceloop3d', function (host) {
     aR.position.set(190 * S, 120 * S, 0); aB.position.set(-190 * S, 120 * S, 0);
     A.tag('1', [0, -40, 100], [-120, -220, 300]); A.tag('2', [0, -190, 330], [-300, -260, 520]); A.tag('3', [380, -30, 320], [420, 0, 560]); A.tag('4', [762, -60, 200], [980, -160, 400]);
     A.tag('5', [710, -350, 60], [990, -420, 120]); A.tag('6', [380, -690, 20], [460, -900, 40]); A.tag('7', [-400, -400, 58], [-600, -700, 200]); A.tag('8', [-200, -150, 98], [-460, -260, 330]);
-  }, { yaw: -0.24, pitch: 0.42, spin: false, pad: 0.72, tagK: 0.07, aspect: '16 / 12', tick: function (dt) {
+  }, { yaw: -0.24, pitch: 0.42, spin: false, pad: 0.72, aspect: '16 / 12', tick: function (dt) {
     tt += RM ? 0 : Math.max(0, dt); var S = 0.001, k = st.f / 120, up = new M3.Vector3(0, 1, 0);
     beads.forEach(function (b) { var u = (((b.userData.o + tt * 0.07 * (0.5 + k)) % 1) + 1) % 1, p = b.userData.c.getPointAt(u), tg = b.userData.c.getTangentAt(u); b.position.copy(p); b.quaternion.setFromUnitVectors(up, tg); });
     lean = lerp(lean, st.flex ? -0.13 * k : 0, RM ? 1 : Math.min(1, dt * 6));

@@ -243,3 +243,4 @@ a.card{color:var(--ink);text-decoration:none;display:block} a.card:hover{border-
 .m3d .hint.used{opacity:0;animation:none}
 @keyframes hintout{to{opacity:0}}
 main:focus{outline:none}
+@media (max-width:560px){.m3d-mini{aspect-ratio:5/4!important}.m3d .hint{font-size:10.5px}}

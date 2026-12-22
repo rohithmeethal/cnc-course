@@ -30,7 +30,7 @@ W('tnut3d', function (host) {
     plateG = A.group(); A.into(plateG); A.box(0, 0, 0, 38, 26, 3, C.bracket); A.cyl('z', -10, 0, 1.55, 3.1, 0.2, 0x2b3138); A.into(null);
     boltG = A.group(); A.into(boltG); A.cyl('z', 0, 0, 1.6, 4.6, 3.2, C.bolt); A.cyl('z', 0, 0, -5, 2.5, 10, C.thread); A.box(0, 0, 3.3, 1.2, 5, 0.3, 0xffffff); A.into(null);
     A.tag('T-nut', [2, -5, 0], [12, -18, -12], nutG); A.tag('Slot lips', [-10, -35, 9], [-32, -44, -6]); A.tag('Plate', [-18, -13, 0], [-34, -20, 12], plateG); A.tag('M5 bolt', [0, 0, 3], [12, -4, 16], boltG);
-  }, { yaw: -0.24, pitch: 0.2, spin: false, pad: 0.8, tagK: 0.085, aspect: '16 / 11', tick: function (dt) {
+  }, { yaw: -0.24, pitch: 0.2, spin: false, pad: 0.8, aspect: '16 / 11', tick: function (dt) {
     if (auto) { if (hold > 0) hold -= dt; else { t += dir * dt * 0.22; if (t >= 1) { t = 1; dir = -1; hold = 1.6; } if (t <= 0) { t = 0; dir = 1; hold = 0.8; } s._set('t', Math.round(t * 100)); } }
     var S = 0.001, X = 10, Y = -22, a = clamp(t / 0.4, 0, 1), b = clamp((t - 0.4) / 0.35, 0, 1), nz, pz;
     if (ok) { nz = lerp(6.3, 6.9, b); pz = lerp(13.4, 11.5, clamp((t - 0.3) / 0.45, 0, 1)); nutG.rotation.y = a * Math.PI / 2; plateG.rotation.z = 0; }
@@ -66,7 +66,7 @@ W('tram3d', function (host) {
     A.into(null);
     gapBar = A.box(0, 0, 0, 5, 5, 1, 0xd9363e);
     A.tag('Table', [150, -190, 0], [200, -230, 20]); A.tag('Tram rod', [40, 0, -186], [120, -60, -120], SW); A.tag('Spindle', [30, -20, -60], [150, -90, 10], G);
-  }, { yaw: -0.5, pitch: 0.24, spin: false, pad: 0.86, tagK: 0.07, aspect: '16 / 13', tick: function (dt) {
+  }, { yaw: -0.5, pitch: 0.24, spin: false, pad: 0.86, aspect: '16 / 13', tick: function (dt) {
     if (auto) { ang = (ang + dt * 50) % 360; s._set('a', Math.round(ang / 5) * 5); }
     G.rotation.set(s.fb * Math.PI / 180, 0, s.lr * Math.PI / 180); SW.rotation.y = ang * Math.PI / 180;
     var mn = 1e9, i, g = [], v;

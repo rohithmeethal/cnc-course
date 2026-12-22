@@ -214,8 +214,10 @@ CNC.Model = function (host, opt) {
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
   }
   var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
+  /* nothing is drawn while the model is scrolled out of sight */
+  var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
   var dead = false, raf = 0;
-  function frame() { if (dead) return; flyStep(); if (opt.tick) opt.tick(); renderer.render(scene, cam); raf = requestAnimationFrame(frame); }
+  function frame() { if (dead) return; if (seen) { flyStep(); if (opt.tick) opt.tick(); renderer.render(scene, cam); } raf = requestAnimationFrame(frame); }
   this.traceAlpha = function (a) { if (trace) trace.material.opacity = a; };
   this.setTrace = function (pts, segs) {
     if (trace) { scene.remove(trace); trace.geometry.dispose(); }
@@ -225,7 +227,7 @@ CNC.Model = function (host, opt) {
   };
   this.setPos(this.pos.x, this.pos.y, this.pos.z); this.view(opt.view || 'iso'); size(); frame();
   onClean(function () {
-    dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect();
+    dead = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); if (io) io.disconnect();
     meshes.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); });
     renderer.dispose(); try { renderer.forceContextLoss(); } catch (e) {}
   });
@@ -354,7 +356,7 @@ CNC.Mini = function (host, build, opt) {
   opt = opt || {};
   if (!window.THREE) throw new Error('3D library did not load');
   var T = THREE, S = 0.001;
-  host.classList.add('m3d'); host.style.aspectRatio = opt.aspect || '16 / 11';
+  host.classList.add('m3d', 'm3d-mini'); host.style.aspectRatio = opt.aspect || '16 / 11';
   var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); host.appendChild(renderer.domElement);
   var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1.45, 0.005, 20), root = new T.Group(), tags = new T.Group(); scene.add(root); scene.add(tags);
@@ -450,14 +452,19 @@ CNC.Mini = function (host, build, opt) {
   build(A); tagsUpdate();
   // frame the camera on what was built, labels included
   var bb = new T.Box3().setFromObject(root), R0 = bb.getSize(new T.Vector3()).length() / 2; tags.children.forEach(function (o) { if (o.isSprite) bb.expandByPoint(o.position); });
-  var target = bb.getCenter(new T.Vector3()), R = Math.max(R0 * 1.12, bb.getSize(new T.Vector3()).length() / 2 * 0.86) * (opt.pad || 1), TK = opt.tagK || 0.085;
-  tags.children.forEach(function (o) { if (o.isSprite) { var h = R * TK; o.scale.set(h * o.userData.aspect, h, 1); } if (o.userData.dot) o.scale.setScalar(R * 0.012); });
-  /* labels keep the same size on screen when you zoom in, so they never swamp the part they name */
+  var target = bb.getCenter(new T.Vector3()), R = Math.max(R0 * 1.12, bb.getSize(new T.Vector3()).length() / 2 * 0.86) * (opt.pad || 1);
+  /* labels are the same height on screen in every close-up, about 13 to 16 px, and stay that size when you zoom in */
   var zkLast = 0;
-  function tagSize() { var zk = Math.min(1, dist / d0) * clamp(540 / (host.clientWidth || 540), 1, 1.7); if (zk === zkLast) return; zkLast = zk; tags.children.forEach(function (o) { if (o.isSprite) { var h = R * TK * zk; o.scale.set(h * o.userData.aspect, h, 1); } if (o.userData.dot) o.scale.setScalar(R * 0.012 * zk); }); }
+  function tagSize() {
+    var H = host.clientHeight || 360, px = clamp(H * 0.045, 12.5, 16), h = px / H * 2 * d0 * ak * Math.tan(15 * Math.PI / 180) * Math.min(1, dist / d0);
+    if (h === zkLast) return; zkLast = h;
+    tags.children.forEach(function (o) { if (o.isSprite) o.scale.set(h * o.userData.aspect, h, 1); if (o.userData.dot) o.scale.setScalar(h * 0.14); });
+  }
   var yaw0 = opt.yaw == null ? -0.65 : opt.yaw, pitch0 = opt.pitch == null ? 0.42 : opt.pitch, d0 = R / Math.sin(15 * Math.PI / 180) * 0.92;
   var yaw = yaw0, pitch = pitch0, dist = d0, spin = !RM && opt.spin !== false;
-  function place() { cam.position.set(target.x + dist * Math.sin(yaw) * Math.cos(pitch), target.y + dist * Math.sin(pitch), target.z + dist * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(target); }
+  /* on a phone the stage is squarer than it was drawn for, so the camera backs off to keep the sides in view */
+  var asp0 = (function (a) { return a[0] / a[1]; })((opt.aspect || '16 / 11').split('/').map(Number)), ak = 1;
+  function place() { var d = dist * ak; cam.position.set(target.x + d * Math.sin(yaw) * Math.cos(pitch), target.y + d * Math.sin(pitch), target.z + d * Math.cos(yaw) * Math.cos(pitch)); cam.lookAt(target); }
   var views = el('<div class="views"></div>');
   [['reset', 'Reset'], ['labels', 'Labels'], ['in', '+'], ['out', '−']].forEach(function (v) {
     var bt = el('<button type="button" aria-label="' + ({ reset: 'Reset the view', labels: 'Show or hide labels', 'in': 'Zoom in', out: 'Zoom out' })[v[0]] + '">' + v[1] + '</button>');
@@ -478,7 +485,7 @@ CNC.Mini = function (host, build, opt) {
     zoom: function (f) { dist = clamp(dist * f, d0 * 0.12, d0 * 2); },
     pan: function (x, y, z) { target.x += x; target.y += y; target.z += z; var off = target.clone().sub(target0); if (off.length() > R * 1.6) target.copy(target0).add(off.setLength(R * 1.6)); }
   });
-  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  function size() { var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ak = Math.max(1, asp0 / cam.aspect); }
   var ro = window.ResizeObserver ? new ResizeObserver(size) : null; if (ro) ro.observe(host);
   var seen = true, io = window.IntersectionObserver ? new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }) : null; if (io) io.observe(host);
   var dead = false, raf = 0, last = performance.now();
@@ -536,7 +543,7 @@ CNC.details = {
     }
   },
   bracket: {
-    title: 'Corner bracket', sub: 'Holds two extrusions at a right angle', yaw: 0.55, pitch: 0.3, aspect: '4 / 3', tagK: 0.12,
+    title: 'Corner bracket', sub: 'Holds two extrusions at a right angle', yaw: 0.55, pitch: 0.3, aspect: '4 / 3',
     cap: 'A cast L with a gusset wall on each side. One bolt and T-nut goes into each extrusion. The gussets are what stop the corner from folding like a hinge.',
     build: function (A) {
       var C = A.COL;
@@ -554,7 +561,7 @@ CNC.details = {
     }
   },
   plate: {
-    title: 'Flat plate', sub: 'Ties two extrusions together across their faces', yaw: 0.5, pitch: 0.7, aspect: '4 / 3', tagK: 0.12,
+    title: 'Flat plate', sub: 'Ties two extrusions together across their faces', yaw: 0.5, pitch: 0.7, aspect: '4 / 3',
     cap: 'A flat steel plate bolted across the joint, with several bolts into each extrusion. It stops the joint from sliding or twisting in its own plane. Used together with corner brackets, the joint is held in two planes.',
     build: function (A) {
       var C = A.COL;
@@ -644,7 +651,7 @@ W('dof', function (host) {
       // small axis marker at the front-left corner
       axisG = A.group(); A.into(axisG); A.box(-200, -120, -70, 70, 5, 5, 0xd9363e); A.box(-235, -85, -70, 5, 70, 5, 0x2f9e44); A.box(-235, -120, -35, 5, 5, 70, 0x1c7ed6); A.into(null);
       A.tag('X', [-165, -120, -70], [-150, -120, -70]); A.tag('Y', [-235, -50, -70], [-235, -35, -70]); A.tag('Z', [-235, -120, 0], [-235, -120, 15]);
-    }, { yaw: -0.55, pitch: 0.42, spin: false, pad: 0.78, tagK: 0.075, aspect: '16 / 9', tick: function (dt) {
+    }, { yaw: -0.55, pitch: 0.42, spin: false, pad: 0.78, aspect: '16 / 9', tick: function (dt) {
       if (cur < 0 || !car) return;
       u += dt / 1.7; var m = M[cur], f = free(cur), s = Math.sin(u * Math.PI * 2), v;
       if (f) v = m.amp * s; else v = m.amp * 0.035 * Math.sin(u * Math.PI * 2 * 9) * Math.max(0, 1 - u * 0.4);
@@ -705,8 +712,8 @@ W('rail3d', function (host) {
       A.keep(geo); A.keep(matLoad); A.keep(matBack);
       LOOPS.forEach(function (c, ci) { for (var i = 0; i < N; i++) { var m = new T.Mesh(geo, matBack); blk.add(m); balls.push({ m: m, c: c, k: i / N }); } });
       A.into(null);
-      A.tag('Rail (fixed)', [-70, 0, 15], [-74, 0, 30]);
-    }, { yaw: -0.6, pitch: 0.4, spin: false, pad: 0.7, tagK: 0.07, tick: function (dt) {
+      A.tag('Rail (fixed)', [-70, 0, 15], [-58, 0, 42]);
+    }, { yaw: -0.6, pitch: 0.4, spin: false, pad: 0.7, tick: function (dt) {
       if (run) tt += dt;
       var xb = 36 * Math.sin(tt * 0.9); blk.position.x = xb * 0.001;
       balls.forEach(function (b) {
